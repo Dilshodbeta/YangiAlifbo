@@ -213,7 +213,11 @@ async function readXlsx(z){
 }
 // ---- download ----
 let ORIG=null,edited=false;
-function save(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.style.display="none";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+let DLNS=null;(async()=>{try{if(window.claude&&typeof claude.use==="function")DLNS=await claude.use("downloads")}catch{}})();
+// claude.ai ichida "downloads" imkoniyati, oddiy brauzerda (GitHub Pages, server.js) <a download>
+async function save(blob,name){
+  if(DLNS){try{await DLNS.save({filename:name,data:blob});return true}catch(e){const c=e&&e.code;if(c==="declined")toast("Yuklab olish bekor qilindi");else toast("Yuklab bo‘lmadi: "+(e&&e.message||c));return false}}
+  const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.style.display="none";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return true}
 const baseName=n=>(n||"matn").replace(/\.[^.]+$/,"");
 // groups: w:t / t nodes in order; null = tab/break separator (nothing matches across it)
 function convNodes(groups,policy){
@@ -250,15 +254,14 @@ async function convertXlsx(z,policy){
     if(k){n+=k;z.file(p,ser(d,s))}}
   return n;
 }
-$("#dTxt").onclick=()=>{if(!R||!R.conv)return toast("Matn bo‘sh");save(new Blob(["﻿"+R.conv.replace(/\r?\n/g,"\r\n")],{type:"text/plain;charset=utf-8"}),baseName(ORIG&&ORIG.name)+"_yangi_alifbo.txt");toast("TXT yuklab olindi")};
+$("#dTxt").onclick=async()=>{if(!R||!R.conv)return toast("Matn bo‘sh");if(await save(new Blob(["﻿"+R.conv.replace(/\r?\n/g,"\r\n")],{type:"text/plain;charset=utf-8"}),baseName(ORIG&&ORIG.name)+"_yangi_alifbo.txt"))toast("TXT yuklab olindi")};
 $("#dFile").onclick=async()=>{
   if(!ORIG)return;const b=$("#dFile");b.disabled=true;const old=b.textContent;b.textContent="⏳ Tayyorlanmoqda…";
   try{
     const z=await JSZip.loadAsync(ORIG.buf),pol=$("#pol").value;
     const n=ORIG.ext==="docx"?await convertDocx(z,pol):await convertXlsx(z,pol);
     const mime=ORIG.ext==="docx"?"application/vnd.openxmlformats-officedocument.wordprocessingml.document":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-    save(await z.generateAsync({type:"blob",compression:"DEFLATE",mimeType:mime}),baseName(ORIG.name)+"_yangi_alifbo."+ORIG.ext);
-    toast(n+" ta harf almashtirildi"+(edited?" (qo‘lda tuzatishlar faylga tushmadi — TXT dan foydalaning)":""));
+    if(await save(await z.generateAsync({type:"blob",compression:"DEFLATE",mimeType:mime}),baseName(ORIG.name)+"_yangi_alifbo."+ORIG.ext))toast(n+" ta harf almashtirildi"+(edited?" (qo‘lda tuzatishlar faylga tushmadi — TXT dan foydalaning)":""));
   }catch(err){toast("Fayl yaratib bo‘lmadi: "+(err&&err.message||err))}
   finally{b.disabled=false;b.textContent=old}
 };
