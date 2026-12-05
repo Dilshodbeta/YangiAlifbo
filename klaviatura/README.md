@@ -22,9 +22,11 @@ Dastur soat yonidagi til tugmasiga bog‘langan:
 
 Tilni odatdagidek **Win+Probel** yoki **Alt+Shift** bilan almashtirasiz — inglizcha yozganda ENG ga o‘ting, xolos.
 
-### 1. UZB ni til tugmasiga qo‘shish (bir marta)
+### 1. Til ro‘yxatiga «Oʻzbek — Yangi alifbo» qo‘shish (bir marta)
 
-**Sozlamalar → Vaqt va til → Til va mintaqa → Til qo‘shish** → «O‘zbek (lotin)» (Uzbek Latin) ni tanlang. Tugmada **UZB** paydo bo‘ladi; tugmalar joylashuvi oddiy lotin (US) bo‘lib qoladi.
+Dastur birinchi marta ishga tushganda o‘zi so‘raydi — **Ha** ni bosing va administrator ruxsatini bering. Keyinroq ham qilish mumkin: soat yonidagi belgini o‘ng tugma bilan bosing → **Til ro‘yxatiga qo‘shish: «Oʻzbek — Yangi alifbo»**.
+
+Natijada pastdagi til ro‘yxatida ENG, RUS yonida **UZB — Oʻzbek — Yangi alifbo** paydo bo‘ladi. Texnik tomoni: Windows’ning standart US klaviaturasi (KBDUS.DLL) shu nom bilan ro‘yxatdan o‘tkaziladi va O‘zbek (lotin) tiliga qo‘shiladi; dastur shu tanlanganda harflarni o‘giradi. Olib tashlash: menyu → **Til ro‘yxatidan olib tashlash**.
 
 ### 2. Dasturni o‘rnatish
 

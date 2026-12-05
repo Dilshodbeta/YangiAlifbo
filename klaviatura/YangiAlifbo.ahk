@@ -17,6 +17,15 @@ APPNAME := "YangiAlifbo"
 LNK     := A_Startup "\YangiAlifbo.lnk"
 INI     := A_AppData "\YangiAlifbo.ini"
 UZ_LATN := 0x0443                       ; O'zbek (lotin)
+LAYOUT_NAME := "Oʻzbek — Yangi alifbo"  ; til ro'yxatida ko'rinadigan nom
+KL_ROOT := "HKLM\SYSTEM\CurrentControlSet\Control\Keyboard Layouts"
+
+; PowerShell yordamchisi: foydalanuvchining O'zbek (lotin) tili
+PS_UZ := "
+(
+$l = Get-WinUserLanguageList
+function UzLang { $l | Where-Object { $_.LanguageTag -like 'uz*' -and $_.LanguageTag -notlike '*Cyrl*' } | Select-Object -First 1 }
+)"
 
 ; sozlamalar: TRIGGER = 0 -> har doim, aks holda shu til tanlanganda
 TRIGGER := Integer(IniRead(INI, "main", "trigger", HasLang(UZ_LATN) ? UZ_LATN : 0))
@@ -25,6 +34,8 @@ M_ON    := "Yoqilgan   (Ctrl+Alt+Y)"
 M_LANG  := "Faqat tanlangan tilda"
 M_SET   := "Hozirgi tilni belgilash   (Ctrl+Alt+L)"
 M_START := "Windows bilan birga ishga tushirish"
+M_ADD   := "Til ro'yxatiga qo'shish: «" LAYOUT_NAME "»"
+M_DEL   := "Til ro'yxatidan olib tashlash"
 
 ; ' va ` odatda "so'z oxiri" belgilari — ularni chiqarib tashlaymiz,
 ; aks holda o' / g' birikmalari tanilmaydi
@@ -52,6 +63,9 @@ A_TrayMenu.Add(M_LANG, (*) => ToggleLangMode())
 A_TrayMenu.Add(M_SET, (*) => SetTriggerLang())
 A_TrayMenu.Add(M_START, (*) => ToggleStartup())
 A_TrayMenu.Add()
+A_TrayMenu.Add(M_ADD, (*) => InstallLayout())
+A_TrayMenu.Add(M_DEL, (*) => RemoveLayout())
+A_TrayMenu.Add()
 A_TrayMenu.Add("Qoidalar", (*) => ShowRules())
 A_TrayMenu.Add("Chiqish", (*) => ExitApp())
 A_TrayMenu.Default := M_ON
@@ -59,6 +73,15 @@ UpdateMenu()
 TrayTip(TRIGGER
     ? "Pastdagi til tugmasida " LangName(TRIGGER) " tanlanganda ch, sh, o', g' o'zi ç, ş, ö, ğ bo'ladi."
     : "Odatdagidek yozing: ch, sh, o', g' o'zi ç, ş, ö, ğ bo'ladi.`nO'chirish: Ctrl+Alt+Y", APPNAME " ishga tushdi")
+
+; Birinchi ishga tushishda til ro'yxatiga qo'shishni taklif qilamiz
+if !LayoutKLID() && IniRead(INI, "main", "asked", "") = "" {
+    IniWrite(1, INI, "main", "asked")
+    if MsgBox("Windows pastidagi til ro'yxatiga (ENG, RUS yoniga)`n«" LAYOUT_NAME "» qo'shilsinmi?`n`n"
+        . "U tanlanganda ch, sh, o', g' o'zi ç, ş, ö, ğ bo'ladi.`n"
+        . "Administrator ruxsati so'raladi.", APPNAME, "YesNo Iconi") = "Yes"
+        InstallLayout()
+}
 
 #SuspendExempt
 ^!y::Toggle()
@@ -133,6 +156,90 @@ Toggle() {
     Suspend(-1)
     UpdateMenu()
     Tip(A_IsSuspended ? "YangiAlifbo: O'CHIQ — oddiy yozish" : "YangiAlifbo: YOQILGAN — ç ş ö ğ")
+}
+
+; ---------- til ro'yxatiga qo'shish ----------
+; Windows'ning standart US klaviaturasi (KBDUS.DLL) «Oʻzbek — Yangi alifbo»
+; nomi bilan ro'yxatdan o'tkaziladi va O'zbek (lotin) tiliga qo'shiladi.
+; Shu klaviatura tanlanganda dastur harflarni o'giradi.
+
+; Ro'yxatdan o'tgan bo'lsa, uning kodini (masalan A0000443) qaytaradi
+LayoutKLID() {
+    try {
+        Loop Reg KL_ROOT, "K"
+            if RegRead(KL_ROOT "\" A_LoopRegName, "Layout Text", "") = LAYOUT_NAME
+                return StrUpper(A_LoopRegName)
+    }
+    return ""
+}
+
+RunPS(code, admin := false) {
+    f := A_Temp "\YangiAlifbo_" A_TickCount ".ps1"
+    FileAppend("$ErrorActionPreference = 'Stop'`r`n" code, f, "UTF-8")
+    try {
+        RunWait((admin ? "*RunAs " : "") 'powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' f '"', , "Hide")
+        ok := true
+    } catch
+        ok := false
+    try FileDelete(f)
+    return ok
+}
+
+InstallLayout() {
+    global TRIGGER
+    klid := LayoutKLID()
+    if !klid {
+        ok := RunPS("
+        (
+        $base = 'HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layouts'
+        $keys = Get-ChildItem $base
+        $ids = foreach ($k in $keys) { $v = (Get-ItemProperty $k.PSPath).'Layout Id'; if ($v) { [Convert]::ToInt32($v, 16) } }
+        $lid = '{0:x4}' -f ([int](($ids | Measure-Object -Maximum).Maximum) + 1)
+        $n = 0xa
+        do { $klid = ('{0:x}' -f $n) + '0000443'; $n++ } while (Test-Path (Join-Path $base $klid))
+        $p = New-Item -Path $base -Name $klid
+        New-ItemProperty -Path $p.PSPath -Name 'Layout File' -Value 'KBDUS.DLL' | Out-Null
+        New-ItemProperty -Path $p.PSPath -Name 'Layout Id' -Value $lid | Out-Null
+        )" "`r`nNew-ItemProperty -Path $p.PSPath -Name 'Layout Text' -Value '" LAYOUT_NAME "' | Out-Null", true)
+        klid := LayoutKLID()
+        if !ok || !klid {
+            MsgBox("Qo'shib bo'lmadi: administrator ruxsati berilmadi yoki xato yuz berdi.", APPNAME, "Icon!")
+            return
+        }
+    }
+    ; foydalanuvchining til ro'yxati: O'zbek (lotin) ichida faqat bizning klaviatura
+    RunPS(PS_UZ "
+    (
+    `r`n$uz = UzLang
+    if (-not $uz) { $l.Add('uz-Latn-UZ'); $uz = UzLang }
+    $uz.InputMethodTips.Clear()
+    )" "`r`n$uz.InputMethodTips.Add('0443:" klid "')`r`nSet-WinUserLanguageList $l -Force")
+    TRIGGER := UZ_LATN
+    IniWrite(TRIGGER, INI, "main", "trigger")
+    UpdateMenu()
+    MsgBox("Tayyor! Pastdagi til tugmasini bosing (yoki Win+Probel):`n"
+        . "«" LAYOUT_NAME "» (UZB) paydo bo'ldi.`n`n"
+        . "Uni tanlasangiz — yangi alifbo, ENG / RUS — oddiy yozish.`n"
+        . "Ro'yxatda ko'rinmasa, tizimdan chiqib qayta kiring.", APPNAME, "Iconi")
+}
+
+RemoveLayout() {
+    klid := LayoutKLID()
+    if !klid {
+        MsgBox("«" LAYOUT_NAME "» til ro'yxatida yo'q.", APPNAME)
+        return
+    }
+    if MsgBox("«" LAYOUT_NAME "» til ro'yxatidan olib tashlansinmi?", APPNAME, "YesNo Icon?") != "Yes"
+        return
+    RunPS(PS_UZ "
+    (
+    `r`n$uz = UzLang
+    if ($uz) {
+    )" "`r`n  [void]$uz.InputMethodTips.Remove('0443:" klid "')`r`n"
+    . "  if ($uz.InputMethodTips.Count -eq 0) { [void]$l.Remove($uz) }`r`n  Set-WinUserLanguageList $l -Force`r`n}")
+    RunPS("Remove-Item -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\" klid "' -Recurse", true)
+    UpdateMenu()
+    MsgBox("Olib tashlandi.", APPNAME)
 }
 
 ToggleStartup() {
