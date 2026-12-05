@@ -26,6 +26,7 @@ Hamma ishlov brauzerda bajariladi, matn hech qayerga yuborilmaydi.
 
 - **Windows (o‘rnatuvchi):** [`dist/YangiAlifbo-Setup.exe`](dist/) — Keyingi → O‘rnatish; til ro‘yxatiga «Oʻzbek — Yangi alifbo» qo‘shiladi.
 - **Windows (ko‘chma):** [`klaviatura/YangiAlifbo.ahk`](klaviatura/) — fonda ishlaydi, odatdagidek `ch, sh, o', g'` yozasiz, ular darhol `ç, ş, ö, ğ` bo‘ladi (Word, Telegram, brauzer…). Windows pastidagi til tugmasida **UZB** tanlanganda ishlaydi, ENG/RUS da oddiy yozadi.
+- **Android:** [`android/`](android/) — «Oʻzbek — Yangi alifbo» klaviaturasi (APK: Releases → android-latest).
 - **macOS:** [`mac/`](mac/) — «Oʻzbek — Yangi alifbo» klaviatura tartibi, kiritish manbalari ro‘yxatida chiqadi, fon dasturisiz.
 - **Brauzer/telefon:** konvertordagi **✍️ Yozish rejimi**.
 

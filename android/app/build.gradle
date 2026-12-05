@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Imzo kaliti GitHub Secrets orqali beriladi (android/README.md ga qarang).
+// Kalit bo'lmasa, APK debug kaliti bilan imzolanadi.
+def ks = System.getenv('KEYSTORE_FILE')
+
+android {
+    namespace 'uz.yangialifbo.keyboard'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'uz.yangialifbo.keyboard'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        release {
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ks ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
