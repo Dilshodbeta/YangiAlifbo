@@ -15,7 +15,7 @@ header{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wra
 header b{display:block;letter-spacing:.04em}header small{color:var(--muted);letter-spacing:.08em;font-size:11px}
 .sp{flex:1}
 .btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 16px;border-radius:11px;cursor:pointer;font:inherit;font-weight:650;min-height:44px}
-.btn:hover{border-color:var(--brand);color:var(--brand)}.btn.dl.pri{background:var(--ok);border-color:var(--ok)}.btn.dl.pri:hover{color:#fff;filter:brightness(1.1)}.btn:disabled{opacity:.6;cursor:wait}.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}.btn.sm{min-height:34px;padding:5px 12px;font-size:13px}
+.btn:hover{border-color:var(--brand);color:var(--brand)}.btn.dl.pri{background:var(--ok);border-color:var(--ok)}.btn.dl.pri:hover{color:#fff;filter:brightness(1.1)}.btn:disabled{opacity:.6;cursor:wait}.btn.live{display:inline-flex;align-items:center;gap:8px}.btn.live input{width:18px;height:18px;accent-color:var(--brand)}.btn.live.on{border-color:var(--brand);background:var(--soft);color:var(--brand)}.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}.btn.sm{min-height:34px;padding:5px 12px;font-size:13px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .kpis{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.kpi{border:1px solid var(--line);border-radius:11px;padding:8px 14px;background:var(--p2);min-width:120px}.kpi b{font-size:22px;display:block;line-height:1.2}.kpi span{font-size:12px;color:var(--muted)}
@@ -59,6 +59,8 @@ input[type=search],select{background:var(--panel);color:var(--text);border:1px s
   <div class="row" style="margin-top:10px">
     <button class="btn dl" id="dTxt">⬇ Yangi matnni TXT qilib yuklab olish</button>
     <button class="btn dl pri" id="dFile" hidden>⬇ Faylni yangi alifboda yuklab olish</button>
+    <span class="sp"></span>
+    <label class="btn live" title="Odatdagidek yozing: ch, sh, o', g' darhol ç, ş, ö, ğ bo‘ladi"><input type="checkbox" id="live"> ✍️ Yozish rejimi</label>
   </div>
   <div class="note" id="fi" style="margin-top:10px" hidden></div>
   <div class="kpis" id="kp"></div>
@@ -176,7 +178,11 @@ function select(id,go){
   if(go){scrollTo($("#pN"),$(`#pN mark[data-i="${id}"]`));if(cmpMode)scrollTo($("#pO"),$(`#pO mark[data-i="${id}"]`))}
 }
 document.addEventListener("click",e=>{const m=e.target.closest("mark[data-i]");if(m)return select(+m.dataset.i,false);const t=e.target.closest("tr[data-i]");if(t)select(+t.dataset.i,true)});
-$("#pO").addEventListener("input",e=>{if(e.target.id==="src"){labels=null;edited=true;run()}});$("#pol").onchange=run;$("#q").oninput=rows;$("#flt").onchange=rows;
+// yozish rejimi: maydonga odatdagidek yozilgan harflar darhol yangi alifboga o'tadi
+function liveConv(t){const v=t.value,p=t.selectionStart,a=convert(v.slice(0,p),"convert",true).conv,b=convert(v.slice(p),"convert",true).conv;if(a+b!==v){t.value=a+b;t.setSelectionRange(a.length,a.length)}}
+function setLive(on){$("#live").checked=on;$("#live").parentNode.classList.toggle("on",on);$("#hO").textContent=on?"YOZISH REJIMI — odatdagidek yozing (ch, sh, o', g')":"ASL MATN (tahrirlash mumkin)";try{localStorage.setItem("ya_live",on?"1":"")}catch{}}
+$("#live").onchange=e=>{if(e.target.checked&&cmpMode)$("#cmp").click();setLive(e.target.checked);if(e.target.checked){S().focus();liveConv(S());run()}};
+$("#pO").addEventListener("input",e=>{if(e.target.id==="src"){if($("#live").checked&&!e.isComposing)liveConv(e.target);labels=null;edited=true;run()}});$("#pol").onchange=run;$("#q").oninput=rows;$("#flt").onchange=rows;
 $("#grey").onchange=e=>document.body.classList.toggle("nogrey",!e.target.checked);
 $("#cO").onclick=()=>copy(S().value,"Asl matn nusxalandi");$("#cN").onclick=()=>copy(R.conv,"Yangi matn nusxalandi");
 $("#clr").onclick=()=>{S().value="";setOrig(null);$("#fi").hidden=true;if(cmpMode)$("#cmp").click();run();S().focus()};
@@ -283,11 +289,12 @@ $("#file").onchange=async e=>{
     run();
   }catch(err){toast("Faylni ochib bo‘lmadi: "+(err&&err.message||err))}
 };
-$("#cmp").onclick=()=>{cmpMode=!cmpMode;$("#cmp").classList.toggle("pri",cmpMode);$("#cmp").textContent=cmpMode?"Tahrirlash rejimi":"Taqqoslash";
+$("#cmp").onclick=()=>{cmpMode=!cmpMode;if(cmpMode&&$("#live").checked)setLive(false);$("#cmp").classList.toggle("pri",cmpMode);$("#cmp").textContent=cmpMode?"Tahrirlash rejimi":"Taqqoslash";
   if(cmpMode){drawLeft();$("#hO").textContent="ASL MATN (o‘zgaradigan belgilar to‘q sariq)"}else{$("#pO").innerHTML='<textarea id="src" spellcheck="false"></textarea>';const n=$("#src");n.value=R?R.seg.map(s=>s.c?s.c.orig:s.t).join(""):"";n.placeholder="Eski lotin alifbosidagi matnni shu yerga yozing…";$("#hO").textContent="ASL MATN (tahrirlash mumkin)"}};
 $("#theme").onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==="dark"?"light":"dark"};
 if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";
 S().value=SAMPLE;run();
+try{if(localStorage.getItem("ya_live"))setLive(true)}catch{}
 </script>
 </body>
 </html>

@@ -16,9 +16,16 @@ O‘zbek lotin matnini yangi alifboga o‘giradigan brauzer ilovasi.
 - Noaniq holatlar (so‘z oxiridagi apostrof, Ó/Ǵ shakllari, O'Brien kabi ismlar) sariq bilan belgilanadi
 - DOCX (kolontitul, izoh, jadval katakchalari bilan), XLSX va TXT fayllarni ochadi
 - O‘zgarishlar tarixi: qidiruv, filtr, joylashuv (qator/ustun, xatboshi, katakcha)
+- Yangi alifbodagi faylni yuklab olish: TXT, hamda formatlashi saqlangan DOCX/XLSX
+- ✍️ Yozish rejimi: odatdagidek yozing, harflar darhol yangi alifboga o‘tadi
 - Taqqoslash rejimi, yorug‘/qorong‘i mavzu
 
 Hamma ishlov brauzerda bajariladi, matn hech qayerga yuborilmaydi.
+
+## Har qanday dasturda yangi alifboda yozish
+
+- **Windows:** [`klaviatura/YangiAlifbo.ahk`](klaviatura/) — fonda ishlaydi, odatdagidek `ch, sh, o', g'` yozasiz, ular darhol `ç, ş, ö, ğ` bo‘ladi (Word, Telegram, brauzer…). Yoqish/o‘chirish: Ctrl+Alt+Y.
+- **Brauzer/telefon:** konvertordagi **✍️ Yozish rejimi**.
 
 ## Ishga tushirish
 
