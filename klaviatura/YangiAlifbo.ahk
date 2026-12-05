@@ -19,6 +19,7 @@ INI     := A_AppData "\YangiAlifbo.ini"
 UZ_LATN := 0x0443                       ; O'zbek (lotin)
 LAYOUT_NAME := "Oʻzbek — Yangi alifbo"  ; til ro'yxatida ko'rinadigan nom
 KL_ROOT := "HKLM\SYSTEM\CurrentControlSet\Control\Keyboard Layouts"
+INSTALLED := FileExist(A_ScriptDir "\installed.txt") != ""   ; Setup qo'yadigan belgi
 
 ; PowerShell yordamchisi: foydalanuvchining O'zbek (lotin) tili
 PS_UZ := "
@@ -61,10 +62,14 @@ A_TrayMenu.Delete()
 A_TrayMenu.Add(M_ON, (*) => Toggle())
 A_TrayMenu.Add(M_LANG, (*) => ToggleLangMode())
 A_TrayMenu.Add(M_SET, (*) => SetTriggerLang())
-A_TrayMenu.Add(M_START, (*) => ToggleStartup())
-A_TrayMenu.Add()
-A_TrayMenu.Add(M_ADD, (*) => InstallLayout())
-A_TrayMenu.Add(M_DEL, (*) => RemoveLayout())
+; O'rnatuvchi (Setup) bilan o'rnatilgan bo'lsa, avtomatik ishga tushirish va
+; til ro'yxatini o'rnatuvchi boshqaradi — bu bandlar faqat ko'chma nusxada
+if !INSTALLED {
+    A_TrayMenu.Add(M_START, (*) => ToggleStartup())
+    A_TrayMenu.Add()
+    A_TrayMenu.Add(M_ADD, (*) => InstallLayout())
+    A_TrayMenu.Add(M_DEL, (*) => RemoveLayout())
+}
 A_TrayMenu.Add()
 A_TrayMenu.Add("Qoidalar", (*) => ShowRules())
 A_TrayMenu.Add("Chiqish", (*) => ExitApp())
@@ -75,7 +80,7 @@ TrayTip(TRIGGER
     : "Odatdagidek yozing: ch, sh, o', g' o'zi ç, ş, ö, ğ bo'ladi.`nO'chirish: Ctrl+Alt+Y", APPNAME " ishga tushdi")
 
 ; Birinchi ishga tushishda til ro'yxatiga qo'shishni taklif qilamiz
-if !LayoutKLID() && IniRead(INI, "main", "asked", "") = "" {
+if !INSTALLED && !LayoutKLID() && IniRead(INI, "main", "asked", "") = "" {
     IniWrite(1, INI, "main", "asked")
     if MsgBox("Windows pastidagi til ro'yxatiga (ENG, RUS yoniga)`n«" LAYOUT_NAME "» qo'shilsinmi?`n`n"
         . "U tanlanganda ch, sh, o', g' o'zi ç, ş, ö, ğ bo'ladi.`n"
@@ -263,10 +268,12 @@ UpdateMenu() {
         A_TrayMenu.Uncheck(M_ON)
     else
         A_TrayMenu.Check(M_ON)
-    if FileExist(LNK)
-        A_TrayMenu.Check(M_START)
-    else
-        A_TrayMenu.Uncheck(M_START)
+    if !INSTALLED {
+        if FileExist(LNK)
+            A_TrayMenu.Check(M_START)
+        else
+            A_TrayMenu.Uncheck(M_START)
+    }
     if TRIGGER
         A_TrayMenu.Check(M_LANG)
     else

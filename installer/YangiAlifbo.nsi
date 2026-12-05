@@ -1,0 +1,139 @@
+; ============================================================
+;  YangiAlifbo — Windows o'rnatuvchisi (NSIS)
+;  Muallif: Juraqulov Dilshod
+;  Yig'ish:  makensis YangiAlifbo.nsi   ->  YangiAlifbo-Setup.exe
+;  build/ papkasida bo'lishi kerak: YangiAlifbo.exe (AutoHotkey v2 64-bit,
+;  nomi o'zgartirilgan), YangiAlifbo.ahk, Qollanma.txt
+; ============================================================
+Unicode true
+!include "MUI2.nsh"
+!include "x64.nsh"
+!include "LogicLib.nsh"
+
+!define APP      "YangiAlifbo"
+!define APPNAME  "YangiAlifbo — yangi alifbo klaviaturasi"
+!define VERSION  "1.0.0"
+!define AUTHOR   "Juraqulov Dilshod"
+!define UNKEY    "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}"
+!define RUNKEY   "Software\Microsoft\Windows\CurrentVersion\Run"
+
+Name "${APPNAME}"
+OutFile "YangiAlifbo-Setup.exe"
+InstallDir "$PROGRAMFILES64\${APP}"
+RequestExecutionLevel admin
+SetCompressor /SOLID lzma
+BrandingText "${APP} ${VERSION} · ${AUTHOR}"
+
+VIProductVersion "${VERSION}.0"
+VIAddVersionKey "ProductName" "${APP}"
+VIAddVersionKey "FileDescription" "${APPNAME} — o'rnatuvchi"
+VIAddVersionKey "CompanyName" "${AUTHOR}"
+VIAddVersionKey "LegalCopyright" "© ${AUTHOR}"
+VIAddVersionKey "FileVersion" "${VERSION}"
+VIAddVersionKey "ProductVersion" "${VERSION}"
+
+!define MUI_ABORTWARNING
+!define MUI_WELCOMEPAGE_TITLE "YangiAlifbo o'rnatuvchisi"
+!define MUI_WELCOMEPAGE_TEXT "Bu dastur Windows til ro'yxatiga (ENG, RUS yoniga) «Oʻzbek — Yangi alifbo» klaviaturasini qo'shadi.$\r$\n$\r$\nU tanlanganda odatdagidek yozasiz:$\r$\n    ch → ç     sh → ş     o' → ö     g' → ğ$\r$\n$\r$\nENG / RUS tanlansa — oddiy yozish. Tilni Win+Probel yoki Alt+Shift bilan almashtirasiz.$\r$\n$\r$\nDavom etish uchun «Keyingi» ni bosing."
+!define MUI_FINISHPAGE_TITLE "Tayyor!"
+!define MUI_FINISHPAGE_TEXT "«Oʻzbek — Yangi alifbo» til ro'yxatiga qo'shildi.$\r$\n$\r$\nPastdagi til tugmasini bosing (yoki Win+Probel) va uni tanlang.$\r$\n$\r$\nRo'yxatda ko'rinmasa, tizimdan chiqib qayta kiring."
+!define MUI_FINISHPAGE_RUN "$INSTDIR\YangiAlifbo.exe"
+!define MUI_FINISHPAGE_RUN_TEXT "Hozir ishga tushirish"
+!define MUI_FINISHPAGE_SHOWREADME "$INSTDIR\Qollanma.txt"
+!define MUI_FINISHPAGE_SHOWREADME_TEXT "Qo'llanmani ochish"
+!define MUI_FINISHPAGE_SHOWREADME_NOTCHECKED
+
+!insertmacro MUI_PAGE_WELCOME
+!insertmacro MUI_PAGE_INSTFILES
+!insertmacro MUI_PAGE_FINISH
+!insertmacro MUI_UNPAGE_CONFIRM
+!insertmacro MUI_UNPAGE_INSTFILES
+!insertmacro MUI_LANGUAGE "Uzbek"
+
+Function .onInit
+  ${IfNot} ${RunningX64}
+    MessageBox MB_ICONSTOP "YangiAlifbo 64-bit Windows talab qiladi."
+    Abort
+  ${EndIf}
+  SetRegView 64
+FunctionEnd
+
+Function un.onInit
+  SetRegView 64
+FunctionEnd
+
+Section "Install"
+  ; ishlab turgan eski nusxalarni yopish
+  nsExec::Exec 'taskkill /F /IM YangiAlifbo.exe'
+  Sleep 500
+
+  SetOutPath "$INSTDIR"
+  File "build\YangiAlifbo.exe"
+  File "build\YangiAlifbo.ahk"
+  File "build\Qollanma.txt"
+  File "add_layout.ps1"
+  File "remove_layout.ps1"
+  FileOpen $0 "$INSTDIR\installed.txt" w
+  FileWrite $0 "${VERSION}"
+  FileClose $0
+
+  ; eski sozlama va ko'chma nusxaning avtomatik ishga tushirish yorlig'i
+  SetShellVarContext current
+  Delete "$APPDATA\YangiAlifbo.ini"
+  Delete "$SMSTARTUP\YangiAlifbo.lnk"
+
+  ; klaviaturani ro'yxatdan o'tkazish va til ro'yxatiga qo'shish
+  DetailPrint "«Oʻzbek — Yangi alifbo» til ro'yxatiga qo'shilmoqda…"
+  ${DisableX64FSRedirection}
+  nsExec::ExecToLog 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\add_layout.ps1" "$INSTDIR"'
+  Pop $1
+  ${EnableX64FSRedirection}
+  ${If} $1 != 0
+    MessageBox MB_ICONEXCLAMATION "Til ro'yxatiga qo'shishda xato yuz berdi (kod $1).$\r$\nDastur baribir o'rnatildi — UZB tilini qo'lda qo'shishingiz mumkin."
+  ${EndIf}
+
+  ; Windows bilan birga ishga tushish (barcha foydalanuvchilar)
+  WriteRegStr HKLM "${RUNKEY}" "${APP}" '"$INSTDIR\YangiAlifbo.exe"'
+
+  ; Start menyusi
+  SetShellVarContext all
+  CreateDirectory "$SMPROGRAMS\${APP}"
+  CreateShortcut "$SMPROGRAMS\${APP}\YangiAlifbo.lnk" "$INSTDIR\YangiAlifbo.exe"
+  CreateShortcut "$SMPROGRAMS\${APP}\Qo'llanma.lnk" "$INSTDIR\Qollanma.txt"
+  CreateShortcut "$SMPROGRAMS\${APP}\O'chirish.lnk" "$INSTDIR\Uninstall.exe"
+
+  ; «Programmalar va komponentlar» ro'yxati
+  WriteUninstaller "$INSTDIR\Uninstall.exe"
+  WriteRegStr HKLM "${UNKEY}" "DisplayName" "${APPNAME}"
+  WriteRegStr HKLM "${UNKEY}" "DisplayVersion" "${VERSION}"
+  WriteRegStr HKLM "${UNKEY}" "Publisher" "${AUTHOR}"
+  WriteRegStr HKLM "${UNKEY}" "DisplayIcon" "$INSTDIR\YangiAlifbo.exe"
+  WriteRegStr HKLM "${UNKEY}" "InstallLocation" "$INSTDIR"
+  WriteRegStr HKLM "${UNKEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
+  WriteRegDWORD HKLM "${UNKEY}" "NoModify" 1
+  WriteRegDWORD HKLM "${UNKEY}" "NoRepair" 1
+SectionEnd
+
+Section "Uninstall"
+  nsExec::Exec 'taskkill /F /IM YangiAlifbo.exe'
+  Sleep 500
+  ${DisableX64FSRedirection}
+  nsExec::ExecToLog 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\remove_layout.ps1" "$INSTDIR"'
+  ${EnableX64FSRedirection}
+
+  DeleteRegValue HKLM "${RUNKEY}" "${APP}"
+  DeleteRegKey HKLM "${UNKEY}"
+  SetShellVarContext all
+  RMDir /r "$SMPROGRAMS\${APP}"
+  SetShellVarContext current
+  Delete "$APPDATA\YangiAlifbo.ini"
+  Delete "$INSTDIR\YangiAlifbo.exe"
+  Delete "$INSTDIR\YangiAlifbo.ahk"
+  Delete "$INSTDIR\Qollanma.txt"
+  Delete "$INSTDIR\add_layout.ps1"
+  Delete "$INSTDIR\remove_layout.ps1"
+  Delete "$INSTDIR\klid.txt"
+  Delete "$INSTDIR\installed.txt"
+  Delete "$INSTDIR\Uninstall.exe"
+  RMDir "$INSTDIR"
+SectionEnd
