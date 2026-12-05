@@ -24,7 +24,7 @@ Hamma ishlov brauzerda bajariladi, matn hech qayerga yuborilmaydi.
 
 ## Har qanday dasturda yangi alifboda yozish
 
-- **Windows:** [`klaviatura/YangiAlifbo.ahk`](klaviatura/) — fonda ishlaydi, odatdagidek `ch, sh, o', g'` yozasiz, ular darhol `ç, ş, ö, ğ` bo‘ladi (Word, Telegram, brauzer…). Yoqish/o‘chirish: Ctrl+Alt+Y.
+- **Windows:** [`klaviatura/YangiAlifbo.ahk`](klaviatura/) — fonda ishlaydi, odatdagidek `ch, sh, o', g'` yozasiz, ular darhol `ç, ş, ö, ğ` bo‘ladi (Word, Telegram, brauzer…). Windows pastidagi til tugmasida **UZB** tanlanganda ishlaydi, ENG/RUS da oddiy yozadi.
 - **Brauzer/telefon:** konvertordagi **✍️ Yozish rejimi**.
 
 ## Ishga tushirish

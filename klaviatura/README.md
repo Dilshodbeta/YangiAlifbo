@@ -11,20 +11,42 @@ Odatdagidek yozing — harflar o‘zi yangi alifboga o‘tadi. Hamma dasturda is
 
 Tutuq belgisi sifatida `'` `` ` `` `‘` `’` `ʻ` `ʼ` hammasi taniladi. `ma'no`, `a'zo` kabi so‘zlar o‘zgarmaydi. Kirill harflarida yozilgan matnga ta’sir qilmaydi.
 
-## O‘rnatish
+## Windows pastidagi til tugmasi bilan ishlash
+
+Dastur soat yonidagi til tugmasiga bog‘langan:
+
+| Tugmada | Natija |
+|---------|--------|
+| **UZB** | `ch, sh, o', g'` → `ç, ş, ö, ğ` |
+| ENG, RUS | oddiy yozish, hech narsa o‘zgarmaydi |
+
+Tilni odatdagidek **Win+Probel** yoki **Alt+Shift** bilan almashtirasiz — inglizcha yozganda ENG ga o‘ting, xolos.
+
+### 1. UZB ni til tugmasiga qo‘shish (bir marta)
+
+**Sozlamalar → Vaqt va til → Til va mintaqa → Til qo‘shish** → «O‘zbek (lotin)» (Uzbek Latin) ni tanlang. Tugmada **UZB** paydo bo‘ladi; tugmalar joylashuvi oddiy lotin (US) bo‘lib qoladi.
+
+### 2. Dasturni o‘rnatish
 
 1. **AutoHotkey v2** ni o‘rnating (bepul): https://www.autohotkey.com
-2. `YangiAlifbo.ahk` faylini ikki marta bosing — soat yonida (tray) belgi paydo bo‘ladi.
-3. Har safar kompyuter yonganda o‘zi ishga tushishi uchun: tray belgisini o‘ng tugma bilan bosing → **Windows bilan birga ishga tushirish**.
+2. `YangiAlifbo.ahk` ni ikki marta bosing — soat yonida belgi paydo bo‘ladi.
+3. Belgini o‘ng tugma bilan bosing → **Windows bilan birga ishga tushirish**.
 
-### AutoHotkey o‘rnatmasdan EXE qilish
+Dastur UZB tilini o‘zi topadi. UZB qo‘shilmagan bo‘lsa, har doim (har qanday tilda) ishlaydi.
+
+### Boshqa tilga bog‘lash
+
+Istalgan tilni (masalan, TUR yoki o‘zingizning maxsus klaviaturangizni) tanlab **Ctrl+Alt+L** bosing — yangi alifbo shu tilda ishlaydi. Menyudagi «Faqat tanlangan tilda» belgisini olib tashlasangiz, har qanday tilda ishlaydi.
+
+### EXE qilish (AutoHotkey o‘rnatmasdan tarqatish)
 
 AutoHotkey o‘rnatilgan kompyuterda `YangiAlifbo.ahk` ni o‘ng tugma bilan bosing → **Compile Script**. Hosil bo‘lgan `YangiAlifbo.exe` ni boshqa kompyuterlarga hech narsa o‘rnatmasdan tarqatish mumkin.
 
 ## Boshqaruv
 
-- **Ctrl+Alt+Y** — yoqish / o‘chirish. Inglizcha yoki boshqa lotin yozuvli tilda yozganda (chat, show…) vaqtincha o‘chiring.
-- Tray menyusi: yoqish/o‘chirish, avtomatik ishga tushirish, qoidalar, chiqish.
+- **Ctrl+Alt+Y** — butunlay yoqish / o‘chirish
+- **Ctrl+Alt+L** — hozirgi tilni «yangi alifbo tili» qilib belgilash
+- Tray menyusi: yoqish/o‘chirish, faqat tanlangan tilda, avtomatik ishga tushirish, qoidalar, chiqish
 
 ## Telefon va brauzer
 
