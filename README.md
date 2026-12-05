@@ -22,8 +22,8 @@ Hamma ishlov brauzerda bajariladi, matn hech qayerga yuborilmaydi.
 
 ## Ishga tushirish
 
-`index.html` faylini brauzerda oching. GitHub Pages yoqilsa, sahifa shu manzilda ishlaydi:
-`https://dilshodbeta.github.io/YangiAlifbo/`
+Konvertor `alifbo/index.html` da joylashgan — faylni brauzerda oching yoki `node server.js` bilan serverni ishga tushirib `/alifbo/` ga kiring. GitHub Pages yoqilsa:
+`https://dilshodbeta.github.io/YangiAlifbo/alifbo/`
 
 ## Muallif
 

@@ -1,234 +1,136 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uz">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UZBEK ALPHABET AI CONVERTER PRO — Matn konvertori</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<style>
-:root{--bg:#f4f6fb;--panel:#fff;--p2:#f8f9fc;--text:#142033;--muted:#667389;--line:#e3e8f0;--brand:#4f46e5;--soft:#eceaff;--gbg:#a8efb8;--gink:#0a3a18;--ybg:#ffe36e;--yink:#4a3900;--grey:#e9edf3;--obg:#ffd8ae;--oink:#5a2d00;--ok:#12803c;--warn:#b45309}
-[data-theme=dark]{--bg:#0c111d;--panel:#141b2b;--p2:#18213a;--text:#e7ecf5;--muted:#93a0b6;--line:#26314a;--brand:#8b92ff;--soft:#232a52;--gbg:#1f7a3f;--gink:#e6ffee;--ybg:#7d6500;--yink:#fff2b8;--grey:#202a40;--obg:#6b3a0a;--oink:#ffe2c2;--ok:#4ade80;--warn:#fbbf24}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.wrap{max-width:1300px;margin:0 auto;padding:18px 18px 60px}
-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-.logo{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#4f46e5,#6d63ff);color:#fff;display:grid;place-items:center;font-weight:800;font-size:23px}
-header b{display:block;letter-spacing:.04em}header small{color:var(--muted);letter-spacing:.08em;font-size:11px}
-.sp{flex:1}
-.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 16px;border-radius:11px;cursor:pointer;font:inherit;font-weight:650;min-height:44px}
-.btn:hover{border-color:var(--brand);color:var(--brand)}.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}.btn.sm{min-height:34px;padding:5px 12px;font-size:13px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.kpis{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.kpi{border:1px solid var(--line);border-radius:11px;padding:8px 14px;background:var(--p2);min-width:120px}.kpi b{font-size:22px;display:block;line-height:1.2}.kpi span{font-size:12px;color:var(--muted)}
-.chip{padding:3px 10px;border-radius:99px;background:var(--grey);font-size:12.5px;font-weight:650;white-space:nowrap}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:4px 0 10px}.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px;border:1px solid rgba(0,0,0,.15)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.pane{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;min-width:0}
-.pane h4{margin:0;padding:9px 14px;border-bottom:1px solid var(--line);background:var(--p2);font-size:12.5px;letter-spacing:.07em;display:flex;align-items:center;gap:8px}
-.body{padding:14px;height:min(52vh,460px);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.8}
-textarea{width:100%;height:100%;border:0;background:transparent;color:inherit;font:inherit;resize:none;padding:0}textarea:focus{outline:none}
-mark{color:inherit;border-radius:4px;padding:1px 2px;cursor:pointer;font-weight:700}
-mark.c.s1{background:var(--gbg);color:var(--gink)}mark.c.s2{background:var(--ybg);color:var(--yink)}mark.o{background:var(--obg);color:var(--oink)}mark.o.s2{background:var(--ybg);color:var(--yink)}
-mark.sel{outline:3px solid var(--brand);outline-offset:1px}
-.u{background:var(--grey);border-radius:3px}.nogrey .u{background:none}
-.detail{border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:14px;background:var(--panel);padding:12px 16px;margin-bottom:14px;min-height:74px}
-.detail.s1{border-left-color:var(--ok)}.detail.s2{border-left-color:var(--warn)}.hint{color:var(--muted);padding-top:12px}
-.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 22px;margin-top:8px}.dg small{display:block;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}.dg span{font-weight:650;overflow-wrap:anywhere}
-.big{font-size:26px;font-weight:800;font-family:ui-monospace,Consolas,monospace}
-.badge{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}.b1{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.b2{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
-table{border-collapse:collapse;width:100%}th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line)}th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--p2);position:sticky;top:0}
-tr.k{cursor:pointer}tr.k:hover td{background:var(--p2)}tr.sel td{background:var(--soft)!important}.mono{font-family:ui-monospace,Consolas,monospace}
-.tw{overflow:auto;max-height:380px;border:1px solid var(--line);border-radius:10px}
-input[type=search],select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:42px;font:inherit}input[type=search]{flex:1;min-width:180px}
-.note{font-size:13px;color:var(--muted)}
-.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.rule{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--p2);text-align:center;font-size:20px;font-weight:800}.rule em{font-style:normal;color:var(--brand)}
-#toast{position:fixed;right:16px;bottom:16px;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:11px;font-weight:600;display:none}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.body{height:300px}.rules{grid-template-columns:1fr 1fr}}
-</style>
+<title>Kelajak Mahsulot Studiyasi</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-<header><div class="logo">Ö</div><div><b>UZBEK ALPHABET AI CONVERTER PRO</b><small>MATN KONVERTORI · BRAUZERDA ISHLAYDI</small></div><span class="sp"></span><button class="btn" id="theme">🌓 Mavzu</button></header>
-
-<div class="card">
-  <div class="row">
-    <button class="btn" id="cO">Asl matnni nusxalash</button><button class="btn pri" id="cN">Yangisini nusxalash</button>
-    <label class="btn pri" for="file">📂 Fayl ochish (Word · Excel · TXT)</label><input id="file" type="file" accept=".docx,.xlsx,.txt,text/plain" hidden>
-    <button class="btn" id="clr">Tozalash</button><button class="btn" id="smp">Namuna</button>
-    <span class="sp"></span><button class="btn" id="cmp">Taqqoslash</button>
+<header class="top">
+  <div class="wrap">
+    <h1>Kelajak Mahsulot Studiyasi</h1>
+    <p>Kelajak sintezi: kelajak maydonini xaritalash → teskari xaritalash → muammoni hal qiladigan artefakt</p>
   </div>
-  <div class="note" id="fi" style="margin-top:10px" hidden></div>
-  <div class="kpis" id="kp"></div>
-</div>
+</header>
 
-<div class="legend"><span><i style="background:var(--gbg)"></i>Yashil — o‘zgartirilgan</span><span><i style="background:var(--ybg)"></i>Sariq — tekshirilsin</span><span><i style="background:var(--grey)"></i>Kulrang — o‘zgarmagan</span><span><i style="background:var(--obg)"></i>Asl belgilar</span>
-<label><input type="checkbox" id="grey" checked> Kulrang fon</label>
-<label>Noaniqlar: <select id="pol"><option value="convert">o‘zgartirib, sariq belgilash</option><option value="skip">o‘zgartirmay, sariq belgilash</option></select></label></div>
+<nav class="steps wrap" id="steps"></nav>
 
-<div class="detail" id="detail"></div>
+<main class="wrap">
+  <!-- 1A -->
+  <section class="step" data-step="1">
+    <h2>1. Boshlang'ich nuqta <small>(1A varaq)</small></h2>
+    <p class="hint">Kelajak maydonining markazini yarating. To'rt qatorning har biriga 4 tadan, jami 16 ta doira to'ldiring, so'ng ularni aralashtirib 3 ta boshlang'ich nuqta tuzing. Shaxsiy qiziqishingizga ergashing.</p>
+    <div id="rows"></div>
+    <div class="row"><button id="sample" class="btn ghost">Namuna bilan to'ldirish</button><button id="suggest" class="btn">↻ Aralashtirib taklif qilish</button></div>
+    <h3>Kombinatsiya: 3 ta boshlang'ich nuqta</h3>
+    <p class="hint">Qatorlardan elementlarni birlashtiring. Nuqta juda keng ham, juda tor ham bo'lmasin.</p>
+    <div id="combos"></div>
+    <p class="hint">Eng qiziqini tanlang — u keyingi qadamlarda markaz bo'ladi:</p>
+    <div id="startpick" class="row"></div>
+  </section>
 
-<div class="grid">
-  <section class="pane"><h4 id="hO">ASL MATN (tahrirlash mumkin)</h4><div class="body" id="pO"><textarea id="src" spellcheck="false" placeholder="Eski lotin alifbosidagi matnni shu yerga yozing yoki joylashtiring…"></textarea></div></section>
-  <section class="pane"><h4>YANGI ALIFBO (O‘ZGARGANLAR BELGILANGAN)</h4><div class="body" id="pN"></div></section>
-</div>
+  <!-- 1B -->
+  <section class="step" data-step="2" hidden>
+    <h2>2. Kelajak g'ildiragi <small>(1B varaq)</small></h2>
+    <p class="hint">Markazdan tashqariga xaritalang: 2 ta ijobiy (yashil) va 2 ta salbiy (qizil) 1-tartibli oqibat. Har biridan 2-tartibli (tadqiqot asosida) va 3-tartibli (qo'shni sohalar, izlanishli) oqibatlarga o'ting. Kim, qayerda va qachon ta'sirlanishini o'ylang.</p>
+    <div class="center" id="center"></div>
+    <div id="wheel" class="wheel"></div>
+  </section>
 
-<section class="card" style="margin-top:14px">
-  <div class="row"><h3 style="margin:0">O‘ZGARISHLAR TARIXI</h3><span class="sp"></span><div class="row" id="chips"></div></div>
-  <div class="row" style="margin:12px 0"><input type="search" id="q" placeholder="O‘zgargan so‘zlarni qidirish…"><select id="flt"><option value="all">Barcha turlar</option><option value="ch">Ch → Ç</option><option value="sh">Sh → Ş</option><option value="o">Oʻ → Ö</option><option value="g">Gʻ → Ğ</option><option value="u">Noaniq (sariq)</option></select></div>
-  <div class="tw"><table><thead><tr><th>No.</th><th>Asl</th><th>Yangi</th><th>So‘z</th><th>Joylashuv</th><th>Holat</th></tr></thead><tbody id="rows"></tbody></table></div>
-  <div class="note" id="cnt" style="margin-top:8px"></div>
-</section>
+  <!-- 1C -->
+  <section class="step" data-step="3" hidden>
+    <h2>3. Kelajak konusi: tekis <small>(1C varaq)</small></h2>
+    <p class="hint">G'ildirakdagi 10–15 ta tugunni tanlab, har birini kelajak turiga joylang. Imkonsiz kelajakni ham yozing: tarix "imkonsiz" narsalar doim sodir bo'lishini ko'rsatgan.</p>
+    <div class="legend" id="legend"></div>
+    <div id="cone1"></div>
+  </section>
 
-<section class="card">
-  <h3 style="margin:0 0 10px">Konvertatsiya qoidalari</h3>
-  <div class="rules"><div class="rule">Ch → <em>Ç</em></div><div class="rule">Sh → <em>Ş</em></div><div class="rule">Oʻ → <em>Ö</em></div><div class="rule">Gʻ → <em>Ğ</em></div></div>
-  <p class="note">Tanilgan apostroflar: <span class="mono">' ’ ‘ ` ´ ʼ ʻ ʹ ʽ ʾ ʿ ′ ‵ ‛ ꞌ ＇ ˊ ˋ</span> va birlashtiruvchi belgilar (U+0300, 0301, 0312–0315, 0357). Katta/kichik harf saqlanadi; <i>ma'no, a'zo, don't</i>, tinish belgilari va kirill matn o‘zgarmaydi.
-  <b>Noaniq (sariq):</b> so‘z oxiridagi ' yoki ’, Ó/Ò/Ǵ kabi urg‘uli shakllar, O'Brien kabi chet ismlar.</p>
-  <p class="note"><b>Eslatma:</b> bu sahifa DOCX, XLSX va TXT fayllarni ochib, ulardagi matnni konvertatsiya qiladi (hamma narsa brauzeringizda bajariladi, hech qayerga yuborilmaydi). Sahifada fayl yuklab olish bloklangan, shuning uchun natija «Yangisini nusxalash» orqali olinadi; formatlashni saqlagan holda yangi DOCX/XLSX/PDF fayl yaratish va OCR uchun to‘liq loyihadagi server qismi kerak.</p>
-</section>
-</div>
-<div id="toast"></div>
+  <!-- 1D -->
+  <section class="step" data-step="4" hidden>
+    <h2>4. Kelajak konusi: loyihalangan <small>(1D varaq)</small></h2>
+    <p class="hint">Tugunlarni vaqtga bog'lang: hozir, yaqin, o'rta yoki uzoq kelajak. Avval boshlang'ich nuqtangizning o'tmishini yozing: nimaning ustiga qurayotganingizni tushunasiz.</p>
+    <label>O'tmish (−1): boshlang'ich nuqtangiz bilan bog'liq qisqa tavsif
+      <textarea data-k="past" rows="3" placeholder="Bu mavzu avval qanday bo'lgan, qanday rivojlangan?"></textarea>
+    </label>
+    <div id="cone2"></div>
+    <div id="matrix"></div>
+  </section>
 
-<script>
-// ---- engine (mirror of backend/app/engine.py) ----
-const APOS="'’‘`´ʼʻʹʽʾʿ′‵‛ꞌ＇ˊˋ᾿῾";
-const AMB="'’", COMB="̀́̒̓̔͗̕";
-const PRE={"Ó":["Ö","o"],"ó":["ö","o"],"Ò":["Ö","o"],"ò":["ö","o"],"Ǵ":["Ğ","g"],"ǵ":["ğ","g"]};
-const NAMES=new Set(["o'clock","o'brien","o'connor","o'neil","o'neill","o'reilly","o'hara","o'donnell","o'sullivan","o'kelly","o'malley","o'leary","g'day"]);
-const RULES={ch:"Ch/ch → Ç/ç: «c»+«h» birikmasi bitta harfga almashtiriladi",sh:"Sh/sh → Ş/ş: «s»+«h» birikmasi bitta harfga almashtiriladi",o:"Oʻ/oʻ → Ö/ö: «o» + tutuq belgisi (har xil apostrof/kodlash) → «ö»",g:"Gʻ/gʻ → Ğ/ğ: «g» + tutuq belgisi (har xil apostrof/kodlash) → «ğ»"};
-const WHY={end:"Tutuq belgisi so‘z oxirida va oddiy apostrof/tirnoq bo‘lishi mumkin — tekshiring",accent:"Urg‘u/diakritik belgili shakl (Ó, Ò, Ǵ yoki o+◌́) — o‘zbekcha tutuq ekanini tekshiring",name:"Chet el ismi/so‘zi bo‘lishi mumkin (masalan, O'Brien) — tekshiring"};
-const esc2=s=>s.replace(/[\\\]^-]/g,"\\$&");
-const AP="["+esc2(APOS)+"]",CM="["+esc2(COMB)+"]";
-const RE=new RegExp("(?<dg>[CcSs][Hh])|(?<og>[OoGg])(?:(?<ap>"+AP+")(?:"+CM+")*|(?<cm>"+CM+"+))|(?<pre>["+Object.keys(PRE).join("")+"])","gu");
-const isWC=c=>/[\p{L}\p{N}\p{M}]/u.test(c)||APOS.includes(c)||COMB.includes(c);
-function convert(text,policy,accents){
-  const ch=[];let m;RE.lastIndex=0;
-  while((m=RE.exec(text))){
-    const o=m[0],s=m.index,e=s+o.length;let type,nw,reason=null;
-    if(m.groups.dg){type=o[0].toLowerCase()==="c"?"ch":"sh";nw=type==="ch"?"ç":"ş";if(o[0]!==o[0].toLowerCase())nw=nw.toUpperCase()}
-    else if(m.groups.og){type="Oo".includes(o[0])?"o":"g";nw=type==="o"?"ö":"ğ";if(o[0]!==o[0].toLowerCase())nw=nw.toUpperCase();
-      if(m.groups.cm)reason="accent";else if(AMB.includes(o[1])&&!(e<text.length&&/\p{L}/u.test(text[e])))reason="end"}
-    else{if(!accents)continue;[nw,type]=PRE[o];reason="accent"}
-    ch.push({type,orig:o,nw,start:s,end:e,reason});
-  }
-  const nl=[];for(let i=0;i<text.length;i++)if(text[i]==="\n")nl.push(i);
-  for(const c of ch){
-    let ws=c.start,we=c.end;
-    while(ws>0&&isWC(text[ws-1]))ws--;while(we<text.length&&isWC(text[we]))we++;
-    while(ws<c.start&&APOS.includes(text[ws]))ws++;while(we>c.end&&APOS.includes(text[we-1]))we--;
-    c.ws=ws;c.we=we;c.word=text.slice(ws,we);
-    const norm=[...c.word].map(x=>APOS.includes(x)?"'":x).join("").toLowerCase();
-    if(!c.reason&&NAMES.has(norm))c.reason="name";
-    c.status=c.reason?2:1;c.applied=!(c.status===2&&policy==="skip");
-    let ln=0;while(ln<nl.length&&nl[ln]<c.start)ln++;
-    c.line=ln+1;c.col=c.start-(ln?nl[ln-1]+1:0)+1;c.pos=c.start+1;
-  }
-  ch.forEach((c,i)=>{let out="",cur=c.ws;for(const d of ch){if(d.start<c.ws||d.start>=c.we)continue;out+=text.slice(cur,d.start)+(d.applied?d.nw:d.orig);cur=d.end}c.wordNew=out+text.slice(cur,c.we);c.id=i+1});
-  const seg=[];let cur=0,conv="";
-  for(const c of ch){if(c.start>cur){const t=text.slice(cur,c.start);seg.push({t});conv+=t}const n=c.applied?c.nw:c.orig;seg.push({c});conv+=n;cur=c.end}
-  if(cur<text.length){const t=text.slice(cur);seg.push({t});conv+=t}
-  return{conv,seg,ch};
-}
-// ---- UI ----
-const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const SAMPLE="Oʻzbekiston, Gʻalla, Chiroyli, Shahar\nTo'g'ri yo‘l, ko`p va O’ZBEK, G´ALLA, CHIROYLI, SHAHAR.\nOddiy so'zlar: ma'no, a'zo, don't — o‘zgarmaydi. Tog' va 'go' — tekshiring.";
-const TL={ch:"Ch → Ç",sh:"Sh → Ş",o:"Oʻ → Ö",g:"Gʻ → Ğ"};
-let R=null,sel=null,cmpMode=false,labels=null;const S=()=>$("#src");
-const cps=s=>[...s].map(c=>"U+"+c.codePointAt(0).toString(16).toUpperCase().padStart(4,"0")).join(" ");
-function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",2200)}
-async function copy(txt,msg){if(!txt)return toast("Matn bo‘sh");try{await navigator.clipboard.writeText(txt)}catch{const a=document.createElement("textarea");a.value=txt;document.body.append(a);a.select();try{document.execCommand("copy")}catch{}a.remove()}toast(msg)}
-function run(){
-  R=convert(S().value,$("#pol").value,true);sel=null;
-  const ap=R.ch.filter(c=>c.applied),words=new Set(ap.map(c=>c.ws)),bt={ch:0,sh:0,o:0,g:0};ap.forEach(c=>bt[c.type]++);
-  $("#kp").innerHTML=`<div class="kpi"><b>${S().value.length}</b><span>belgi</span></div><div class="kpi"><b>${ap.length}</b><span>o‘zgargan belgilar</span></div><div class="kpi"><b>${words.size}</b><span>o‘zgargan so‘zlar</span></div><div class="kpi"><b>${R.ch.filter(c=>c.status===2).length}</b><span>noaniq</span></div>`;
-  $("#chips").innerHTML=Object.keys(bt).map(k=>`<span class="chip">${TL[k]}: ${bt[k]}</span>`).join("");
-  $("#pN").innerHTML=R.seg.length?R.seg.map(s=>s.c?`<mark class="c s${s.c.status}" data-i="${s.c.id}">${esc(s.c.applied?s.c.nw:s.c.orig)}</mark>`:`<span class="u">${esc(s.t)}</span>`).join(""):'<span class="note">Natija shu yerda ko‘rinadi.</span>';
-  if(cmpMode)drawLeft();
-  detail(null);rows();
-}
-function drawLeft(){$("#pO").innerHTML=R.seg.map(s=>s.c?`<mark class="o s${s.c.status}" data-i="${s.c.id}">${esc(s.c.orig)}</mark>`:esc(s.t)).join("")}
-function detail(c){
-  const d=$("#detail");d.className="detail"+(c?" s"+c.status:"");
-  if(!c){d.innerHTML='<div class="hint">Tafsilotlar uchun rangli belgini yoki jadvaldagi qatorni bosing.</div>';return}
-  d.innerHTML=`<div class="row"><span class="big">${esc(c.orig)}</span><span class="big">→</span><span class="big">${esc(c.applied?c.nw:c.orig)}</span><span class="badge b${c.status}">${c.status===2?"Noaniq — tekshiring":"O‘zgartirildi"}</span>${c.applied?"":'<span class="badge b2">qo‘llanmadi</span>'}</div>
-  <div class="dg"><div><small>Asl belgi / birikma</small><span class="mono">${esc(c.orig)} (${cps(c.orig)})</span></div><div><small>Yangi belgi</small><span class="mono">${esc(c.nw)} (${cps(c.nw)})</span></div>
-  <div><small>Asl so‘z</small><span>${esc(c.word)}</span></div><div><small>Yangi so‘z</small><span>${esc(c.wordNew)}</span></div>
-  <div><small>Joylashuv</small><span>${labels&&labels[c.line-1]?esc(labels[c.line-1])+" · ":""}qator ${c.line}, ustun ${c.col}</span></div><div><small>Hujjatdagi o‘rni</small><span>${c.pos}-belgi</span></div>
-  <div style="grid-column:1/-1"><small>Qo‘llangan qoida</small><span>${esc(RULES[c.type])}</span></div>
-  ${c.reason?`<div style="grid-column:1/-1"><small>Nega noaniq</small><span>${esc(WHY[c.reason])}</span></div>`:""}</div>`;
-}
-function rows(){
-  const q=$("#q").value.trim().toLowerCase(),f=$("#flt").value;
-  const l=R.ch.filter(c=>(f==="all"||(f==="u"?c.status===2:c.type===f))&&(!q||(c.word+c.wordNew+c.orig+c.nw).toLowerCase().includes(q)));
-  $("#rows").innerHTML=l.map(c=>`<tr class="k${sel===c.id?" sel":""}" data-i="${c.id}"><td>${c.id}</td><td class="mono">${esc(c.orig)}</td><td class="mono"><b>${esc(c.applied?c.nw:c.orig)}</b></td><td>${esc(c.word)} → ${esc(c.wordNew)}</td><td class="note">${labels&&labels[c.line-1]?esc(labels[c.line-1]):"qator "+c.line+", ustun "+c.col}</td><td><span class="badge b${c.status}">${c.status===2?"Noaniq":"O‘zgartirildi"}</span></td></tr>`).join("")||`<tr><td colspan="6" class="note">${R.ch.length?"Filtr bo‘yicha topilmadi":"O‘zgarish topilmadi."}</td></tr>`;
-  $("#cnt").textContent=`${l.length} / ${R.ch.length} ta yozuv`;
-}
-function scrollTo(box,el){if(!box||!el)return;const a=box.getBoundingClientRect(),b=el.getBoundingClientRect();box.scrollTop+=b.top-a.top-a.height/2+b.height/2}
-function select(id,go){
-  const c=R.ch[id-1];if(!c)return;sel=id;detail(c);
-  document.querySelectorAll("mark.sel").forEach(m=>m.classList.remove("sel"));
-  document.querySelectorAll(`mark[data-i="${id}"]`).forEach(m=>m.classList.add("sel"));
-  document.querySelectorAll("tr.sel").forEach(t=>t.classList.remove("sel"));
-  const tr=document.querySelector(`tr[data-i="${id}"]`);if(tr){tr.classList.add("sel");if(!go)scrollTo(tr.closest(".tw"),tr)}
-  if(go){scrollTo($("#pN"),$(`#pN mark[data-i="${id}"]`));if(cmpMode)scrollTo($("#pO"),$(`#pO mark[data-i="${id}"]`))}
-}
-document.addEventListener("click",e=>{const m=e.target.closest("mark[data-i]");if(m)return select(+m.dataset.i,false);const t=e.target.closest("tr[data-i]");if(t)select(+t.dataset.i,true)});
-$("#pO").addEventListener("input",e=>{if(e.target.id==="src"){labels=null;$("#fi").hidden=true;run()}});$("#pol").onchange=run;$("#q").oninput=rows;$("#flt").onchange=rows;
-$("#grey").onchange=e=>document.body.classList.toggle("nogrey",!e.target.checked);
-$("#cO").onclick=()=>copy(S().value,"Asl matn nusxalandi");$("#cN").onclick=()=>copy(R.conv,"Yangi matn nusxalandi");
-$("#clr").onclick=()=>{S().value="";if(cmpMode)$("#cmp").click();run();S().focus()};
-$("#smp").onclick=()=>{if(cmpMode)$("#cmp").click();S().value=SAMPLE;run()};
-const W="http://schemas.openxmlformats.org/wordprocessingml/2006/main";
-const X=(z,p)=>{const f=z.file(p);return f?f.async("string"):Promise.resolve(null)};
-const dom=t=>new DOMParser().parseFromString(t,"application/xml");
-async function readDocx(z){
-  const out=[];const parts=["word/document.xml",...Object.keys(z.files).filter(n=>/^word\/(header|footer|footnotes|endnotes)\d*\.xml$/.test(n)).sort()];
-  for(const p of parts){const t=await X(z,p);if(!t)continue;const d=dom(t),nm=p.includes("header")?"Yuqori kolontitul":p.includes("footer")?"Pastki kolontitul":p.includes("note")?"Izoh":"";let n=0;
-    for(const para of d.getElementsByTagNameNS(W,"p")){let txt="";
-      const walk=e=>{for(const c of e.children){if(c.namespaceURI===W&&c.localName==="t")txt+=c.textContent;else if(c.namespaceURI===W&&(c.localName==="tab"||c.localName==="br"))txt+=" ";else if(c.localName==="del"||c.localName==="instrText"||c.localName==="txbxContent")continue;else walk(c)}};walk(para);
-      txt=txt.replace(/[\r\n]+/g," ");if(!txt.trim())continue;n++;let lab=nm?nm+", xatboshi "+n:"Xatboshi "+n,tc=para.parentNode;
-      while(tc&&!(tc.localName==="tc"&&tc.namespaceURI===W))tc=tc.parentNode;
-      if(tc){const tr=tc.parentNode,tb=tr.parentNode;const col=[...tr.children].filter(x=>x.localName==="tc").indexOf(tc)+1,row=[...tb.children].filter(x=>x.localName==="tr").indexOf(tr)+1;lab=(nm?nm+" / ":"")+"Jadval, "+row+"-qator, "+col+"-ustun"}
-      out.push({lab,txt})}}
-  return out;
-}
-async function readXlsx(z){
-  const out=[];const ss=[];const sst=await X(z,"xl/sharedStrings.xml");
-  if(sst)for(const si of dom(sst).getElementsByTagName("si")){let t="";const walk=e=>{for(const c of e.children){if(c.localName==="t")t+=c.textContent;else if(c.localName!=="rPh")walk(c)}};walk(si);ss.push(t)}
-  const wb=dom(await X(z,"xl/workbook.xml")),rels=dom(await X(z,"xl/_rels/workbook.xml.rels")),map={};
-  for(const r of rels.getElementsByTagName("Relationship"))map[r.getAttribute("Id")]=r.getAttribute("Target");
-  for(const sh of wb.getElementsByTagName("sheet")){
-    const rid=sh.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id");let tg=map[rid]||"";tg=tg.startsWith("/")?tg.slice(1):"xl/"+tg;
-    const t=await X(z,tg);if(!t)continue;
-    for(const c of dom(t).getElementsByTagName("c")){
-      if(c.getElementsByTagName("f").length)continue;const ty=c.getAttribute("t");let txt="";
-      if(ty==="s"){const v=c.getElementsByTagName("v")[0];txt=v?ss[+v.textContent]||"":""}
-      else if(ty==="inlineStr"){for(const x of c.getElementsByTagName("t"))txt+=x.textContent}
-      else continue;
-      txt=txt.replace(/[\r\n]+/g," ");if(txt.trim())out.push({lab:"Varaq «"+sh.getAttribute("name")+"», "+c.getAttribute("r"),txt})}}
-  return out;
-}
-$("#file").onchange=async e=>{
-  const f=e.target.files[0];e.target.value="";if(!f)return;
-  if(f.size>15e6)return toast("Fayl juda katta (15 MB gacha)");
-  const ext=f.name.split(".").pop().toLowerCase();
-  try{
-    if(ext==="txt"){labels=null;$("#fi").hidden=true;S().value=await f.text();return run()}
-    if(ext==="doc"||ext==="xls")return toast("Eski .doc/.xls formati qo‘llanmaydi — .docx/.xlsx qilib saqlang");
-    if(ext!=="docx"&&ext!=="xlsx")return toast("Faqat DOCX, XLSX va TXT");
-    if(typeof JSZip==="undefined")return toast("ZIP kutubxonasi yuklanmadi (internetni tekshiring)");
-    const z=await JSZip.loadAsync(await f.arrayBuffer());
-    const items=ext==="docx"?await readDocx(z):await readXlsx(z);
-    if(!items.length)return toast("Faylda matn topilmadi");
-    labels=items.map(i=>i.lab);S().value=items.map(i=>i.txt).join("\n");
-    const fi=$("#fi");fi.hidden=false;fi.innerHTML="📄 <b>"+esc(f.name)+"</b> ochildi: "+items.length+(ext==="docx"?" ta xatboshi/katakcha":" ta katakcha")+". Har bir qator — bitta "+(ext==="docx"?"xatboshi":"katakcha")+" (joylashuv tafsilotda ko‘rinadi). Formulalar o‘tkazib yuborilgan. Matnni tahrir qilsangiz, joylashuv belgilari o‘chadi.";
-    run();
-  }catch(err){toast("Faylni ochib bo‘lmadi: "+(err&&err.message||err))}
-};
-$("#cmp").onclick=()=>{cmpMode=!cmpMode;$("#cmp").classList.toggle("pri",cmpMode);$("#cmp").textContent=cmpMode?"Tahrirlash rejimi":"Taqqoslash";
-  if(cmpMode){drawLeft();$("#hO").textContent="ASL MATN (o‘zgaradigan belgilar to‘q sariq)"}else{$("#pO").innerHTML='<textarea id="src" spellcheck="false"></textarea>';const n=$("#src");n.value=R?R.seg.map(s=>s.c?s.c.orig:s.t).join(""):"";n.placeholder="Eski lotin alifbosidagi matnni shu yerga yozing…";$("#hO").textContent="ASL MATN (tahrirlash mumkin)"}};
-$("#theme").onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==="dark"?"light":"dark"};
-if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";
-S().value=SAMPLE;run();
-</script>
+  <!-- G'oya -->
+  <section class="step" data-step="5" hidden>
+    <h2>5. Teskari xaritalash va g'oyalar</h2>
+    <p class="hint">Xaritangizdan istalgan kelajakni tanlang va undan bugunga qarab yo'l chizing (backcasting). Keyin shu yo'nalishda mahsulot g'oyalarini yarating.</p>
+    <label>Istalgan kelajak (konusdagi tugun)
+      <select data-k="target" id="target"></select>
+    </label>
+    <div class="grid2">
+      <label>Kim uchun? (foydalanuvchi)
+        <input data-k="persona" placeholder="Masalan: 68 yoshli Karima opa, yolg'iz yashaydi">
+      </label>
+      <label>Uning asosiy og'rig'i
+        <input data-k="pain" placeholder="Masalan: Texnologiyadan qo'rqadi">
+      </label>
+    </div>
+    <h3>Teskari xaritalash yo'li</h3>
+    <div id="back" class="back"></div>
+    <div class="row"><button id="regen" class="btn">↻ Yangi g'oyalar</button><span id="count" class="hint"></span></div>
+    <div id="ideas" class="cards"></div>
+  </section>
+
+  <!-- Artefakt -->
+  <section class="step" data-step="6" hidden>
+    <h2>6. Kelajak artefakti</h2>
+    <p class="hint">Tanlangan konsepsiya: ko'rinishi, vazifasi va strategiyasi. Maydonlarni tahrirlashingiz mumkin.</p>
+    <div id="canvas"></div>
+    <div class="row">
+      <button id="copy" class="btn">Nusxa olish</button>
+      <button id="download" class="btn">.txt yuklab olish</button>
+      <button id="print" class="btn ghost">Chop etish / PDF</button>
+    </div>
+  </section>
+
+  <!-- Rasmdan haqiqatga -->
+  <section class="step" data-step="7" hidden>
+    <h2>7. Rasmdan haqiqatga: bugun qanday yasaymiz?</h2>
+    <p class="hint">Kelajak yoki fantastik rasmni yuklang. Undagi qismlarni belgilang: sayt har biri uchun bugungi yasash usullarini, kerakli narsalarni va bosqichli rejani chiqaradi.</p>
+    <div class="drop" id="drop">
+      <input type="file" id="file" accept="image/*">
+      <span id="dropHint">Rasmni tanlang yoki shu yerga tashlang</span>
+    </div>
+    <div id="studio" hidden>
+      <div class="stage" id="stage"><img id="stageImg" alt=""><div id="pins"></div><div id="stageLabel"></div></div>
+      <div class="fxbar" id="fxbar"></div>
+      <div class="row">
+        <button class="btn primary" id="play">▶ Yasash animatsiyasi</button>
+        <select id="pinComp" title="Belgi qo'yiladigan qism"></select>
+        <span class="hint">Rasm ustiga bosib, tanlangan qism uchun belgi qo'ying.</span>
+      </div>
+      <div id="pinList" class="pinlist"></div>
+    </div>
+    <label>Rasmda nima ko'rinadi / nima bo'lishi kerak? (ixtiyoriy)
+      <textarea data-k="imgNote" rows="2" placeholder="Masalan: Havoda suzuvchi yarim shaffof ekran, qo'lda kiyiladigan yengil qurilma"></textarea>
+    </label>
+    <h3>Rasmdagi qismlar</h3>
+    <div id="comps" class="trends"></div>
+    <div class="row">
+      <button id="plan" class="btn primary">Bugungi yasash rejasini tuzish</button>
+      <button id="ai" class="btn">✨ Claude bilan rasmni tahlil qilish</button>
+    </div>
+    <div id="aiOut" class="ai" hidden></div>
+    <div id="planOut"></div>
+  </section>
+</main>
+
+<footer class="wrap actions">
+  <button id="prev" class="btn ghost">← Orqaga</button>
+  <button id="next" class="btn primary">Keyingi →</button>
+  <button id="reset" class="btn link">Boshidan boshlash</button>
+</footer>
+
+<p class="wrap note">Metodika: Cecilia Tham, "Designing Products of the Future" kursi (Domestika) ish varaqlari asosida: Starting Point, Futures Wheel, Futures Cone. Bu mustaqil o'quv vositasi.</p>
+
+<script src="kb.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
