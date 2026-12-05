@@ -1,0 +1,1936 @@
+<?xml version="1.1" encoding="UTF-8"?>
+<!DOCTYPE keyboard SYSTEM "file://localhost/System/Library/DTDs/KeyboardLayout.dtd">
+<!-- Oʻzbek — Yangi alifbo — YangiAlifbo, muallif: Juraqulov Dilshod. build_keylayout.py yaratgan. -->
+<keyboard group="126" id="-23417" name="O&#x02BB;zbek&#x0020;&#x2014;&#x0020;Yangi&#x0020;alifbo" maxout="2">
+  <layouts>
+    <layout first="0" last="255" mapSet="ansi" modifiers="mods"/>
+  </layouts>
+  <modifierMap id="mods" defaultIndex="0">
+    <keyMapSelect mapIndex="0"><modifier keys=""/></keyMapSelect>
+    <keyMapSelect mapIndex="1"><modifier keys="anyShift caps?"/></keyMapSelect>
+    <keyMapSelect mapIndex="2"><modifier keys="caps"/></keyMapSelect>
+    <keyMapSelect mapIndex="3"><modifier keys="anyOption caps?"/></keyMapSelect>
+    <keyMapSelect mapIndex="4"><modifier keys="anyShift anyOption caps?"/></keyMapSelect>
+    <keyMapSelect mapIndex="5"><modifier keys="command anyShift? anyOption? caps? anyControl?"/></keyMapSelect>
+    <keyMapSelect mapIndex="6"><modifier keys="anyControl anyShift? anyOption? caps?"/></keyMapSelect>
+  </modifierMap>
+  <keyMapSet id="ansi">
+    <keyMap index="0">
+      <key code="0" action="a0061"/>
+      <key code="1" action="a0073"/>
+      <key code="2" action="a0064"/>
+      <key code="3" action="a0066"/>
+      <key code="4" action="a0068"/>
+      <key code="5" action="a0067"/>
+      <key code="6" action="a007A"/>
+      <key code="7" action="a0078"/>
+      <key code="8" action="a0063"/>
+      <key code="9" action="a0076"/>
+      <key code="10" action="a00A7"/>
+      <key code="11" action="a0062"/>
+      <key code="12" action="a0071"/>
+      <key code="13" action="a0077"/>
+      <key code="14" action="a0065"/>
+      <key code="15" action="a0072"/>
+      <key code="16" action="a0079"/>
+      <key code="17" action="a0074"/>
+      <key code="18" action="a0031"/>
+      <key code="19" action="a0032"/>
+      <key code="20" action="a0033"/>
+      <key code="21" action="a0034"/>
+      <key code="22" action="a0036"/>
+      <key code="23" action="a0035"/>
+      <key code="24" action="a003D"/>
+      <key code="25" action="a0039"/>
+      <key code="26" action="a0037"/>
+      <key code="27" action="a002D"/>
+      <key code="28" action="a0038"/>
+      <key code="29" action="a0030"/>
+      <key code="30" action="a005D"/>
+      <key code="31" action="a006F"/>
+      <key code="32" action="a0075"/>
+      <key code="33" action="a005B"/>
+      <key code="34" action="a0069"/>
+      <key code="35" action="a0070"/>
+      <key code="36" action="a000D"/>
+      <key code="37" action="a006C"/>
+      <key code="38" action="a006A"/>
+      <key code="39" action="a0027"/>
+      <key code="40" action="a006B"/>
+      <key code="41" action="a003B"/>
+      <key code="42" action="a005C"/>
+      <key code="43" action="a002C"/>
+      <key code="44" action="a002F"/>
+      <key code="45" action="a006E"/>
+      <key code="46" action="a006D"/>
+      <key code="47" action="a002E"/>
+      <key code="48" action="a0009"/>
+      <key code="49" action="a0020"/>
+      <key code="50" action="a0060"/>
+      <key code="51" output="&#x0008;"/>
+      <key code="52" output="&#x0003;"/>
+      <key code="53" output="&#x001B;"/>
+      <key code="64" output="&#x0010;"/>
+      <key code="65" action="a002E"/>
+      <key code="67" action="a002A"/>
+      <key code="69" action="a002B"/>
+      <key code="71" output="&#x001B;"/>
+      <key code="75" action="a002F"/>
+      <key code="76" output="&#x0003;"/>
+      <key code="78" action="a002D"/>
+      <key code="79" output="&#x0010;"/>
+      <key code="80" output="&#x0010;"/>
+      <key code="81" action="a003D"/>
+      <key code="82" action="a0030"/>
+      <key code="83" action="a0031"/>
+      <key code="84" action="a0032"/>
+      <key code="85" action="a0033"/>
+      <key code="86" action="a0034"/>
+      <key code="87" action="a0035"/>
+      <key code="88" action="a0036"/>
+      <key code="89" action="a0037"/>
+      <key code="90" output="&#x0010;"/>
+      <key code="91" action="a0038"/>
+      <key code="92" action="a0039"/>
+      <key code="96" output="&#x0010;"/>
+      <key code="97" output="&#x0010;"/>
+      <key code="98" output="&#x0010;"/>
+      <key code="99" output="&#x0010;"/>
+      <key code="100" output="&#x0010;"/>
+      <key code="101" output="&#x0010;"/>
+      <key code="103" output="&#x0010;"/>
+      <key code="105" output="&#x0010;"/>
+      <key code="106" output="&#x0010;"/>
+      <key code="107" output="&#x0010;"/>
+      <key code="109" output="&#x0010;"/>
+      <key code="111" output="&#x0010;"/>
+      <key code="113" output="&#x0010;"/>
+      <key code="114" output="&#x0005;"/>
+      <key code="115" output="&#x0001;"/>
+      <key code="116" output="&#x000B;"/>
+      <key code="117" output="&#x007F;"/>
+      <key code="118" output="&#x0010;"/>
+      <key code="119" output="&#x0004;"/>
+      <key code="120" output="&#x0010;"/>
+      <key code="121" output="&#x000C;"/>
+      <key code="122" output="&#x0010;"/>
+      <key code="123" output="&#x001C;"/>
+      <key code="124" output="&#x001D;"/>
+      <key code="125" output="&#x001F;"/>
+      <key code="126" output="&#x001E;"/>
+    </keyMap>
+    <keyMap index="1">
+      <key code="0" action="a0041"/>
+      <key code="1" action="a0053"/>
+      <key code="2" action="a0044"/>
+      <key code="3" action="a0046"/>
+      <key code="4" action="a0048"/>
+      <key code="5" action="a0047"/>
+      <key code="6" action="a005A"/>
+      <key code="7" action="a0058"/>
+      <key code="8" action="a0043"/>
+      <key code="9" action="a0056"/>
+      <key code="10" action="a00B1"/>
+      <key code="11" action="a0042"/>
+      <key code="12" action="a0051"/>
+      <key code="13" action="a0057"/>
+      <key code="14" action="a0045"/>
+      <key code="15" action="a0052"/>
+      <key code="16" action="a0059"/>
+      <key code="17" action="a0054"/>
+      <key code="18" action="a0021"/>
+      <key code="19" action="a0040"/>
+      <key code="20" action="a0023"/>
+      <key code="21" action="a0024"/>
+      <key code="22" action="a005E"/>
+      <key code="23" action="a0025"/>
+      <key code="24" action="a002B"/>
+      <key code="25" action="a0028"/>
+      <key code="26" action="a0026"/>
+      <key code="27" action="a005F"/>
+      <key code="28" action="a002A"/>
+      <key code="29" action="a0029"/>
+      <key code="30" action="a007D"/>
+      <key code="31" action="a004F"/>
+      <key code="32" action="a0055"/>
+      <key code="33" action="a007B"/>
+      <key code="34" action="a0049"/>
+      <key code="35" action="a0050"/>
+      <key code="36" action="a000D"/>
+      <key code="37" action="a004C"/>
+      <key code="38" action="a004A"/>
+      <key code="39" action="a0022"/>
+      <key code="40" action="a004B"/>
+      <key code="41" action="a003A"/>
+      <key code="42" action="a007C"/>
+      <key code="43" action="a003C"/>
+      <key code="44" action="a003F"/>
+      <key code="45" action="a004E"/>
+      <key code="46" action="a004D"/>
+      <key code="47" action="a003E"/>
+      <key code="48" action="a0009"/>
+      <key code="49" action="a0020"/>
+      <key code="50" action="a007E"/>
+      <key code="51" output="&#x0008;"/>
+      <key code="52" output="&#x0003;"/>
+      <key code="53" output="&#x001B;"/>
+      <key code="64" output="&#x0010;"/>
+      <key code="65" action="a002E"/>
+      <key code="67" action="a002A"/>
+      <key code="69" action="a002B"/>
+      <key code="71" output="&#x001B;"/>
+      <key code="75" action="a002F"/>
+      <key code="76" output="&#x0003;"/>
+      <key code="78" action="a002D"/>
+      <key code="79" output="&#x0010;"/>
+      <key code="80" output="&#x0010;"/>
+      <key code="81" action="a003D"/>
+      <key code="82" action="a0030"/>
+      <key code="83" action="a0031"/>
+      <key code="84" action="a0032"/>
+      <key code="85" action="a0033"/>
+      <key code="86" action="a0034"/>
+      <key code="87" action="a0035"/>
+      <key code="88" action="a0036"/>
+      <key code="89" action="a0037"/>
+      <key code="90" output="&#x0010;"/>
+      <key code="91" action="a0038"/>
+      <key code="92" action="a0039"/>
+      <key code="96" output="&#x0010;"/>
+      <key code="97" output="&#x0010;"/>
+      <key code="98" output="&#x0010;"/>
+      <key code="99" output="&#x0010;"/>
+      <key code="100" output="&#x0010;"/>
+      <key code="101" output="&#x0010;"/>
+      <key code="103" output="&#x0010;"/>
+      <key code="105" output="&#x0010;"/>
+      <key code="106" output="&#x0010;"/>
+      <key code="107" output="&#x0010;"/>
+      <key code="109" output="&#x0010;"/>
+      <key code="111" output="&#x0010;"/>
+      <key code="113" output="&#x0010;"/>
+      <key code="114" output="&#x0005;"/>
+      <key code="115" output="&#x0001;"/>
+      <key code="116" output="&#x000B;"/>
+      <key code="117" output="&#x007F;"/>
+      <key code="118" output="&#x0010;"/>
+      <key code="119" output="&#x0004;"/>
+      <key code="120" output="&#x0010;"/>
+      <key code="121" output="&#x000C;"/>
+      <key code="122" output="&#x0010;"/>
+      <key code="123" output="&#x001C;"/>
+      <key code="124" output="&#x001D;"/>
+      <key code="125" output="&#x001F;"/>
+      <key code="126" output="&#x001E;"/>
+    </keyMap>
+    <keyMap index="2">
+      <key code="0" action="a0041"/>
+      <key code="1" action="a0053"/>
+      <key code="2" action="a0044"/>
+      <key code="3" action="a0046"/>
+      <key code="4" action="a0048"/>
+      <key code="5" action="a0047"/>
+      <key code="6" action="a005A"/>
+      <key code="7" action="a0058"/>
+      <key code="8" action="a0043"/>
+      <key code="9" action="a0056"/>
+      <key code="10" action="a00A7"/>
+      <key code="11" action="a0042"/>
+      <key code="12" action="a0051"/>
+      <key code="13" action="a0057"/>
+      <key code="14" action="a0045"/>
+      <key code="15" action="a0052"/>
+      <key code="16" action="a0059"/>
+      <key code="17" action="a0054"/>
+      <key code="18" action="a0031"/>
+      <key code="19" action="a0032"/>
+      <key code="20" action="a0033"/>
+      <key code="21" action="a0034"/>
+      <key code="22" action="a0036"/>
+      <key code="23" action="a0035"/>
+      <key code="24" action="a003D"/>
+      <key code="25" action="a0039"/>
+      <key code="26" action="a0037"/>
+      <key code="27" action="a002D"/>
+      <key code="28" action="a0038"/>
+      <key code="29" action="a0030"/>
+      <key code="30" action="a005D"/>
+      <key code="31" action="a004F"/>
+      <key code="32" action="a0055"/>
+      <key code="33" action="a005B"/>
+      <key code="34" action="a0049"/>
+      <key code="35" action="a0050"/>
+      <key code="36" action="a000D"/>
+      <key code="37" action="a004C"/>
+      <key code="38" action="a004A"/>
+      <key code="39" action="a0027"/>
+      <key code="40" action="a004B"/>
+      <key code="41" action="a003B"/>
+      <key code="42" action="a005C"/>
+      <key code="43" action="a002C"/>
+      <key code="44" action="a002F"/>
+      <key code="45" action="a004E"/>
+      <key code="46" action="a004D"/>
+      <key code="47" action="a002E"/>
+      <key code="48" action="a0009"/>
+      <key code="49" action="a0020"/>
+      <key code="50" action="a0060"/>
+      <key code="51" output="&#x0008;"/>
+      <key code="52" output="&#x0003;"/>
+      <key code="53" output="&#x001B;"/>
+      <key code="64" output="&#x0010;"/>
+      <key code="65" action="a002E"/>
+      <key code="67" action="a002A"/>
+      <key code="69" action="a002B"/>
+      <key code="71" output="&#x001B;"/>
+      <key code="75" action="a002F"/>
+      <key code="76" output="&#x0003;"/>
+      <key code="78" action="a002D"/>
+      <key code="79" output="&#x0010;"/>
+      <key code="80" output="&#x0010;"/>
+      <key code="81" action="a003D"/>
+      <key code="82" action="a0030"/>
+      <key code="83" action="a0031"/>
+      <key code="84" action="a0032"/>
+      <key code="85" action="a0033"/>
+      <key code="86" action="a0034"/>
+      <key code="87" action="a0035"/>
+      <key code="88" action="a0036"/>
+      <key code="89" action="a0037"/>
+      <key code="90" output="&#x0010;"/>
+      <key code="91" action="a0038"/>
+      <key code="92" action="a0039"/>
+      <key code="96" output="&#x0010;"/>
+      <key code="97" output="&#x0010;"/>
+      <key code="98" output="&#x0010;"/>
+      <key code="99" output="&#x0010;"/>
+      <key code="100" output="&#x0010;"/>
+      <key code="101" output="&#x0010;"/>
+      <key code="103" output="&#x0010;"/>
+      <key code="105" output="&#x0010;"/>
+      <key code="106" output="&#x0010;"/>
+      <key code="107" output="&#x0010;"/>
+      <key code="109" output="&#x0010;"/>
+      <key code="111" output="&#x0010;"/>
+      <key code="113" output="&#x0010;"/>
+      <key code="114" output="&#x0005;"/>
+      <key code="115" output="&#x0001;"/>
+      <key code="116" output="&#x000B;"/>
+      <key code="117" output="&#x007F;"/>
+      <key code="118" output="&#x0010;"/>
+      <key code="119" output="&#x0004;"/>
+      <key code="120" output="&#x0010;"/>
+      <key code="121" output="&#x000C;"/>
+      <key code="122" output="&#x0010;"/>
+      <key code="123" output="&#x001C;"/>
+      <key code="124" output="&#x001D;"/>
+      <key code="125" output="&#x001F;"/>
+      <key code="126" output="&#x001E;"/>
+    </keyMap>
+    <keyMap index="3">
+      <key code="0" action="a0061"/>
+      <key code="1" action="a015F"/>
+      <key code="2" action="a0064"/>
+      <key code="3" action="a0066"/>
+      <key code="4" action="a0068"/>
+      <key code="5" action="a011F"/>
+      <key code="6" action="a007A"/>
+      <key code="7" action="a0078"/>
+      <key code="8" action="a00E7"/>
+      <key code="9" action="a0076"/>
+      <key code="10" action="a00A7"/>
+      <key code="11" action="a0062"/>
+      <key code="12" action="a0071"/>
+      <key code="13" action="a0077"/>
+      <key code="14" action="a0065"/>
+      <key code="15" action="a0072"/>
+      <key code="16" action="a0079"/>
+      <key code="17" action="a0074"/>
+      <key code="18" action="a0031"/>
+      <key code="19" action="a0032"/>
+      <key code="20" action="a0033"/>
+      <key code="21" action="a0034"/>
+      <key code="22" action="a0036"/>
+      <key code="23" action="a0035"/>
+      <key code="24" action="a003D"/>
+      <key code="25" action="a0039"/>
+      <key code="26" action="a0037"/>
+      <key code="27" action="a002D"/>
+      <key code="28" action="a0038"/>
+      <key code="29" action="a0030"/>
+      <key code="30" action="a005D"/>
+      <key code="31" action="a00F6"/>
+      <key code="32" action="a0075"/>
+      <key code="33" action="a005B"/>
+      <key code="34" action="a0069"/>
+      <key code="35" action="a0070"/>
+      <key code="36" action="a000D"/>
+      <key code="37" action="a006C"/>
+      <key code="38" action="a006A"/>
+      <key code="39" action="a0027"/>
+      <key code="40" action="a006B"/>
+      <key code="41" action="a003B"/>
+      <key code="42" action="a005C"/>
+      <key code="43" action="a002C"/>
+      <key code="44" action="a002F"/>
+      <key code="45" action="a006E"/>
+      <key code="46" action="a006D"/>
+      <key code="47" action="a002E"/>
+      <key code="48" action="a0009"/>
+      <key code="49" action="a0020"/>
+      <key code="50" action="a0060"/>
+      <key code="51" output="&#x0008;"/>
+      <key code="52" output="&#x0003;"/>
+      <key code="53" output="&#x001B;"/>
+      <key code="64" output="&#x0010;"/>
+      <key code="65" action="a002E"/>
+      <key code="67" action="a002A"/>
+      <key code="69" action="a002B"/>
+      <key code="71" output="&#x001B;"/>
+      <key code="75" action="a002F"/>
+      <key code="76" output="&#x0003;"/>
+      <key code="78" action="a002D"/>
+      <key code="79" output="&#x0010;"/>
+      <key code="80" output="&#x0010;"/>
+      <key code="81" action="a003D"/>
+      <key code="82" action="a0030"/>
+      <key code="83" action="a0031"/>
+      <key code="84" action="a0032"/>
+      <key code="85" action="a0033"/>
+      <key code="86" action="a0034"/>
+      <key code="87" action="a0035"/>
+      <key code="88" action="a0036"/>
+      <key code="89" action="a0037"/>
+      <key code="90" output="&#x0010;"/>
+      <key code="91" action="a0038"/>
+      <key code="92" action="a0039"/>
+      <key code="96" output="&#x0010;"/>
+      <key code="97" output="&#x0010;"/>
+      <key code="98" output="&#x0010;"/>
+      <key code="99" output="&#x0010;"/>
+      <key code="100" output="&#x0010;"/>
+      <key code="101" output="&#x0010;"/>
+      <key code="103" output="&#x0010;"/>
+      <key code="105" output="&#x0010;"/>
+      <key code="106" output="&#x0010;"/>
+      <key code="107" output="&#x0010;"/>
+      <key code="109" output="&#x0010;"/>
+      <key code="111" output="&#x0010;"/>
+      <key code="113" output="&#x0010;"/>
+      <key code="114" output="&#x0005;"/>
+      <key code="115" output="&#x0001;"/>
+      <key code="116" output="&#x000B;"/>
+      <key code="117" output="&#x007F;"/>
+      <key code="118" output="&#x0010;"/>
+      <key code="119" output="&#x0004;"/>
+      <key code="120" output="&#x0010;"/>
+      <key code="121" output="&#x000C;"/>
+      <key code="122" output="&#x0010;"/>
+      <key code="123" output="&#x001C;"/>
+      <key code="124" output="&#x001D;"/>
+      <key code="125" output="&#x001F;"/>
+      <key code="126" output="&#x001E;"/>
+    </keyMap>
+    <keyMap index="4">
+      <key code="0" action="a0041"/>
+      <key code="1" action="a015E"/>
+      <key code="2" action="a0044"/>
+      <key code="3" action="a0046"/>
+      <key code="4" action="a0048"/>
+      <key code="5" action="a011E"/>
+      <key code="6" action="a005A"/>
+      <key code="7" action="a0058"/>
+      <key code="8" action="a00C7"/>
+      <key code="9" action="a0056"/>
+      <key code="10" action="a00B1"/>
+      <key code="11" action="a0042"/>
+      <key code="12" action="a0051"/>
+      <key code="13" action="a0057"/>
+      <key code="14" action="a0045"/>
+      <key code="15" action="a0052"/>
+      <key code="16" action="a0059"/>
+      <key code="17" action="a0054"/>
+      <key code="18" action="a0021"/>
+      <key code="19" action="a0040"/>
+      <key code="20" action="a0023"/>
+      <key code="21" action="a0024"/>
+      <key code="22" action="a005E"/>
+      <key code="23" action="a0025"/>
+      <key code="24" action="a002B"/>
+      <key code="25" action="a0028"/>
+      <key code="26" action="a0026"/>
+      <key code="27" action="a005F"/>
+      <key code="28" action="a002A"/>
+      <key code="29" action="a0029"/>
+      <key code="30" action="a007D"/>
+      <key code="31" action="a00D6"/>
+      <key code="32" action="a0055"/>
+      <key code="33" action="a007B"/>
+      <key code="34" action="a0049"/>
+      <key code="35" action="a0050"/>
+      <key code="36" action="a000D"/>
+      <key code="37" action="a004C"/>
+      <key code="38" action="a004A"/>
+      <key code="39" action="a0022"/>
+      <key code="40" action="a004B"/>
+      <key code="41" action="a003A"/>
+      <key code="42" action="a007C"/>
+      <key code="43" action="a003C"/>
+      <key code="44" action="a003F"/>
+      <key code="45" action="a004E"/>
+      <key code="46" action="a004D"/>
+      <key code="47" action="a003E"/>
+      <key code="48" action="a0009"/>
+      <key code="49" action="a0020"/>
+      <key code="50" action="a007E"/>
+      <key code="51" output="&#x0008;"/>
+      <key code="52" output="&#x0003;"/>
+      <key code="53" output="&#x001B;"/>
+      <key code="64" output="&#x0010;"/>
+      <key code="65" action="a002E"/>
+      <key code="67" action="a002A"/>
+      <key code="69" action="a002B"/>
+      <key code="71" output="&#x001B;"/>
+      <key code="75" action="a002F"/>
+      <key code="76" output="&#x0003;"/>
+      <key code="78" action="a002D"/>
+      <key code="79" output="&#x0010;"/>
+      <key code="80" output="&#x0010;"/>
+      <key code="81" action="a003D"/>
+      <key code="82" action="a0030"/>
+      <key code="83" action="a0031"/>
+      <key code="84" action="a0032"/>
+      <key code="85" action="a0033"/>
+      <key code="86" action="a0034"/>
+      <key code="87" action="a0035"/>
+      <key code="88" action="a0036"/>
+      <key code="89" action="a0037"/>
+      <key code="90" output="&#x0010;"/>
+      <key code="91" action="a0038"/>
+      <key code="92" action="a0039"/>
+      <key code="96" output="&#x0010;"/>
+      <key code="97" output="&#x0010;"/>
+      <key code="98" output="&#x0010;"/>
+      <key code="99" output="&#x0010;"/>
+      <key code="100" output="&#x0010;"/>
+      <key code="101" output="&#x0010;"/>
+      <key code="103" output="&#x0010;"/>
+      <key code="105" output="&#x0010;"/>
+      <key code="106" output="&#x0010;"/>
+      <key code="107" output="&#x0010;"/>
+      <key code="109" output="&#x0010;"/>
+      <key code="111" output="&#x0010;"/>
+      <key code="113" output="&#x0010;"/>
+      <key code="114" output="&#x0005;"/>
+      <key code="115" output="&#x0001;"/>
+      <key code="116" output="&#x000B;"/>
+      <key code="117" output="&#x007F;"/>
+      <key code="118" output="&#x0010;"/>
+      <key code="119" output="&#x0004;"/>
+      <key code="120" output="&#x0010;"/>
+      <key code="121" output="&#x000C;"/>
+      <key code="122" output="&#x0010;"/>
+      <key code="123" output="&#x001C;"/>
+      <key code="124" output="&#x001D;"/>
+      <key code="125" output="&#x001F;"/>
+      <key code="126" output="&#x001E;"/>
+    </keyMap>
+    <keyMap index="5">
+      <key code="0" output="a"/>
+      <key code="1" output="s"/>
+      <key code="2" output="d"/>
+      <key code="3" output="f"/>
+      <key code="4" output="h"/>
+      <key code="5" output="g"/>
+      <key code="6" output="z"/>
+      <key code="7" output="x"/>
+      <key code="8" output="c"/>
+      <key code="9" output="v"/>
+      <key code="10" output="&#x00A7;"/>
+      <key code="11" output="b"/>
+      <key code="12" output="q"/>
+      <key code="13" output="w"/>
+      <key code="14" output="e"/>
+      <key code="15" output="r"/>
+      <key code="16" output="y"/>
+      <key code="17" output="t"/>
+      <key code="18" output="1"/>
+      <key code="19" output="2"/>
+      <key code="20" output="3"/>
+      <key code="21" output="4"/>
+      <key code="22" output="6"/>
+      <key code="23" output="5"/>
+      <key code="24" output="&#x003D;"/>
+      <key code="25" output="9"/>
+      <key code="26" output="7"/>
+      <key code="27" output="&#x002D;"/>
+      <key code="28" output="8"/>
+      <key code="29" output="0"/>
+      <key code="30" output="&#x005D;"/>
+      <key code="31" output="o"/>
+      <key code="32" output="u"/>
+      <key code="33" output="&#x005B;"/>
+      <key code="34" output="i"/>
+      <key code="35" output="p"/>
+      <key code="36" output="&#x000D;"/>
+      <key code="37" output="l"/>
+      <key code="38" output="j"/>
+      <key code="39" output="&#x0027;"/>
+      <key code="40" output="k"/>
+      <key code="41" output="&#x003B;"/>
+      <key code="42" output="&#x005C;"/>
+      <key code="43" output="&#x002C;"/>
+      <key code="44" output="&#x002F;"/>
+      <key code="45" output="n"/>
+      <key code="46" output="m"/>
+      <key code="47" output="&#x002E;"/>
+      <key code="48" output="&#x0009;"/>
+      <key code="49" output="&#x0020;"/>
+      <key code="50" output="&#x0060;"/>
+      <key code="51" output="&#x0008;"/>
+      <key code="52" output="&#x0003;"/>
+      <key code="53" output="&#x001B;"/>
+      <key code="64" output="&#x0010;"/>
+      <key code="65" output="&#x002E;"/>
+      <key code="67" output="&#x002A;"/>
+      <key code="69" output="&#x002B;"/>
+      <key code="71" output="&#x001B;"/>
+      <key code="75" output="&#x002F;"/>
+      <key code="76" output="&#x0003;"/>
+      <key code="78" output="&#x002D;"/>
+      <key code="79" output="&#x0010;"/>
+      <key code="80" output="&#x0010;"/>
+      <key code="81" output="&#x003D;"/>
+      <key code="82" output="0"/>
+      <key code="83" output="1"/>
+      <key code="84" output="2"/>
+      <key code="85" output="3"/>
+      <key code="86" output="4"/>
+      <key code="87" output="5"/>
+      <key code="88" output="6"/>
+      <key code="89" output="7"/>
+      <key code="90" output="&#x0010;"/>
+      <key code="91" output="8"/>
+      <key code="92" output="9"/>
+      <key code="96" output="&#x0010;"/>
+      <key code="97" output="&#x0010;"/>
+      <key code="98" output="&#x0010;"/>
+      <key code="99" output="&#x0010;"/>
+      <key code="100" output="&#x0010;"/>
+      <key code="101" output="&#x0010;"/>
+      <key code="103" output="&#x0010;"/>
+      <key code="105" output="&#x0010;"/>
+      <key code="106" output="&#x0010;"/>
+      <key code="107" output="&#x0010;"/>
+      <key code="109" output="&#x0010;"/>
+      <key code="111" output="&#x0010;"/>
+      <key code="113" output="&#x0010;"/>
+      <key code="114" output="&#x0005;"/>
+      <key code="115" output="&#x0001;"/>
+      <key code="116" output="&#x000B;"/>
+      <key code="117" output="&#x007F;"/>
+      <key code="118" output="&#x0010;"/>
+      <key code="119" output="&#x0004;"/>
+      <key code="120" output="&#x0010;"/>
+      <key code="121" output="&#x000C;"/>
+      <key code="122" output="&#x0010;"/>
+      <key code="123" output="&#x001C;"/>
+      <key code="124" output="&#x001D;"/>
+      <key code="125" output="&#x001F;"/>
+      <key code="126" output="&#x001E;"/>
+    </keyMap>
+    <keyMap index="6">
+      <key code="0" output="&#x0001;"/>
+      <key code="1" output="&#x0013;"/>
+      <key code="2" output="&#x0004;"/>
+      <key code="3" output="&#x0006;"/>
+      <key code="4" output="&#x0008;"/>
+      <key code="5" output="&#x0007;"/>
+      <key code="6" output="&#x001A;"/>
+      <key code="7" output="&#x0018;"/>
+      <key code="8" output="&#x0003;"/>
+      <key code="9" output="&#x0016;"/>
+      <key code="10" output="&#x00A7;"/>
+      <key code="11" output="&#x0002;"/>
+      <key code="12" output="&#x0011;"/>
+      <key code="13" output="&#x0017;"/>
+      <key code="14" output="&#x0005;"/>
+      <key code="15" output="&#x0012;"/>
+      <key code="16" output="&#x0019;"/>
+      <key code="17" output="&#x0014;"/>
+      <key code="18" output="1"/>
+      <key code="19" output="2"/>
+      <key code="20" output="3"/>
+      <key code="21" output="4"/>
+      <key code="22" output="6"/>
+      <key code="23" output="5"/>
+      <key code="24" output="&#x003D;"/>
+      <key code="25" output="9"/>
+      <key code="26" output="7"/>
+      <key code="27" output="&#x002D;"/>
+      <key code="28" output="8"/>
+      <key code="29" output="0"/>
+      <key code="30" output="&#x005D;"/>
+      <key code="31" output="&#x000F;"/>
+      <key code="32" output="&#x0015;"/>
+      <key code="33" output="&#x005B;"/>
+      <key code="34" output="&#x0009;"/>
+      <key code="35" output="&#x0010;"/>
+      <key code="36" output="&#x000D;"/>
+      <key code="37" output="&#x000C;"/>
+      <key code="38" output="&#x000A;"/>
+      <key code="39" output="&#x0027;"/>
+      <key code="40" output="&#x000B;"/>
+      <key code="41" output="&#x003B;"/>
+      <key code="42" output="&#x005C;"/>
+      <key code="43" output="&#x002C;"/>
+      <key code="44" output="&#x002F;"/>
+      <key code="45" output="&#x000E;"/>
+      <key code="46" output="&#x000D;"/>
+      <key code="47" output="&#x002E;"/>
+      <key code="48" output="&#x0009;"/>
+      <key code="49" output="&#x0020;"/>
+      <key code="50" output="&#x0060;"/>
+      <key code="51" output="&#x0008;"/>
+      <key code="52" output="&#x0003;"/>
+      <key code="53" output="&#x001B;"/>
+      <key code="64" output="&#x0010;"/>
+      <key code="65" output="&#x002E;"/>
+      <key code="67" output="&#x002A;"/>
+      <key code="69" output="&#x002B;"/>
+      <key code="71" output="&#x001B;"/>
+      <key code="75" output="&#x002F;"/>
+      <key code="76" output="&#x0003;"/>
+      <key code="78" output="&#x002D;"/>
+      <key code="79" output="&#x0010;"/>
+      <key code="80" output="&#x0010;"/>
+      <key code="81" output="&#x003D;"/>
+      <key code="82" output="0"/>
+      <key code="83" output="1"/>
+      <key code="84" output="2"/>
+      <key code="85" output="3"/>
+      <key code="86" output="4"/>
+      <key code="87" output="5"/>
+      <key code="88" output="6"/>
+      <key code="89" output="7"/>
+      <key code="90" output="&#x0010;"/>
+      <key code="91" output="8"/>
+      <key code="92" output="9"/>
+      <key code="96" output="&#x0010;"/>
+      <key code="97" output="&#x0010;"/>
+      <key code="98" output="&#x0010;"/>
+      <key code="99" output="&#x0010;"/>
+      <key code="100" output="&#x0010;"/>
+      <key code="101" output="&#x0010;"/>
+      <key code="103" output="&#x0010;"/>
+      <key code="105" output="&#x0010;"/>
+      <key code="106" output="&#x0010;"/>
+      <key code="107" output="&#x0010;"/>
+      <key code="109" output="&#x0010;"/>
+      <key code="111" output="&#x0010;"/>
+      <key code="113" output="&#x0010;"/>
+      <key code="114" output="&#x0005;"/>
+      <key code="115" output="&#x0001;"/>
+      <key code="116" output="&#x000B;"/>
+      <key code="117" output="&#x007F;"/>
+      <key code="118" output="&#x0010;"/>
+      <key code="119" output="&#x0004;"/>
+      <key code="120" output="&#x0010;"/>
+      <key code="121" output="&#x000C;"/>
+      <key code="122" output="&#x0010;"/>
+      <key code="123" output="&#x001C;"/>
+      <key code="124" output="&#x001D;"/>
+      <key code="125" output="&#x001F;"/>
+      <key code="126" output="&#x001E;"/>
+    </keyMap>
+  </keyMapSet>
+  <actions>
+    <action id="a0009">
+      <when state="none" output="&#x0009;"/>
+      <when state="lc" output="c&#x0009;"/>
+      <when state="uc" output="C&#x0009;"/>
+      <when state="ls" output="s&#x0009;"/>
+      <when state="us" output="S&#x0009;"/>
+      <when state="lo" output="o&#x0009;"/>
+      <when state="uo" output="O&#x0009;"/>
+      <when state="lg" output="g&#x0009;"/>
+      <when state="ug" output="G&#x0009;"/>
+    </action>
+    <action id="a000D">
+      <when state="none" output="&#x000D;"/>
+      <when state="lc" output="c&#x000D;"/>
+      <when state="uc" output="C&#x000D;"/>
+      <when state="ls" output="s&#x000D;"/>
+      <when state="us" output="S&#x000D;"/>
+      <when state="lo" output="o&#x000D;"/>
+      <when state="uo" output="O&#x000D;"/>
+      <when state="lg" output="g&#x000D;"/>
+      <when state="ug" output="G&#x000D;"/>
+    </action>
+    <action id="a0020">
+      <when state="none" output="&#x0020;"/>
+      <when state="lc" output="c&#x0020;"/>
+      <when state="uc" output="C&#x0020;"/>
+      <when state="ls" output="s&#x0020;"/>
+      <when state="us" output="S&#x0020;"/>
+      <when state="lo" output="o&#x0020;"/>
+      <when state="uo" output="O&#x0020;"/>
+      <when state="lg" output="g&#x0020;"/>
+      <when state="ug" output="G&#x0020;"/>
+    </action>
+    <action id="a0021">
+      <when state="none" output="&#x0021;"/>
+      <when state="lc" output="c&#x0021;"/>
+      <when state="uc" output="C&#x0021;"/>
+      <when state="ls" output="s&#x0021;"/>
+      <when state="us" output="S&#x0021;"/>
+      <when state="lo" output="o&#x0021;"/>
+      <when state="uo" output="O&#x0021;"/>
+      <when state="lg" output="g&#x0021;"/>
+      <when state="ug" output="G&#x0021;"/>
+    </action>
+    <action id="a0022">
+      <when state="none" output="&#x0022;"/>
+      <when state="lc" output="c&#x0022;"/>
+      <when state="uc" output="C&#x0022;"/>
+      <when state="ls" output="s&#x0022;"/>
+      <when state="us" output="S&#x0022;"/>
+      <when state="lo" output="o&#x0022;"/>
+      <when state="uo" output="O&#x0022;"/>
+      <when state="lg" output="g&#x0022;"/>
+      <when state="ug" output="G&#x0022;"/>
+    </action>
+    <action id="a0023">
+      <when state="none" output="&#x0023;"/>
+      <when state="lc" output="c&#x0023;"/>
+      <when state="uc" output="C&#x0023;"/>
+      <when state="ls" output="s&#x0023;"/>
+      <when state="us" output="S&#x0023;"/>
+      <when state="lo" output="o&#x0023;"/>
+      <when state="uo" output="O&#x0023;"/>
+      <when state="lg" output="g&#x0023;"/>
+      <when state="ug" output="G&#x0023;"/>
+    </action>
+    <action id="a0024">
+      <when state="none" output="&#x0024;"/>
+      <when state="lc" output="c&#x0024;"/>
+      <when state="uc" output="C&#x0024;"/>
+      <when state="ls" output="s&#x0024;"/>
+      <when state="us" output="S&#x0024;"/>
+      <when state="lo" output="o&#x0024;"/>
+      <when state="uo" output="O&#x0024;"/>
+      <when state="lg" output="g&#x0024;"/>
+      <when state="ug" output="G&#x0024;"/>
+    </action>
+    <action id="a0025">
+      <when state="none" output="&#x0025;"/>
+      <when state="lc" output="c&#x0025;"/>
+      <when state="uc" output="C&#x0025;"/>
+      <when state="ls" output="s&#x0025;"/>
+      <when state="us" output="S&#x0025;"/>
+      <when state="lo" output="o&#x0025;"/>
+      <when state="uo" output="O&#x0025;"/>
+      <when state="lg" output="g&#x0025;"/>
+      <when state="ug" output="G&#x0025;"/>
+    </action>
+    <action id="a0026">
+      <when state="none" output="&#x0026;"/>
+      <when state="lc" output="c&#x0026;"/>
+      <when state="uc" output="C&#x0026;"/>
+      <when state="ls" output="s&#x0026;"/>
+      <when state="us" output="S&#x0026;"/>
+      <when state="lo" output="o&#x0026;"/>
+      <when state="uo" output="O&#x0026;"/>
+      <when state="lg" output="g&#x0026;"/>
+      <when state="ug" output="G&#x0026;"/>
+    </action>
+    <action id="a0027">
+      <when state="none" output="&#x0027;"/>
+      <when state="lc" output="c&#x0027;"/>
+      <when state="uc" output="C&#x0027;"/>
+      <when state="ls" output="s&#x0027;"/>
+      <when state="us" output="S&#x0027;"/>
+      <when state="lo" output="&#x00F6;"/>
+      <when state="uo" output="&#x00D6;"/>
+      <when state="lg" output="&#x011F;"/>
+      <when state="ug" output="&#x011E;"/>
+    </action>
+    <action id="a0028">
+      <when state="none" output="&#x0028;"/>
+      <when state="lc" output="c&#x0028;"/>
+      <when state="uc" output="C&#x0028;"/>
+      <when state="ls" output="s&#x0028;"/>
+      <when state="us" output="S&#x0028;"/>
+      <when state="lo" output="o&#x0028;"/>
+      <when state="uo" output="O&#x0028;"/>
+      <when state="lg" output="g&#x0028;"/>
+      <when state="ug" output="G&#x0028;"/>
+    </action>
+    <action id="a0029">
+      <when state="none" output="&#x0029;"/>
+      <when state="lc" output="c&#x0029;"/>
+      <when state="uc" output="C&#x0029;"/>
+      <when state="ls" output="s&#x0029;"/>
+      <when state="us" output="S&#x0029;"/>
+      <when state="lo" output="o&#x0029;"/>
+      <when state="uo" output="O&#x0029;"/>
+      <when state="lg" output="g&#x0029;"/>
+      <when state="ug" output="G&#x0029;"/>
+    </action>
+    <action id="a002A">
+      <when state="none" output="&#x002A;"/>
+      <when state="lc" output="c&#x002A;"/>
+      <when state="uc" output="C&#x002A;"/>
+      <when state="ls" output="s&#x002A;"/>
+      <when state="us" output="S&#x002A;"/>
+      <when state="lo" output="o&#x002A;"/>
+      <when state="uo" output="O&#x002A;"/>
+      <when state="lg" output="g&#x002A;"/>
+      <when state="ug" output="G&#x002A;"/>
+    </action>
+    <action id="a002B">
+      <when state="none" output="&#x002B;"/>
+      <when state="lc" output="c&#x002B;"/>
+      <when state="uc" output="C&#x002B;"/>
+      <when state="ls" output="s&#x002B;"/>
+      <when state="us" output="S&#x002B;"/>
+      <when state="lo" output="o&#x002B;"/>
+      <when state="uo" output="O&#x002B;"/>
+      <when state="lg" output="g&#x002B;"/>
+      <when state="ug" output="G&#x002B;"/>
+    </action>
+    <action id="a002C">
+      <when state="none" output="&#x002C;"/>
+      <when state="lc" output="c&#x002C;"/>
+      <when state="uc" output="C&#x002C;"/>
+      <when state="ls" output="s&#x002C;"/>
+      <when state="us" output="S&#x002C;"/>
+      <when state="lo" output="o&#x002C;"/>
+      <when state="uo" output="O&#x002C;"/>
+      <when state="lg" output="g&#x002C;"/>
+      <when state="ug" output="G&#x002C;"/>
+    </action>
+    <action id="a002D">
+      <when state="none" output="&#x002D;"/>
+      <when state="lc" output="c&#x002D;"/>
+      <when state="uc" output="C&#x002D;"/>
+      <when state="ls" output="s&#x002D;"/>
+      <when state="us" output="S&#x002D;"/>
+      <when state="lo" output="o&#x002D;"/>
+      <when state="uo" output="O&#x002D;"/>
+      <when state="lg" output="g&#x002D;"/>
+      <when state="ug" output="G&#x002D;"/>
+    </action>
+    <action id="a002E">
+      <when state="none" output="&#x002E;"/>
+      <when state="lc" output="c&#x002E;"/>
+      <when state="uc" output="C&#x002E;"/>
+      <when state="ls" output="s&#x002E;"/>
+      <when state="us" output="S&#x002E;"/>
+      <when state="lo" output="o&#x002E;"/>
+      <when state="uo" output="O&#x002E;"/>
+      <when state="lg" output="g&#x002E;"/>
+      <when state="ug" output="G&#x002E;"/>
+    </action>
+    <action id="a002F">
+      <when state="none" output="&#x002F;"/>
+      <when state="lc" output="c&#x002F;"/>
+      <when state="uc" output="C&#x002F;"/>
+      <when state="ls" output="s&#x002F;"/>
+      <when state="us" output="S&#x002F;"/>
+      <when state="lo" output="o&#x002F;"/>
+      <when state="uo" output="O&#x002F;"/>
+      <when state="lg" output="g&#x002F;"/>
+      <when state="ug" output="G&#x002F;"/>
+    </action>
+    <action id="a0030">
+      <when state="none" output="0"/>
+      <when state="lc" output="c0"/>
+      <when state="uc" output="C0"/>
+      <when state="ls" output="s0"/>
+      <when state="us" output="S0"/>
+      <when state="lo" output="o0"/>
+      <when state="uo" output="O0"/>
+      <when state="lg" output="g0"/>
+      <when state="ug" output="G0"/>
+    </action>
+    <action id="a0031">
+      <when state="none" output="1"/>
+      <when state="lc" output="c1"/>
+      <when state="uc" output="C1"/>
+      <when state="ls" output="s1"/>
+      <when state="us" output="S1"/>
+      <when state="lo" output="o1"/>
+      <when state="uo" output="O1"/>
+      <when state="lg" output="g1"/>
+      <when state="ug" output="G1"/>
+    </action>
+    <action id="a0032">
+      <when state="none" output="2"/>
+      <when state="lc" output="c2"/>
+      <when state="uc" output="C2"/>
+      <when state="ls" output="s2"/>
+      <when state="us" output="S2"/>
+      <when state="lo" output="o2"/>
+      <when state="uo" output="O2"/>
+      <when state="lg" output="g2"/>
+      <when state="ug" output="G2"/>
+    </action>
+    <action id="a0033">
+      <when state="none" output="3"/>
+      <when state="lc" output="c3"/>
+      <when state="uc" output="C3"/>
+      <when state="ls" output="s3"/>
+      <when state="us" output="S3"/>
+      <when state="lo" output="o3"/>
+      <when state="uo" output="O3"/>
+      <when state="lg" output="g3"/>
+      <when state="ug" output="G3"/>
+    </action>
+    <action id="a0034">
+      <when state="none" output="4"/>
+      <when state="lc" output="c4"/>
+      <when state="uc" output="C4"/>
+      <when state="ls" output="s4"/>
+      <when state="us" output="S4"/>
+      <when state="lo" output="o4"/>
+      <when state="uo" output="O4"/>
+      <when state="lg" output="g4"/>
+      <when state="ug" output="G4"/>
+    </action>
+    <action id="a0035">
+      <when state="none" output="5"/>
+      <when state="lc" output="c5"/>
+      <when state="uc" output="C5"/>
+      <when state="ls" output="s5"/>
+      <when state="us" output="S5"/>
+      <when state="lo" output="o5"/>
+      <when state="uo" output="O5"/>
+      <when state="lg" output="g5"/>
+      <when state="ug" output="G5"/>
+    </action>
+    <action id="a0036">
+      <when state="none" output="6"/>
+      <when state="lc" output="c6"/>
+      <when state="uc" output="C6"/>
+      <when state="ls" output="s6"/>
+      <when state="us" output="S6"/>
+      <when state="lo" output="o6"/>
+      <when state="uo" output="O6"/>
+      <when state="lg" output="g6"/>
+      <when state="ug" output="G6"/>
+    </action>
+    <action id="a0037">
+      <when state="none" output="7"/>
+      <when state="lc" output="c7"/>
+      <when state="uc" output="C7"/>
+      <when state="ls" output="s7"/>
+      <when state="us" output="S7"/>
+      <when state="lo" output="o7"/>
+      <when state="uo" output="O7"/>
+      <when state="lg" output="g7"/>
+      <when state="ug" output="G7"/>
+    </action>
+    <action id="a0038">
+      <when state="none" output="8"/>
+      <when state="lc" output="c8"/>
+      <when state="uc" output="C8"/>
+      <when state="ls" output="s8"/>
+      <when state="us" output="S8"/>
+      <when state="lo" output="o8"/>
+      <when state="uo" output="O8"/>
+      <when state="lg" output="g8"/>
+      <when state="ug" output="G8"/>
+    </action>
+    <action id="a0039">
+      <when state="none" output="9"/>
+      <when state="lc" output="c9"/>
+      <when state="uc" output="C9"/>
+      <when state="ls" output="s9"/>
+      <when state="us" output="S9"/>
+      <when state="lo" output="o9"/>
+      <when state="uo" output="O9"/>
+      <when state="lg" output="g9"/>
+      <when state="ug" output="G9"/>
+    </action>
+    <action id="a003A">
+      <when state="none" output="&#x003A;"/>
+      <when state="lc" output="c&#x003A;"/>
+      <when state="uc" output="C&#x003A;"/>
+      <when state="ls" output="s&#x003A;"/>
+      <when state="us" output="S&#x003A;"/>
+      <when state="lo" output="o&#x003A;"/>
+      <when state="uo" output="O&#x003A;"/>
+      <when state="lg" output="g&#x003A;"/>
+      <when state="ug" output="G&#x003A;"/>
+    </action>
+    <action id="a003B">
+      <when state="none" output="&#x003B;"/>
+      <when state="lc" output="c&#x003B;"/>
+      <when state="uc" output="C&#x003B;"/>
+      <when state="ls" output="s&#x003B;"/>
+      <when state="us" output="S&#x003B;"/>
+      <when state="lo" output="o&#x003B;"/>
+      <when state="uo" output="O&#x003B;"/>
+      <when state="lg" output="g&#x003B;"/>
+      <when state="ug" output="G&#x003B;"/>
+    </action>
+    <action id="a003C">
+      <when state="none" output="&#x003C;"/>
+      <when state="lc" output="c&#x003C;"/>
+      <when state="uc" output="C&#x003C;"/>
+      <when state="ls" output="s&#x003C;"/>
+      <when state="us" output="S&#x003C;"/>
+      <when state="lo" output="o&#x003C;"/>
+      <when state="uo" output="O&#x003C;"/>
+      <when state="lg" output="g&#x003C;"/>
+      <when state="ug" output="G&#x003C;"/>
+    </action>
+    <action id="a003D">
+      <when state="none" output="&#x003D;"/>
+      <when state="lc" output="c&#x003D;"/>
+      <when state="uc" output="C&#x003D;"/>
+      <when state="ls" output="s&#x003D;"/>
+      <when state="us" output="S&#x003D;"/>
+      <when state="lo" output="o&#x003D;"/>
+      <when state="uo" output="O&#x003D;"/>
+      <when state="lg" output="g&#x003D;"/>
+      <when state="ug" output="G&#x003D;"/>
+    </action>
+    <action id="a003E">
+      <when state="none" output="&#x003E;"/>
+      <when state="lc" output="c&#x003E;"/>
+      <when state="uc" output="C&#x003E;"/>
+      <when state="ls" output="s&#x003E;"/>
+      <when state="us" output="S&#x003E;"/>
+      <when state="lo" output="o&#x003E;"/>
+      <when state="uo" output="O&#x003E;"/>
+      <when state="lg" output="g&#x003E;"/>
+      <when state="ug" output="G&#x003E;"/>
+    </action>
+    <action id="a003F">
+      <when state="none" output="&#x003F;"/>
+      <when state="lc" output="c&#x003F;"/>
+      <when state="uc" output="C&#x003F;"/>
+      <when state="ls" output="s&#x003F;"/>
+      <when state="us" output="S&#x003F;"/>
+      <when state="lo" output="o&#x003F;"/>
+      <when state="uo" output="O&#x003F;"/>
+      <when state="lg" output="g&#x003F;"/>
+      <when state="ug" output="G&#x003F;"/>
+    </action>
+    <action id="a0040">
+      <when state="none" output="&#x0040;"/>
+      <when state="lc" output="c&#x0040;"/>
+      <when state="uc" output="C&#x0040;"/>
+      <when state="ls" output="s&#x0040;"/>
+      <when state="us" output="S&#x0040;"/>
+      <when state="lo" output="o&#x0040;"/>
+      <when state="uo" output="O&#x0040;"/>
+      <when state="lg" output="g&#x0040;"/>
+      <when state="ug" output="G&#x0040;"/>
+    </action>
+    <action id="a0041">
+      <when state="none" output="A"/>
+      <when state="lc" output="cA"/>
+      <when state="uc" output="CA"/>
+      <when state="ls" output="sA"/>
+      <when state="us" output="SA"/>
+      <when state="lo" output="oA"/>
+      <when state="uo" output="OA"/>
+      <when state="lg" output="gA"/>
+      <when state="ug" output="GA"/>
+    </action>
+    <action id="a0042">
+      <when state="none" output="B"/>
+      <when state="lc" output="cB"/>
+      <when state="uc" output="CB"/>
+      <when state="ls" output="sB"/>
+      <when state="us" output="SB"/>
+      <when state="lo" output="oB"/>
+      <when state="uo" output="OB"/>
+      <when state="lg" output="gB"/>
+      <when state="ug" output="GB"/>
+    </action>
+    <action id="a0043">
+      <when state="none" next="uc"/>
+      <when state="lc" output="c" next="uc"/>
+      <when state="uc" output="C" next="uc"/>
+      <when state="ls" output="s" next="uc"/>
+      <when state="us" output="S" next="uc"/>
+      <when state="lo" output="o" next="uc"/>
+      <when state="uo" output="O" next="uc"/>
+      <when state="lg" output="g" next="uc"/>
+      <when state="ug" output="G" next="uc"/>
+    </action>
+    <action id="a0044">
+      <when state="none" output="D"/>
+      <when state="lc" output="cD"/>
+      <when state="uc" output="CD"/>
+      <when state="ls" output="sD"/>
+      <when state="us" output="SD"/>
+      <when state="lo" output="oD"/>
+      <when state="uo" output="OD"/>
+      <when state="lg" output="gD"/>
+      <when state="ug" output="GD"/>
+    </action>
+    <action id="a0045">
+      <when state="none" output="E"/>
+      <when state="lc" output="cE"/>
+      <when state="uc" output="CE"/>
+      <when state="ls" output="sE"/>
+      <when state="us" output="SE"/>
+      <when state="lo" output="oE"/>
+      <when state="uo" output="OE"/>
+      <when state="lg" output="gE"/>
+      <when state="ug" output="GE"/>
+    </action>
+    <action id="a0046">
+      <when state="none" output="F"/>
+      <when state="lc" output="cF"/>
+      <when state="uc" output="CF"/>
+      <when state="ls" output="sF"/>
+      <when state="us" output="SF"/>
+      <when state="lo" output="oF"/>
+      <when state="uo" output="OF"/>
+      <when state="lg" output="gF"/>
+      <when state="ug" output="GF"/>
+    </action>
+    <action id="a0047">
+      <when state="none" next="ug"/>
+      <when state="lc" output="c" next="ug"/>
+      <when state="uc" output="C" next="ug"/>
+      <when state="ls" output="s" next="ug"/>
+      <when state="us" output="S" next="ug"/>
+      <when state="lo" output="o" next="ug"/>
+      <when state="uo" output="O" next="ug"/>
+      <when state="lg" output="g" next="ug"/>
+      <when state="ug" output="G" next="ug"/>
+    </action>
+    <action id="a0048">
+      <when state="none" output="H"/>
+      <when state="lc" output="&#x00E7;"/>
+      <when state="uc" output="&#x00C7;"/>
+      <when state="ls" output="&#x015F;"/>
+      <when state="us" output="&#x015E;"/>
+      <when state="lo" output="oH"/>
+      <when state="uo" output="OH"/>
+      <when state="lg" output="gH"/>
+      <when state="ug" output="GH"/>
+    </action>
+    <action id="a0049">
+      <when state="none" output="I"/>
+      <when state="lc" output="cI"/>
+      <when state="uc" output="CI"/>
+      <when state="ls" output="sI"/>
+      <when state="us" output="SI"/>
+      <when state="lo" output="oI"/>
+      <when state="uo" output="OI"/>
+      <when state="lg" output="gI"/>
+      <when state="ug" output="GI"/>
+    </action>
+    <action id="a004A">
+      <when state="none" output="J"/>
+      <when state="lc" output="cJ"/>
+      <when state="uc" output="CJ"/>
+      <when state="ls" output="sJ"/>
+      <when state="us" output="SJ"/>
+      <when state="lo" output="oJ"/>
+      <when state="uo" output="OJ"/>
+      <when state="lg" output="gJ"/>
+      <when state="ug" output="GJ"/>
+    </action>
+    <action id="a004B">
+      <when state="none" output="K"/>
+      <when state="lc" output="cK"/>
+      <when state="uc" output="CK"/>
+      <when state="ls" output="sK"/>
+      <when state="us" output="SK"/>
+      <when state="lo" output="oK"/>
+      <when state="uo" output="OK"/>
+      <when state="lg" output="gK"/>
+      <when state="ug" output="GK"/>
+    </action>
+    <action id="a004C">
+      <when state="none" output="L"/>
+      <when state="lc" output="cL"/>
+      <when state="uc" output="CL"/>
+      <when state="ls" output="sL"/>
+      <when state="us" output="SL"/>
+      <when state="lo" output="oL"/>
+      <when state="uo" output="OL"/>
+      <when state="lg" output="gL"/>
+      <when state="ug" output="GL"/>
+    </action>
+    <action id="a004D">
+      <when state="none" output="M"/>
+      <when state="lc" output="cM"/>
+      <when state="uc" output="CM"/>
+      <when state="ls" output="sM"/>
+      <when state="us" output="SM"/>
+      <when state="lo" output="oM"/>
+      <when state="uo" output="OM"/>
+      <when state="lg" output="gM"/>
+      <when state="ug" output="GM"/>
+    </action>
+    <action id="a004E">
+      <when state="none" output="N"/>
+      <when state="lc" output="cN"/>
+      <when state="uc" output="CN"/>
+      <when state="ls" output="sN"/>
+      <when state="us" output="SN"/>
+      <when state="lo" output="oN"/>
+      <when state="uo" output="ON"/>
+      <when state="lg" output="gN"/>
+      <when state="ug" output="GN"/>
+    </action>
+    <action id="a004F">
+      <when state="none" next="uo"/>
+      <when state="lc" output="c" next="uo"/>
+      <when state="uc" output="C" next="uo"/>
+      <when state="ls" output="s" next="uo"/>
+      <when state="us" output="S" next="uo"/>
+      <when state="lo" output="o" next="uo"/>
+      <when state="uo" output="O" next="uo"/>
+      <when state="lg" output="g" next="uo"/>
+      <when state="ug" output="G" next="uo"/>
+    </action>
+    <action id="a0050">
+      <when state="none" output="P"/>
+      <when state="lc" output="cP"/>
+      <when state="uc" output="CP"/>
+      <when state="ls" output="sP"/>
+      <when state="us" output="SP"/>
+      <when state="lo" output="oP"/>
+      <when state="uo" output="OP"/>
+      <when state="lg" output="gP"/>
+      <when state="ug" output="GP"/>
+    </action>
+    <action id="a0051">
+      <when state="none" output="Q"/>
+      <when state="lc" output="cQ"/>
+      <when state="uc" output="CQ"/>
+      <when state="ls" output="sQ"/>
+      <when state="us" output="SQ"/>
+      <when state="lo" output="oQ"/>
+      <when state="uo" output="OQ"/>
+      <when state="lg" output="gQ"/>
+      <when state="ug" output="GQ"/>
+    </action>
+    <action id="a0052">
+      <when state="none" output="R"/>
+      <when state="lc" output="cR"/>
+      <when state="uc" output="CR"/>
+      <when state="ls" output="sR"/>
+      <when state="us" output="SR"/>
+      <when state="lo" output="oR"/>
+      <when state="uo" output="OR"/>
+      <when state="lg" output="gR"/>
+      <when state="ug" output="GR"/>
+    </action>
+    <action id="a0053">
+      <when state="none" next="us"/>
+      <when state="lc" output="c" next="us"/>
+      <when state="uc" output="C" next="us"/>
+      <when state="ls" output="s" next="us"/>
+      <when state="us" output="S" next="us"/>
+      <when state="lo" output="o" next="us"/>
+      <when state="uo" output="O" next="us"/>
+      <when state="lg" output="g" next="us"/>
+      <when state="ug" output="G" next="us"/>
+    </action>
+    <action id="a0054">
+      <when state="none" output="T"/>
+      <when state="lc" output="cT"/>
+      <when state="uc" output="CT"/>
+      <when state="ls" output="sT"/>
+      <when state="us" output="ST"/>
+      <when state="lo" output="oT"/>
+      <when state="uo" output="OT"/>
+      <when state="lg" output="gT"/>
+      <when state="ug" output="GT"/>
+    </action>
+    <action id="a0055">
+      <when state="none" output="U"/>
+      <when state="lc" output="cU"/>
+      <when state="uc" output="CU"/>
+      <when state="ls" output="sU"/>
+      <when state="us" output="SU"/>
+      <when state="lo" output="oU"/>
+      <when state="uo" output="OU"/>
+      <when state="lg" output="gU"/>
+      <when state="ug" output="GU"/>
+    </action>
+    <action id="a0056">
+      <when state="none" output="V"/>
+      <when state="lc" output="cV"/>
+      <when state="uc" output="CV"/>
+      <when state="ls" output="sV"/>
+      <when state="us" output="SV"/>
+      <when state="lo" output="oV"/>
+      <when state="uo" output="OV"/>
+      <when state="lg" output="gV"/>
+      <when state="ug" output="GV"/>
+    </action>
+    <action id="a0057">
+      <when state="none" output="W"/>
+      <when state="lc" output="cW"/>
+      <when state="uc" output="CW"/>
+      <when state="ls" output="sW"/>
+      <when state="us" output="SW"/>
+      <when state="lo" output="oW"/>
+      <when state="uo" output="OW"/>
+      <when state="lg" output="gW"/>
+      <when state="ug" output="GW"/>
+    </action>
+    <action id="a0058">
+      <when state="none" output="X"/>
+      <when state="lc" output="cX"/>
+      <when state="uc" output="CX"/>
+      <when state="ls" output="sX"/>
+      <when state="us" output="SX"/>
+      <when state="lo" output="oX"/>
+      <when state="uo" output="OX"/>
+      <when state="lg" output="gX"/>
+      <when state="ug" output="GX"/>
+    </action>
+    <action id="a0059">
+      <when state="none" output="Y"/>
+      <when state="lc" output="cY"/>
+      <when state="uc" output="CY"/>
+      <when state="ls" output="sY"/>
+      <when state="us" output="SY"/>
+      <when state="lo" output="oY"/>
+      <when state="uo" output="OY"/>
+      <when state="lg" output="gY"/>
+      <when state="ug" output="GY"/>
+    </action>
+    <action id="a005A">
+      <when state="none" output="Z"/>
+      <when state="lc" output="cZ"/>
+      <when state="uc" output="CZ"/>
+      <when state="ls" output="sZ"/>
+      <when state="us" output="SZ"/>
+      <when state="lo" output="oZ"/>
+      <when state="uo" output="OZ"/>
+      <when state="lg" output="gZ"/>
+      <when state="ug" output="GZ"/>
+    </action>
+    <action id="a005B">
+      <when state="none" output="&#x005B;"/>
+      <when state="lc" output="c&#x005B;"/>
+      <when state="uc" output="C&#x005B;"/>
+      <when state="ls" output="s&#x005B;"/>
+      <when state="us" output="S&#x005B;"/>
+      <when state="lo" output="o&#x005B;"/>
+      <when state="uo" output="O&#x005B;"/>
+      <when state="lg" output="g&#x005B;"/>
+      <when state="ug" output="G&#x005B;"/>
+    </action>
+    <action id="a005C">
+      <when state="none" output="&#x005C;"/>
+      <when state="lc" output="c&#x005C;"/>
+      <when state="uc" output="C&#x005C;"/>
+      <when state="ls" output="s&#x005C;"/>
+      <when state="us" output="S&#x005C;"/>
+      <when state="lo" output="o&#x005C;"/>
+      <when state="uo" output="O&#x005C;"/>
+      <when state="lg" output="g&#x005C;"/>
+      <when state="ug" output="G&#x005C;"/>
+    </action>
+    <action id="a005D">
+      <when state="none" output="&#x005D;"/>
+      <when state="lc" output="c&#x005D;"/>
+      <when state="uc" output="C&#x005D;"/>
+      <when state="ls" output="s&#x005D;"/>
+      <when state="us" output="S&#x005D;"/>
+      <when state="lo" output="o&#x005D;"/>
+      <when state="uo" output="O&#x005D;"/>
+      <when state="lg" output="g&#x005D;"/>
+      <when state="ug" output="G&#x005D;"/>
+    </action>
+    <action id="a005E">
+      <when state="none" output="&#x005E;"/>
+      <when state="lc" output="c&#x005E;"/>
+      <when state="uc" output="C&#x005E;"/>
+      <when state="ls" output="s&#x005E;"/>
+      <when state="us" output="S&#x005E;"/>
+      <when state="lo" output="o&#x005E;"/>
+      <when state="uo" output="O&#x005E;"/>
+      <when state="lg" output="g&#x005E;"/>
+      <when state="ug" output="G&#x005E;"/>
+    </action>
+    <action id="a005F">
+      <when state="none" output="&#x005F;"/>
+      <when state="lc" output="c&#x005F;"/>
+      <when state="uc" output="C&#x005F;"/>
+      <when state="ls" output="s&#x005F;"/>
+      <when state="us" output="S&#x005F;"/>
+      <when state="lo" output="o&#x005F;"/>
+      <when state="uo" output="O&#x005F;"/>
+      <when state="lg" output="g&#x005F;"/>
+      <when state="ug" output="G&#x005F;"/>
+    </action>
+    <action id="a0060">
+      <when state="none" output="&#x0060;"/>
+      <when state="lc" output="c&#x0060;"/>
+      <when state="uc" output="C&#x0060;"/>
+      <when state="ls" output="s&#x0060;"/>
+      <when state="us" output="S&#x0060;"/>
+      <when state="lo" output="&#x00F6;"/>
+      <when state="uo" output="&#x00D6;"/>
+      <when state="lg" output="&#x011F;"/>
+      <when state="ug" output="&#x011E;"/>
+    </action>
+    <action id="a0061">
+      <when state="none" output="a"/>
+      <when state="lc" output="ca"/>
+      <when state="uc" output="Ca"/>
+      <when state="ls" output="sa"/>
+      <when state="us" output="Sa"/>
+      <when state="lo" output="oa"/>
+      <when state="uo" output="Oa"/>
+      <when state="lg" output="ga"/>
+      <when state="ug" output="Ga"/>
+    </action>
+    <action id="a0062">
+      <when state="none" output="b"/>
+      <when state="lc" output="cb"/>
+      <when state="uc" output="Cb"/>
+      <when state="ls" output="sb"/>
+      <when state="us" output="Sb"/>
+      <when state="lo" output="ob"/>
+      <when state="uo" output="Ob"/>
+      <when state="lg" output="gb"/>
+      <when state="ug" output="Gb"/>
+    </action>
+    <action id="a0063">
+      <when state="none" next="lc"/>
+      <when state="lc" output="c" next="lc"/>
+      <when state="uc" output="C" next="lc"/>
+      <when state="ls" output="s" next="lc"/>
+      <when state="us" output="S" next="lc"/>
+      <when state="lo" output="o" next="lc"/>
+      <when state="uo" output="O" next="lc"/>
+      <when state="lg" output="g" next="lc"/>
+      <when state="ug" output="G" next="lc"/>
+    </action>
+    <action id="a0064">
+      <when state="none" output="d"/>
+      <when state="lc" output="cd"/>
+      <when state="uc" output="Cd"/>
+      <when state="ls" output="sd"/>
+      <when state="us" output="Sd"/>
+      <when state="lo" output="od"/>
+      <when state="uo" output="Od"/>
+      <when state="lg" output="gd"/>
+      <when state="ug" output="Gd"/>
+    </action>
+    <action id="a0065">
+      <when state="none" output="e"/>
+      <when state="lc" output="ce"/>
+      <when state="uc" output="Ce"/>
+      <when state="ls" output="se"/>
+      <when state="us" output="Se"/>
+      <when state="lo" output="oe"/>
+      <when state="uo" output="Oe"/>
+      <when state="lg" output="ge"/>
+      <when state="ug" output="Ge"/>
+    </action>
+    <action id="a0066">
+      <when state="none" output="f"/>
+      <when state="lc" output="cf"/>
+      <when state="uc" output="Cf"/>
+      <when state="ls" output="sf"/>
+      <when state="us" output="Sf"/>
+      <when state="lo" output="of"/>
+      <when state="uo" output="Of"/>
+      <when state="lg" output="gf"/>
+      <when state="ug" output="Gf"/>
+    </action>
+    <action id="a0067">
+      <when state="none" next="lg"/>
+      <when state="lc" output="c" next="lg"/>
+      <when state="uc" output="C" next="lg"/>
+      <when state="ls" output="s" next="lg"/>
+      <when state="us" output="S" next="lg"/>
+      <when state="lo" output="o" next="lg"/>
+      <when state="uo" output="O" next="lg"/>
+      <when state="lg" output="g" next="lg"/>
+      <when state="ug" output="G" next="lg"/>
+    </action>
+    <action id="a0068">
+      <when state="none" output="h"/>
+      <when state="lc" output="&#x00E7;"/>
+      <when state="uc" output="&#x00C7;"/>
+      <when state="ls" output="&#x015F;"/>
+      <when state="us" output="&#x015E;"/>
+      <when state="lo" output="oh"/>
+      <when state="uo" output="Oh"/>
+      <when state="lg" output="gh"/>
+      <when state="ug" output="Gh"/>
+    </action>
+    <action id="a0069">
+      <when state="none" output="i"/>
+      <when state="lc" output="ci"/>
+      <when state="uc" output="Ci"/>
+      <when state="ls" output="si"/>
+      <when state="us" output="Si"/>
+      <when state="lo" output="oi"/>
+      <when state="uo" output="Oi"/>
+      <when state="lg" output="gi"/>
+      <when state="ug" output="Gi"/>
+    </action>
+    <action id="a006A">
+      <when state="none" output="j"/>
+      <when state="lc" output="cj"/>
+      <when state="uc" output="Cj"/>
+      <when state="ls" output="sj"/>
+      <when state="us" output="Sj"/>
+      <when state="lo" output="oj"/>
+      <when state="uo" output="Oj"/>
+      <when state="lg" output="gj"/>
+      <when state="ug" output="Gj"/>
+    </action>
+    <action id="a006B">
+      <when state="none" output="k"/>
+      <when state="lc" output="ck"/>
+      <when state="uc" output="Ck"/>
+      <when state="ls" output="sk"/>
+      <when state="us" output="Sk"/>
+      <when state="lo" output="ok"/>
+      <when state="uo" output="Ok"/>
+      <when state="lg" output="gk"/>
+      <when state="ug" output="Gk"/>
+    </action>
+    <action id="a006C">
+      <when state="none" output="l"/>
+      <when state="lc" output="cl"/>
+      <when state="uc" output="Cl"/>
+      <when state="ls" output="sl"/>
+      <when state="us" output="Sl"/>
+      <when state="lo" output="ol"/>
+      <when state="uo" output="Ol"/>
+      <when state="lg" output="gl"/>
+      <when state="ug" output="Gl"/>
+    </action>
+    <action id="a006D">
+      <when state="none" output="m"/>
+      <when state="lc" output="cm"/>
+      <when state="uc" output="Cm"/>
+      <when state="ls" output="sm"/>
+      <when state="us" output="Sm"/>
+      <when state="lo" output="om"/>
+      <when state="uo" output="Om"/>
+      <when state="lg" output="gm"/>
+      <when state="ug" output="Gm"/>
+    </action>
+    <action id="a006E">
+      <when state="none" output="n"/>
+      <when state="lc" output="cn"/>
+      <when state="uc" output="Cn"/>
+      <when state="ls" output="sn"/>
+      <when state="us" output="Sn"/>
+      <when state="lo" output="on"/>
+      <when state="uo" output="On"/>
+      <when state="lg" output="gn"/>
+      <when state="ug" output="Gn"/>
+    </action>
+    <action id="a006F">
+      <when state="none" next="lo"/>
+      <when state="lc" output="c" next="lo"/>
+      <when state="uc" output="C" next="lo"/>
+      <when state="ls" output="s" next="lo"/>
+      <when state="us" output="S" next="lo"/>
+      <when state="lo" output="o" next="lo"/>
+      <when state="uo" output="O" next="lo"/>
+      <when state="lg" output="g" next="lo"/>
+      <when state="ug" output="G" next="lo"/>
+    </action>
+    <action id="a0070">
+      <when state="none" output="p"/>
+      <when state="lc" output="cp"/>
+      <when state="uc" output="Cp"/>
+      <when state="ls" output="sp"/>
+      <when state="us" output="Sp"/>
+      <when state="lo" output="op"/>
+      <when state="uo" output="Op"/>
+      <when state="lg" output="gp"/>
+      <when state="ug" output="Gp"/>
+    </action>
+    <action id="a0071">
+      <when state="none" output="q"/>
+      <when state="lc" output="cq"/>
+      <when state="uc" output="Cq"/>
+      <when state="ls" output="sq"/>
+      <when state="us" output="Sq"/>
+      <when state="lo" output="oq"/>
+      <when state="uo" output="Oq"/>
+      <when state="lg" output="gq"/>
+      <when state="ug" output="Gq"/>
+    </action>
+    <action id="a0072">
+      <when state="none" output="r"/>
+      <when state="lc" output="cr"/>
+      <when state="uc" output="Cr"/>
+      <when state="ls" output="sr"/>
+      <when state="us" output="Sr"/>
+      <when state="lo" output="or"/>
+      <when state="uo" output="Or"/>
+      <when state="lg" output="gr"/>
+      <when state="ug" output="Gr"/>
+    </action>
+    <action id="a0073">
+      <when state="none" next="ls"/>
+      <when state="lc" output="c" next="ls"/>
+      <when state="uc" output="C" next="ls"/>
+      <when state="ls" output="s" next="ls"/>
+      <when state="us" output="S" next="ls"/>
+      <when state="lo" output="o" next="ls"/>
+      <when state="uo" output="O" next="ls"/>
+      <when state="lg" output="g" next="ls"/>
+      <when state="ug" output="G" next="ls"/>
+    </action>
+    <action id="a0074">
+      <when state="none" output="t"/>
+      <when state="lc" output="ct"/>
+      <when state="uc" output="Ct"/>
+      <when state="ls" output="st"/>
+      <when state="us" output="St"/>
+      <when state="lo" output="ot"/>
+      <when state="uo" output="Ot"/>
+      <when state="lg" output="gt"/>
+      <when state="ug" output="Gt"/>
+    </action>
+    <action id="a0075">
+      <when state="none" output="u"/>
+      <when state="lc" output="cu"/>
+      <when state="uc" output="Cu"/>
+      <when state="ls" output="su"/>
+      <when state="us" output="Su"/>
+      <when state="lo" output="ou"/>
+      <when state="uo" output="Ou"/>
+      <when state="lg" output="gu"/>
+      <when state="ug" output="Gu"/>
+    </action>
+    <action id="a0076">
+      <when state="none" output="v"/>
+      <when state="lc" output="cv"/>
+      <when state="uc" output="Cv"/>
+      <when state="ls" output="sv"/>
+      <when state="us" output="Sv"/>
+      <when state="lo" output="ov"/>
+      <when state="uo" output="Ov"/>
+      <when state="lg" output="gv"/>
+      <when state="ug" output="Gv"/>
+    </action>
+    <action id="a0077">
+      <when state="none" output="w"/>
+      <when state="lc" output="cw"/>
+      <when state="uc" output="Cw"/>
+      <when state="ls" output="sw"/>
+      <when state="us" output="Sw"/>
+      <when state="lo" output="ow"/>
+      <when state="uo" output="Ow"/>
+      <when state="lg" output="gw"/>
+      <when state="ug" output="Gw"/>
+    </action>
+    <action id="a0078">
+      <when state="none" output="x"/>
+      <when state="lc" output="cx"/>
+      <when state="uc" output="Cx"/>
+      <when state="ls" output="sx"/>
+      <when state="us" output="Sx"/>
+      <when state="lo" output="ox"/>
+      <when state="uo" output="Ox"/>
+      <when state="lg" output="gx"/>
+      <when state="ug" output="Gx"/>
+    </action>
+    <action id="a0079">
+      <when state="none" output="y"/>
+      <when state="lc" output="cy"/>
+      <when state="uc" output="Cy"/>
+      <when state="ls" output="sy"/>
+      <when state="us" output="Sy"/>
+      <when state="lo" output="oy"/>
+      <when state="uo" output="Oy"/>
+      <when state="lg" output="gy"/>
+      <when state="ug" output="Gy"/>
+    </action>
+    <action id="a007A">
+      <when state="none" output="z"/>
+      <when state="lc" output="cz"/>
+      <when state="uc" output="Cz"/>
+      <when state="ls" output="sz"/>
+      <when state="us" output="Sz"/>
+      <when state="lo" output="oz"/>
+      <when state="uo" output="Oz"/>
+      <when state="lg" output="gz"/>
+      <when state="ug" output="Gz"/>
+    </action>
+    <action id="a007B">
+      <when state="none" output="&#x007B;"/>
+      <when state="lc" output="c&#x007B;"/>
+      <when state="uc" output="C&#x007B;"/>
+      <when state="ls" output="s&#x007B;"/>
+      <when state="us" output="S&#x007B;"/>
+      <when state="lo" output="o&#x007B;"/>
+      <when state="uo" output="O&#x007B;"/>
+      <when state="lg" output="g&#x007B;"/>
+      <when state="ug" output="G&#x007B;"/>
+    </action>
+    <action id="a007C">
+      <when state="none" output="&#x007C;"/>
+      <when state="lc" output="c&#x007C;"/>
+      <when state="uc" output="C&#x007C;"/>
+      <when state="ls" output="s&#x007C;"/>
+      <when state="us" output="S&#x007C;"/>
+      <when state="lo" output="o&#x007C;"/>
+      <when state="uo" output="O&#x007C;"/>
+      <when state="lg" output="g&#x007C;"/>
+      <when state="ug" output="G&#x007C;"/>
+    </action>
+    <action id="a007D">
+      <when state="none" output="&#x007D;"/>
+      <when state="lc" output="c&#x007D;"/>
+      <when state="uc" output="C&#x007D;"/>
+      <when state="ls" output="s&#x007D;"/>
+      <when state="us" output="S&#x007D;"/>
+      <when state="lo" output="o&#x007D;"/>
+      <when state="uo" output="O&#x007D;"/>
+      <when state="lg" output="g&#x007D;"/>
+      <when state="ug" output="G&#x007D;"/>
+    </action>
+    <action id="a007E">
+      <when state="none" output="&#x007E;"/>
+      <when state="lc" output="c&#x007E;"/>
+      <when state="uc" output="C&#x007E;"/>
+      <when state="ls" output="s&#x007E;"/>
+      <when state="us" output="S&#x007E;"/>
+      <when state="lo" output="o&#x007E;"/>
+      <when state="uo" output="O&#x007E;"/>
+      <when state="lg" output="g&#x007E;"/>
+      <when state="ug" output="G&#x007E;"/>
+    </action>
+    <action id="a00A7">
+      <when state="none" output="&#x00A7;"/>
+      <when state="lc" output="c&#x00A7;"/>
+      <when state="uc" output="C&#x00A7;"/>
+      <when state="ls" output="s&#x00A7;"/>
+      <when state="us" output="S&#x00A7;"/>
+      <when state="lo" output="o&#x00A7;"/>
+      <when state="uo" output="O&#x00A7;"/>
+      <when state="lg" output="g&#x00A7;"/>
+      <when state="ug" output="G&#x00A7;"/>
+    </action>
+    <action id="a00B1">
+      <when state="none" output="&#x00B1;"/>
+      <when state="lc" output="c&#x00B1;"/>
+      <when state="uc" output="C&#x00B1;"/>
+      <when state="ls" output="s&#x00B1;"/>
+      <when state="us" output="S&#x00B1;"/>
+      <when state="lo" output="o&#x00B1;"/>
+      <when state="uo" output="O&#x00B1;"/>
+      <when state="lg" output="g&#x00B1;"/>
+      <when state="ug" output="G&#x00B1;"/>
+    </action>
+    <action id="a00C7">
+      <when state="none" output="&#x00C7;"/>
+      <when state="lc" output="c&#x00C7;"/>
+      <when state="uc" output="C&#x00C7;"/>
+      <when state="ls" output="s&#x00C7;"/>
+      <when state="us" output="S&#x00C7;"/>
+      <when state="lo" output="o&#x00C7;"/>
+      <when state="uo" output="O&#x00C7;"/>
+      <when state="lg" output="g&#x00C7;"/>
+      <when state="ug" output="G&#x00C7;"/>
+    </action>
+    <action id="a00D6">
+      <when state="none" output="&#x00D6;"/>
+      <when state="lc" output="c&#x00D6;"/>
+      <when state="uc" output="C&#x00D6;"/>
+      <when state="ls" output="s&#x00D6;"/>
+      <when state="us" output="S&#x00D6;"/>
+      <when state="lo" output="o&#x00D6;"/>
+      <when state="uo" output="O&#x00D6;"/>
+      <when state="lg" output="g&#x00D6;"/>
+      <when state="ug" output="G&#x00D6;"/>
+    </action>
+    <action id="a00E7">
+      <when state="none" output="&#x00E7;"/>
+      <when state="lc" output="c&#x00E7;"/>
+      <when state="uc" output="C&#x00E7;"/>
+      <when state="ls" output="s&#x00E7;"/>
+      <when state="us" output="S&#x00E7;"/>
+      <when state="lo" output="o&#x00E7;"/>
+      <when state="uo" output="O&#x00E7;"/>
+      <when state="lg" output="g&#x00E7;"/>
+      <when state="ug" output="G&#x00E7;"/>
+    </action>
+    <action id="a00F6">
+      <when state="none" output="&#x00F6;"/>
+      <when state="lc" output="c&#x00F6;"/>
+      <when state="uc" output="C&#x00F6;"/>
+      <when state="ls" output="s&#x00F6;"/>
+      <when state="us" output="S&#x00F6;"/>
+      <when state="lo" output="o&#x00F6;"/>
+      <when state="uo" output="O&#x00F6;"/>
+      <when state="lg" output="g&#x00F6;"/>
+      <when state="ug" output="G&#x00F6;"/>
+    </action>
+    <action id="a011E">
+      <when state="none" output="&#x011E;"/>
+      <when state="lc" output="c&#x011E;"/>
+      <when state="uc" output="C&#x011E;"/>
+      <when state="ls" output="s&#x011E;"/>
+      <when state="us" output="S&#x011E;"/>
+      <when state="lo" output="o&#x011E;"/>
+      <when state="uo" output="O&#x011E;"/>
+      <when state="lg" output="g&#x011E;"/>
+      <when state="ug" output="G&#x011E;"/>
+    </action>
+    <action id="a011F">
+      <when state="none" output="&#x011F;"/>
+      <when state="lc" output="c&#x011F;"/>
+      <when state="uc" output="C&#x011F;"/>
+      <when state="ls" output="s&#x011F;"/>
+      <when state="us" output="S&#x011F;"/>
+      <when state="lo" output="o&#x011F;"/>
+      <when state="uo" output="O&#x011F;"/>
+      <when state="lg" output="g&#x011F;"/>
+      <when state="ug" output="G&#x011F;"/>
+    </action>
+    <action id="a015E">
+      <when state="none" output="&#x015E;"/>
+      <when state="lc" output="c&#x015E;"/>
+      <when state="uc" output="C&#x015E;"/>
+      <when state="ls" output="s&#x015E;"/>
+      <when state="us" output="S&#x015E;"/>
+      <when state="lo" output="o&#x015E;"/>
+      <when state="uo" output="O&#x015E;"/>
+      <when state="lg" output="g&#x015E;"/>
+      <when state="ug" output="G&#x015E;"/>
+    </action>
+    <action id="a015F">
+      <when state="none" output="&#x015F;"/>
+      <when state="lc" output="c&#x015F;"/>
+      <when state="uc" output="C&#x015F;"/>
+      <when state="ls" output="s&#x015F;"/>
+      <when state="us" output="S&#x015F;"/>
+      <when state="lo" output="o&#x015F;"/>
+      <when state="uo" output="O&#x015F;"/>
+      <when state="lg" output="g&#x015F;"/>
+      <when state="ug" output="G&#x015F;"/>
+    </action>
+  </actions>
+  <terminators>
+    <when state="lc" output="c"/>
+    <when state="uc" output="C"/>
+    <when state="ls" output="s"/>
+    <when state="us" output="S"/>
+    <when state="lo" output="o"/>
+    <when state="uo" output="O"/>
+    <when state="lg" output="g"/>
+    <when state="ug" output="G"/>
+  </terminators>
+</keyboard>
