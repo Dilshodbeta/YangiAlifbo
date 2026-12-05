@@ -1,9 +1,13 @@
 package uz.yangialifbo.keyboard;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.text.Editable;
@@ -13,25 +17,31 @@ import android.view.View;
 import android.view.inputmethod.InputMethodInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
 /**
- * Sozlash oynasi: klaviaturani yoqish, tanlash va sinab ko'rish.
+ * Sozlash oynasi.
+ *  A) Avtomatik rejim — odatiy klaviatura bilan, butun telefonda (tavsiya etiladi).
+ *  B) O'z klaviaturamiz — «Oʻzbek — Yangi alifbo».
  * Muallif: Juraqulov Dilshod
  */
 public class MainActivity extends Activity {
 
-    private TextView status;
-    private Button step1, step2;
     private float dp;
+    private SharedPreferences prefs;
+    private TextView autoStatus, imeStatus;
+    private Button autoBtn, step1, step2;
+    private CheckBox autoOn;
 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         dp = getResources().getDisplayMetrics().density;
+        prefs = getSharedPreferences(AutoService.PREFS, Context.MODE_PRIVATE);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -45,32 +55,59 @@ public class MainActivity extends Activity {
         logo.setTextSize(30);
         logo.setTypeface(Typeface.DEFAULT_BOLD);
         logo.setGravity(Gravity.CENTER);
-        GradientDrawable g = new GradientDrawable();
-        g.setColor(0xFF4F46E5);
-        g.setCornerRadius(14 * dp);
-        logo.setBackground(g);
+        logo.setBackground(round(0xFF4F46E5, 14));
         root.addView(logo, new LinearLayout.LayoutParams((int) (56 * dp), (int) (56 * dp)));
 
-        root.addView(text("Oʻzbek — Yangi alifbo", 24, true, 0xFF142033, 14));
-        root.addView(text("Odatdagidek yozing — harflar o‘zi almashadi:\n"
-                + "ch → ç    sh → ş    o' → ö    g' → ğ", 16, false, 0xFF142033, 8));
-        root.addView(text("Inglizcha «ch» kerak bo‘lsa — ç chiqqach darhol ⌫ bosing, «ch» qaytadi. "
-                + "Yuqoridagi «ch→ç» tugmasi almashtirishni yoqadi/o‘chiradi. "
-                + "Probelni bosib turing — boshqa klaviaturaga o‘tish.", 14, false, 0xFF667389, 8));
+        root.addView(text("Yangi alifbo", 26, true, 0xFF142033, 14));
+        root.addView(text("Odatdagidek yozing — harflar o‘zi almashadi:\nch → ç    sh → ş    o' → ö    g' → ğ",
+                16, false, 0xFF142033, 6));
 
+        // ---------- A) Avtomatik rejim ----------
+        LinearLayout a = card(root, "Avtomatik — har qanday klaviatura bilan (tavsiya)");
+        a.addView(text("O‘zingizning odatiy klaviaturangiz (Gboard, Samsung…) qoladi. "
+                + "Telegram, WhatsApp, SMS — barcha ilovalarda yozilgan ch, sh, o', g' o‘zi almashadi.",
+                14, false, 0xFF4A5568, 4));
+        autoBtn = button("Avtomatik rejimni yoqish", v ->
+                startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
+        a.addView(autoBtn, lp(12));
+        a.addView(text("«O‘rnatilgan ilovalar» ro‘yxatidan «Yangi alifbo — avtomatik» ni toping va yoqing.",
+                13, false, 0xFF667389, 6));
+        if (Build.VERSION.SDK_INT >= 33) {
+            a.addView(text("Yoqib bo‘lmasa (Android 13+ «cheklangan sozlama» desa): pastdagi tugma → "
+                    + "o‘ng yuqoridagi ⋮ → «Cheklangan sozlamalarga ruxsat berish», so‘ng qayta urinib ko‘ring.",
+                    13, false, 0xFFB45309, 6));
+            a.addView(button("Ilova ma’lumotlarini ochish", v -> startActivity(
+                    new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())))),
+                    lp(6));
+        }
+        autoStatus = text("", 14, true, 0xFF12803C, 10);
+        a.addView(autoStatus);
+
+        autoOn = check("Almashtirish yoqilgan", AutoService.KEY_ON, true);
+        a.addView(autoOn, lp(8));
+        a.addView(text("Tezkor o‘chirish: bildirishnomalar pardasiga «Yangi alifbo» tugmasini qo‘shing "
+                + "(pardani tortib ✏️ «Tahrirlash»).", 13, false, 0xFF667389, 2));
+        a.addView(check("Faqat o‘zbek tilidagi klaviaturada", AutoService.KEY_UZ_ONLY, false), lp(8));
+        a.addView(text("Gboard’ga o‘zbek tilini qo‘shsangiz: 🌐 bilan o‘zbekchaga o‘tganda — yangi alifbo, "
+                + "inglizcha/ruschada — oddiy yozish.", 13, false, 0xFF667389, 2));
+
+        // ---------- B) O'z klaviaturamiz ----------
+        LinearLayout k = card(root, "Yoki: «Oʻzbek — Yangi alifbo» klaviaturasi");
+        k.addView(text("Yuqorida ö ğ ş ç tugmalari bor; ç chiqqach darhol ⌫ — «ch» qaytadi. "
+                + "Probelni bosib turing — boshqa klaviaturaga o‘tish.", 14, false, 0xFF4A5568, 4));
         step1 = button("1. Klaviaturani yoqish", v ->
                 startActivity(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)));
-        root.addView(step1, lp(20));
+        k.addView(step1, lp(12));
         step2 = button("2. Klaviaturani tanlash", v -> {
             InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
             if (imm != null) imm.showInputMethodPicker();
         });
-        root.addView(step2, lp(10));
+        k.addView(step2, lp(6));
+        imeStatus = text("", 14, true, 0xFF12803C, 8);
+        k.addView(imeStatus);
 
-        status = text("", 14, true, 0xFF12803C, 12);
-        root.addView(status);
-
-        root.addView(text("3. Sinab ko‘ring:", 16, true, 0xFF142033, 18));
+        // ---------- sinash ----------
+        root.addView(text("Sinab ko‘ring:", 16, true, 0xFF142033, 22));
         EditText test = new EditText(this);
         test.setHint("choy, shahar, o'g'il …");
         test.setMinLines(3);
@@ -80,14 +117,15 @@ public class MainActivity extends Activity {
         TextView preview = text("", 14, false, 0xFF667389, 6);
         root.addView(preview);
         test.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int a, int c, int d) {}
-            @Override public void onTextChanged(CharSequence s, int a, int c, int d) {}
+            @Override public void beforeTextChanged(CharSequence s, int st, int c, int d) {}
+            @Override public void onTextChanged(CharSequence s, int st, int c, int d) {}
             @Override public void afterTextChanged(Editable s) {
-                preview.setText(s.length() == 0 ? "" : "Boshqa klaviaturada yozilgan matnni ham o‘girib ko‘rsatadi:\n" + Alifbo.convert(s));
+                String conv = Alifbo.convert(s);
+                preview.setText(conv.contentEquals(s) ? "" : "Yangi alifboda: " + conv);
             }
         });
 
-        root.addView(text("Klaviatura internetga ulanmaydi va yozganlaringizni hech qayerga yubormaydi.\n"
+        root.addView(text("Ilovada internet ruxsati yo‘q — yozganlaringiz telefondan chiqmaydi.\n"
                 + "Muallif: Juraqulov Dilshod · github.com/Dilshodbeta/YangiAlifbo", 12, false, 0xFF667389, 24));
 
         ScrollView sv = new ScrollView(this);
@@ -105,24 +143,57 @@ public class MainActivity extends Activity {
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
-        if (hasFocus) refresh(); // tanlash oynasi yopilgandan keyin
+        if (hasFocus) refresh();
     }
 
     private void refresh() {
+        // avtomatik rejim
+        String list = Settings.Secure.getString(getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
+        boolean svc = list != null && list.contains(getPackageName() + "/");
+        autoBtn.setText(svc ? "Avtomatik rejim yoqilgan ✓" : "Avtomatik rejimni yoqish");
+        autoOn.setChecked(prefs.getBoolean(AutoService.KEY_ON, true));
+        autoStatus.setText(svc ? "Tayyor! Odatiy klaviaturangizda yozavering." : "Hali yoqilmagan.");
+        autoStatus.setTextColor(svc ? 0xFF12803C : 0xFFB45309);
+
+        // o'z klaviaturamiz
         boolean enabled = false;
         InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
-        if (imm != null) {
+        if (imm != null)
             for (InputMethodInfo i : imm.getEnabledInputMethodList())
                 if (i.getPackageName().equals(getPackageName())) enabled = true;
-        }
         String cur = Settings.Secure.getString(getContentResolver(), Settings.Secure.DEFAULT_INPUT_METHOD);
         boolean selected = cur != null && cur.startsWith(getPackageName() + "/");
-        step1.setEnabled(!enabled);
         step1.setText(enabled ? "1. Yoqilgan ✓" : "1. Klaviaturani yoqish");
         step2.setText(selected ? "2. Tanlangan ✓" : "2. Klaviaturani tanlash");
-        status.setText(selected ? "Tayyor! Endi istalgan ilovada yangi alifboda yozasiz."
-                : enabled ? "Endi 2-tugmani bosib, «Oʻzbek — Yangi alifbo» ni tanlang."
-                : "Avval 1-tugmani bosib, ro‘yxatda «Oʻzbek — Yangi alifbo» ni yoqing.");
+        imeStatus.setText(selected ? "«Oʻzbek — Yangi alifbo» klaviaturasi tanlangan." : "");
+    }
+
+    // ---------- yordamchilar ----------
+    private LinearLayout card(LinearLayout root, String title) {
+        LinearLayout c = new LinearLayout(this);
+        c.setOrientation(LinearLayout.VERTICAL);
+        int p = (int) (16 * dp);
+        c.setPadding(p, p, p, p);
+        c.setBackground(round(0xFFFFFFFF, 16));
+        root.addView(c, lp(18));
+        c.addView(text(title, 17, true, 0xFF142033, 0));
+        return c;
+    }
+
+    private GradientDrawable round(int color, int radiusDp) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(color);
+        g.setCornerRadius(radiusDp * dp);
+        return g;
+    }
+
+    private CheckBox check(String label, String key, boolean def) {
+        CheckBox c = new CheckBox(this);
+        c.setText(label);
+        c.setTextSize(15);
+        c.setChecked(prefs.getBoolean(key, def));
+        c.setOnCheckedChangeListener((v, on) -> prefs.edit().putBoolean(key, on).apply());
+        return c;
     }
 
     private TextView text(String s, int sp, boolean bold, int color, int topDp) {

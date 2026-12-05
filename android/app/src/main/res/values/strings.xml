@@ -2,4 +2,7 @@
 <resources>
     <string name="app_name">YangiAlifbo</string>
     <string name="ime_name">Oʻzbek — Yangi alifbo</string>
+    <string name="auto_name">Yangi alifbo — avtomatik</string>
+    <string name="auto_summary">Har qanday klaviaturada ch, sh, oʻ, gʻ → ç, ş, ö, ğ</string>
+    <string name="auto_desc">Odatiy klaviaturangiz bilan yozing: ch, sh, o\', g\' istalgan ilovada o\'zi ç, ş, ö, ğ ga almashadi.\n\nBu xizmat faqat yozuv maydonidagi oxirgi bir necha harfni tekshiradi va almashtiradi. Parol maydonlariga tegmaydi. Ilovada internet ruxsati yo\'q — yozganlaringiz hech qayerga yuborilmaydi va saqlanmaydi.\n\nMuallif: Juraqulov Dilshod</string>
 </resources>
