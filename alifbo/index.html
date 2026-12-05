@@ -15,7 +15,7 @@ header{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wra
 header b{display:block;letter-spacing:.04em}header small{color:var(--muted);letter-spacing:.08em;font-size:11px}
 .sp{flex:1}
 .btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 16px;border-radius:11px;cursor:pointer;font:inherit;font-weight:650;min-height:44px}
-.btn:hover{border-color:var(--brand);color:var(--brand)}.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}.btn.sm{min-height:34px;padding:5px 12px;font-size:13px}
+.btn:hover{border-color:var(--brand);color:var(--brand)}.btn.dl.pri{background:var(--ok);border-color:var(--ok)}.btn.dl.pri:hover{color:#fff;filter:brightness(1.1)}.btn:disabled{opacity:.6;cursor:wait}.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}.btn.sm{min-height:34px;padding:5px 12px;font-size:13px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .kpis{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.kpi{border:1px solid var(--line);border-radius:11px;padding:8px 14px;background:var(--p2);min-width:120px}.kpi b{font-size:22px;display:block;line-height:1.2}.kpi span{font-size:12px;color:var(--muted)}
@@ -56,6 +56,10 @@ input[type=search],select{background:var(--panel);color:var(--text);border:1px s
     <button class="btn" id="clr">Tozalash</button><button class="btn" id="smp">Namuna</button>
     <span class="sp"></span><button class="btn" id="cmp">Taqqoslash</button>
   </div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn dl" id="dTxt">⬇ Yangi matnni TXT qilib yuklab olish</button>
+    <button class="btn dl pri" id="dFile" hidden>⬇ Faylni yangi alifboda yuklab olish</button>
+  </div>
   <div class="note" id="fi" style="margin-top:10px" hidden></div>
   <div class="kpis" id="kp"></div>
 </div>
@@ -83,7 +87,7 @@ input[type=search],select{background:var(--panel);color:var(--text);border:1px s
   <div class="rules"><div class="rule">Ch → <em>Ç</em></div><div class="rule">Sh → <em>Ş</em></div><div class="rule">Oʻ → <em>Ö</em></div><div class="rule">Gʻ → <em>Ğ</em></div></div>
   <p class="note">Tanilgan apostroflar: <span class="mono">' ’ ‘ ` ´ ʼ ʻ ʹ ʽ ʾ ʿ ′ ‵ ‛ ꞌ ＇ ˊ ˋ</span> va birlashtiruvchi belgilar (U+0300, 0301, 0312–0315, 0357). Katta/kichik harf saqlanadi; <i>ma'no, a'zo, don't</i>, tinish belgilari va kirill matn o‘zgarmaydi.
   <b>Noaniq (sariq):</b> so‘z oxiridagi ' yoki ’, Ó/Ò/Ǵ kabi urg‘uli shakllar, O'Brien kabi chet ismlar.</p>
-  <p class="note"><b>Eslatma:</b> bu sahifa DOCX, XLSX va TXT fayllarni ochib, ulardagi matnni konvertatsiya qiladi (hamma narsa brauzeringizda bajariladi, hech qayerga yuborilmaydi). Sahifada fayl yuklab olish bloklangan, shuning uchun natija «Yangisini nusxalash» orqali olinadi; formatlashni saqlagan holda yangi DOCX/XLSX/PDF fayl yaratish va OCR uchun to‘liq loyihadagi server qismi kerak.</p>
+  <p class="note"><b>Eslatma:</b> bu sahifa DOCX, XLSX va TXT fayllarni ochib, ulardagi matnni konvertatsiya qiladi (hamma narsa brauzeringizda bajariladi, hech qayerga yuborilmaydi). Natijani «Yangisini nusxalash», «TXT qilib yuklab olish» yoki fayl ochilgan bo‘lsa «Faylni yangi alifboda yuklab olish» tugmasi orqali olasiz. Word/Excel fayl asl formatlashi (shrift, rang, jadval, kolontitul) saqlangan holda qaytariladi — faqat harflar almashadi. Diqqat: DOCX/XLSX asl fayldan qayta o‘giriladi, maydonda qilgan qo‘lda tuzatishlaringiz unga tushmaydi (ular uchun TXT ni yuklab oling). PDF va OCR hozircha qo‘llanmaydi.</p>
 </section>
 </div>
 <div id="toast"></div>
@@ -172,11 +176,11 @@ function select(id,go){
   if(go){scrollTo($("#pN"),$(`#pN mark[data-i="${id}"]`));if(cmpMode)scrollTo($("#pO"),$(`#pO mark[data-i="${id}"]`))}
 }
 document.addEventListener("click",e=>{const m=e.target.closest("mark[data-i]");if(m)return select(+m.dataset.i,false);const t=e.target.closest("tr[data-i]");if(t)select(+t.dataset.i,true)});
-$("#pO").addEventListener("input",e=>{if(e.target.id==="src"){labels=null;$("#fi").hidden=true;run()}});$("#pol").onchange=run;$("#q").oninput=rows;$("#flt").onchange=rows;
+$("#pO").addEventListener("input",e=>{if(e.target.id==="src"){labels=null;edited=true;run()}});$("#pol").onchange=run;$("#q").oninput=rows;$("#flt").onchange=rows;
 $("#grey").onchange=e=>document.body.classList.toggle("nogrey",!e.target.checked);
 $("#cO").onclick=()=>copy(S().value,"Asl matn nusxalandi");$("#cN").onclick=()=>copy(R.conv,"Yangi matn nusxalandi");
-$("#clr").onclick=()=>{S().value="";if(cmpMode)$("#cmp").click();run();S().focus()};
-$("#smp").onclick=()=>{if(cmpMode)$("#cmp").click();S().value=SAMPLE;run()};
+$("#clr").onclick=()=>{S().value="";setOrig(null);$("#fi").hidden=true;if(cmpMode)$("#cmp").click();run();S().focus()};
+$("#smp").onclick=()=>{if(cmpMode)$("#cmp").click();setOrig(null);$("#fi").hidden=true;S().value=SAMPLE;run()};
 const W="http://schemas.openxmlformats.org/wordprocessingml/2006/main";
 const X=(z,p)=>{const f=z.file(p);return f?f.async("string"):Promise.resolve(null)};
 const dom=t=>new DOMParser().parseFromString(t,"application/xml");
@@ -207,19 +211,71 @@ async function readXlsx(z){
       txt=txt.replace(/[\r\n]+/g," ");if(txt.trim())out.push({lab:"Varaq «"+sh.getAttribute("name")+"», "+c.getAttribute("r"),txt})}}
   return out;
 }
+// ---- download ----
+let ORIG=null,edited=false;
+function save(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.style.display="none";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+const baseName=n=>(n||"matn").replace(/\.[^.]+$/,"");
+// groups: w:t / t nodes in order; null = tab/break separator (nothing matches across it)
+function convNodes(groups,policy){
+  let text="";const items=[];
+  for(const g of groups){if(g===null){text+="\u0001";continue}const v=g.textContent;items.push({n:g,s:text.length,e:text.length+v.length});text+=v}
+  if(!items.length)return 0;
+  const ap=convert(text,policy,true).ch.filter(c=>c.applied);if(!ap.length)return 0;
+  const outs=items.map(()=>"");
+  const put=(a,b)=>{items.forEach((x,k)=>{const s=Math.max(a,x.s),e=Math.min(b,x.e);if(s<e)outs[k]+=text.slice(s,e)})};
+  let cur=0;
+  for(const c of ap){put(cur,c.start);const k=items.findIndex(x=>c.start>=x.s&&c.start<x.e);if(k>=0)outs[k]+=c.nw;cur=c.end}
+  put(cur,text.length);
+  items.forEach((x,k)=>{if(x.n.textContent!==outs[k]){x.n.textContent=outs[k];if(/^\s|\s$/.test(outs[k]))x.n.setAttributeNS("http://www.w3.org/XML/1998/namespace","xml:space","preserve")}});
+  return ap.length;
+}
+const ser=(d,src)=>{const s=new XMLSerializer().serializeToString(d);return /^\s*<\?xml/.test(src)&&!/^\s*<\?xml/.test(s)?'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n'+s:s};
+async function convertDocx(z,policy){
+  let n=0;const parts=["word/document.xml",...Object.keys(z.files).filter(p=>/^word\/(header|footer|footnotes|endnotes|comments)\d*\.xml$/.test(p))];
+  for(const p of parts){const src=await X(z,p);if(!src)continue;const d=dom(src);
+    for(const para of d.getElementsByTagNameNS(W,"p")){const g=[];
+      const walk=e=>{for(const c of e.children){const w=c.namespaceURI===W;
+        if(w&&c.localName==="t")g.push(c);else if(w&&(c.localName==="tab"||c.localName==="br"||c.localName==="cr"))g.push(null);
+        else if(c.localName==="del"||c.localName==="instrText"||c.localName==="txbxContent"||c.localName==="p")continue;else walk(c)}};
+      walk(para);n+=convNodes(g,policy)}
+    z.file(p,ser(d,src))}
+  return n;
+}
+async function convertXlsx(z,policy){
+  let n=0;const tw=si=>{const g=[];const walk=e=>{for(const c of e.children){if(c.localName==="t")g.push(c);else if(c.localName!=="rPh")walk(c)}};walk(si);return g};
+  const sp="xl/sharedStrings.xml",src=await X(z,sp);
+  if(src){const d=dom(src);for(const si of d.getElementsByTagName("si"))n+=convNodes(tw(si),policy);z.file(sp,ser(d,src))}
+  for(const p of Object.keys(z.files).filter(p=>/^xl\/worksheets\/[^/]+\.xml$/.test(p))){const s=await X(z,p);if(!s||!s.includes("inlineStr"))continue;const d=dom(s);let k=0;
+    for(const c of d.getElementsByTagName("c"))if(c.getAttribute("t")==="inlineStr")for(const is of c.getElementsByTagName("is"))k+=convNodes(tw(is),policy);
+    if(k){n+=k;z.file(p,ser(d,s))}}
+  return n;
+}
+$("#dTxt").onclick=()=>{if(!R||!R.conv)return toast("Matn bo‘sh");save(new Blob(["﻿"+R.conv.replace(/\r?\n/g,"\r\n")],{type:"text/plain;charset=utf-8"}),baseName(ORIG&&ORIG.name)+"_yangi_alifbo.txt");toast("TXT yuklab olindi")};
+$("#dFile").onclick=async()=>{
+  if(!ORIG)return;const b=$("#dFile");b.disabled=true;const old=b.textContent;b.textContent="⏳ Tayyorlanmoqda…";
+  try{
+    const z=await JSZip.loadAsync(ORIG.buf),pol=$("#pol").value;
+    const n=ORIG.ext==="docx"?await convertDocx(z,pol):await convertXlsx(z,pol);
+    const mime=ORIG.ext==="docx"?"application/vnd.openxmlformats-officedocument.wordprocessingml.document":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    save(await z.generateAsync({type:"blob",compression:"DEFLATE",mimeType:mime}),baseName(ORIG.name)+"_yangi_alifbo."+ORIG.ext);
+    toast(n+" ta harf almashtirildi"+(edited?" (qo‘lda tuzatishlar faylga tushmadi — TXT dan foydalaning)":""));
+  }catch(err){toast("Fayl yaratib bo‘lmadi: "+(err&&err.message||err))}
+  finally{b.disabled=false;b.textContent=old}
+};
+function setOrig(o){ORIG=o;edited=false;const b=$("#dFile");b.hidden=!(o&&o.buf);if(o&&o.buf)b.textContent="⬇ "+o.ext.toUpperCase()+" faylni yangi alifboda yuklab olish"}
 $("#file").onchange=async e=>{
   const f=e.target.files[0];e.target.value="";if(!f)return;
   if(f.size>15e6)return toast("Fayl juda katta (15 MB gacha)");
   const ext=f.name.split(".").pop().toLowerCase();
   try{
-    if(ext==="txt"){labels=null;$("#fi").hidden=true;S().value=await f.text();return run()}
+    if(ext==="txt"){labels=null;$("#fi").hidden=true;S().value=await f.text();setOrig({name:f.name,ext});return run()}
     if(ext==="doc"||ext==="xls")return toast("Eski .doc/.xls formati qo‘llanmaydi — .docx/.xlsx qilib saqlang");
     if(ext!=="docx"&&ext!=="xlsx")return toast("Faqat DOCX, XLSX va TXT");
     if(typeof JSZip==="undefined")return toast("ZIP kutubxonasi yuklanmadi (internetni tekshiring)");
-    const z=await JSZip.loadAsync(await f.arrayBuffer());
+    const buf=await f.arrayBuffer(),z=await JSZip.loadAsync(buf);
     const items=ext==="docx"?await readDocx(z):await readXlsx(z);
     if(!items.length)return toast("Faylda matn topilmadi");
-    labels=items.map(i=>i.lab);S().value=items.map(i=>i.txt).join("\n");
+    labels=items.map(i=>i.lab);S().value=items.map(i=>i.txt).join("\n");setOrig({name:f.name,ext,buf});
     const fi=$("#fi");fi.hidden=false;fi.innerHTML="📄 <b>"+esc(f.name)+"</b> ochildi: "+items.length+(ext==="docx"?" ta xatboshi/katakcha":" ta katakcha")+". Har bir qator — bitta "+(ext==="docx"?"xatboshi":"katakcha")+" (joylashuv tafsilotda ko‘rinadi). Formulalar o‘tkazib yuborilgan. Matnni tahrir qilsangiz, joylashuv belgilari o‘chadi.";
     run();
   }catch(err){toast("Faylni ochib bo‘lmadi: "+(err&&err.message||err))}
