@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelajak Mahsulot Studiyasi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Kelajak Mahsulot Studiyasi</h1>
+    <p>Kelajak sintezi: kelajak maydonini xaritalash → teskari xaritalash → muammoni hal qiladigan artefakt</p>
+  </div>
+</header>
+
+<nav class="steps wrap" id="steps"></nav>
+
+<main class="wrap">
+  <!-- 1A -->
+  <section class="step" data-step="1">
+    <h2>1. Boshlang'ich nuqta <small>(1A varaq)</small></h2>
+    <p class="hint">Kelajak maydonining markazini yarating. To'rt qatorning har biriga 4 tadan, jami 16 ta doira to'ldiring, so'ng ularni aralashtirib 3 ta boshlang'ich nuqta tuzing. Shaxsiy qiziqishingizga ergashing.</p>
+    <div id="rows"></div>
+    <div class="row"><button id="sample" class="btn ghost">Namuna bilan to'ldirish</button><button id="suggest" class="btn">↻ Aralashtirib taklif qilish</button></div>
+    <h3>Kombinatsiya: 3 ta boshlang'ich nuqta</h3>
+    <p class="hint">Qatorlardan elementlarni birlashtiring. Nuqta juda keng ham, juda tor ham bo'lmasin.</p>
+    <div id="combos"></div>
+    <p class="hint">Eng qiziqini tanlang — u keyingi qadamlarda markaz bo'ladi:</p>
+    <div id="startpick" class="row"></div>
+  </section>
+
+  <!-- 1B -->
+  <section class="step" data-step="2" hidden>
+    <h2>2. Kelajak g'ildiragi <small>(1B varaq)</small></h2>
+    <p class="hint">Markazdan tashqariga xaritalang: 2 ta ijobiy (yashil) va 2 ta salbiy (qizil) 1-tartibli oqibat. Har biridan 2-tartibli (tadqiqot asosida) va 3-tartibli (qo'shni sohalar, izlanishli) oqibatlarga o'ting. Kim, qayerda va qachon ta'sirlanishini o'ylang.</p>
+    <div class="center" id="center"></div>
+    <div id="wheel" class="wheel"></div>
+  </section>
+
+  <!-- 1C -->
+  <section class="step" data-step="3" hidden>
+    <h2>3. Kelajak konusi: tekis <small>(1C varaq)</small></h2>
+    <p class="hint">G'ildirakdagi 10–15 ta tugunni tanlab, har birini kelajak turiga joylang. Imkonsiz kelajakni ham yozing: tarix "imkonsiz" narsalar doim sodir bo'lishini ko'rsatgan.</p>
+    <div class="legend" id="legend"></div>
+    <div id="cone1"></div>
+  </section>
+
+  <!-- 1D -->
+  <section class="step" data-step="4" hidden>
+    <h2>4. Kelajak konusi: loyihalangan <small>(1D varaq)</small></h2>
+    <p class="hint">Tugunlarni vaqtga bog'lang: hozir, yaqin, o'rta yoki uzoq kelajak. Avval boshlang'ich nuqtangizning o'tmishini yozing: nimaning ustiga qurayotganingizni tushunasiz.</p>
+    <label>O'tmish (−1): boshlang'ich nuqtangiz bilan bog'liq qisqa tavsif
+      <textarea data-k="past" rows="3" placeholder="Bu mavzu avval qanday bo'lgan, qanday rivojlangan?"></textarea>
+    </label>
+    <div id="cone2"></div>
+    <div id="matrix"></div>
+  </section>
+
+  <!-- G'oya -->
+  <section class="step" data-step="5" hidden>
+    <h2>5. Teskari xaritalash va g'oyalar</h2>
+    <p class="hint">Xaritangizdan istalgan kelajakni tanlang va undan bugunga qarab yo'l chizing (backcasting). Keyin shu yo'nalishda mahsulot g'oyalarini yarating.</p>
+    <label>Istalgan kelajak (konusdagi tugun)
+      <select data-k="target" id="target"></select>
+    </label>
+    <div class="grid2">
+      <label>Kim uchun? (foydalanuvchi)
+        <input data-k="persona" placeholder="Masalan: 68 yoshli Karima opa, yolg'iz yashaydi">
+      </label>
+      <label>Uning asosiy og'rig'i
+        <input data-k="pain" placeholder="Masalan: Texnologiyadan qo'rqadi">
+      </label>
+    </div>
+    <h3>Teskari xaritalash yo'li</h3>
+    <div id="back" class="back"></div>
+    <div class="row"><button id="regen" class="btn">↻ Yangi g'oyalar</button><span id="count" class="hint"></span></div>
+    <div id="ideas" class="cards"></div>
+  </section>
+
+  <!-- Artefakt -->
+  <section class="step" data-step="6" hidden>
+    <h2>6. Kelajak artefakti</h2>
+    <p class="hint">Tanlangan konsepsiya: ko'rinishi, vazifasi va strategiyasi. Maydonlarni tahrirlashingiz mumkin.</p>
+    <div id="canvas"></div>
+    <div class="row">
+      <button id="copy" class="btn">Nusxa olish</button>
+      <button id="download" class="btn">.txt yuklab olish</button>
+      <button id="print" class="btn ghost">Chop etish / PDF</button>
+    </div>
+  </section>
+
+  <!-- Rasmdan haqiqatga -->
+  <section class="step" data-step="7" hidden>
+    <h2>7. Rasmdan haqiqatga: bugun qanday yasaymiz?</h2>
+    <p class="hint">Kelajak yoki fantastik rasmni yuklang. Undagi qismlarni belgilang: sayt har biri uchun bugungi yasash usullarini, kerakli narsalarni va bosqichli rejani chiqaradi.</p>
+    <div class="drop" id="drop">
+      <input type="file" id="file" accept="image/*">
+      <span id="dropHint">Rasmni tanlang yoki shu yerga tashlang</span>
+    </div>
+    <div id="studio" hidden>
+      <div class="stage" id="stage"><img id="stageImg" alt=""><div id="pins"></div><div id="stageLabel"></div></div>
+      <div class="fxbar" id="fxbar"></div>
+      <div class="row">
+        <button class="btn primary" id="play">▶ Yasash animatsiyasi</button>
+        <select id="pinComp" title="Belgi qo'yiladigan qism"></select>
+        <span class="hint">Rasm ustiga bosib, tanlangan qism uchun belgi qo'ying.</span>
+      </div>
+      <div id="pinList" class="pinlist"></div>
+    </div>
+    <label>Rasmda nima ko'rinadi / nima bo'lishi kerak? (ixtiyoriy)
+      <textarea data-k="imgNote" rows="2" placeholder="Masalan: Havoda suzuvchi yarim shaffof ekran, qo'lda kiyiladigan yengil qurilma"></textarea>
+    </label>
+    <h3>Rasmdagi qismlar</h3>
+    <div id="comps" class="trends"></div>
+    <div class="row">
+      <button id="plan" class="btn primary">Bugungi yasash rejasini tuzish</button>
+      <button id="ai" class="btn">✨ Claude bilan rasmni tahlil qilish</button>
+    </div>
+    <div id="aiOut" class="ai" hidden></div>
+    <div id="planOut"></div>
+  </section>
+</main>
+
+<footer class="wrap actions">
+  <button id="prev" class="btn ghost">← Orqaga</button>
+  <button id="next" class="btn primary">Keyingi →</button>
+  <button id="reset" class="btn link">Boshidan boshlash</button>
+</footer>
+
+<p class="wrap note">Metodika: Cecilia Tham, "Designing Products of the Future" kursi (Domestika) ish varaqlari asosida: Starting Point, Futures Wheel, Futures Cone. Bu mustaqil o'quv vositasi.</p>
+
+<script src="kb.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
