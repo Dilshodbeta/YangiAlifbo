@@ -39,6 +39,9 @@ KIR_IN  := Integer(IniRead(INI, "main", "kir_in", 1))   ; kirill klaviaturadagin
 KIR_RU  := Integer(IniRead(INI, "main", "kir_ru", 0))   ; RUS klaviaturada ham
 UZ_CYRL := 0x0843                                        ; O'zbek (kirill)
 RU      := 0x0419
+; Setup til ro'yxatiga qo'shadigan uchta klaviatura: nom → rejim
+LAYOUT_MODES := Map("Oʻzbek — Yangi alifbo", "ly", "Kirill → Yangi alifbo", "ky", "Lotin → Kirill", "lk")
+HI_MODE := LayoutHiMap()   ; HKL yuqori so'zi (0xF000 + Layout Id) → "ly" / "ky" / "lk"
 
 M_ON    := "Yoqilgan   (Ctrl+Alt+Y)"
 M_LANG  := "Faqat tanlangan tilda"
@@ -58,7 +61,7 @@ M_ADDCY := "O'zbek kirill klaviaturasini qo'shish"
 
 ; ---------- 1) eski lotin → yangi alifbo ----------
 ; Opsiyalar:  * darhol,  ? so'z ichida,  C katta/kichik farqlanadi,  T matn
-HotIf((*) => Active() && TARGET = "yangi")
+HotIf((*) => ModeIs("ly"))
 for p in [["ch","ç"],["Ch","Ç"],["CH","Ç"],["cH","ç"]
         , ["sh","ş"],["Sh","Ş"],["SH","Ş"],["sH","ş"]]
     Hotstring(":*?CT:" p[1], p[2])
@@ -76,7 +79,7 @@ KY := Map("а","a","б","b","в","v","г","g","д","d","е","e","ё","yo","ж","
     , "к","k","л","l","м","m","н","n","о","o","п","p","р","r","с","s","т","t","у","u","ф","f","х","x"
     , "ц","ts","ч","ç","ш","ş","щ","şç","ъ","ʼ","ы","i","э","e","ю","yu","я","ya","ў","ö"
     , "қ","q","ғ","ğ","ҳ","h")
-HotIf((*) => ActiveKY())
+HotIf((*) => ModeIs("ky"))
 ; so'z boshida: е → ye, ц → s  (birinchi aniqlangan mos qoida ishlaydi — shuning uchun avval)
 Hotstring(":*CT:е", "ye"), Hotstring(":*CT:Е", "Ye")
 Hotstring(":*CT:ц", "s"),  Hotstring(":*CT:Ц", "S")
@@ -94,7 +97,7 @@ Hotstring(":*?C:ь", (*) => Send("{BS}"))
 Hotstring(":*?C:Ь", (*) => Send("{BS}"))
 
 ; ---------- 3) lotin → kirill ----------
-HotIf((*) => Active() && TARGET = "kirill")
+HotIf((*) => ModeIs("lk"))
 LK := Map("a","а","b","б","c","ц","d","д","e","е","f","ф","g","г","h","ҳ","i","и","j","ж","k","к"
     , "l","л","m","м","n","н","o","о","p","п","q","қ","r","р","s","с","t","т","u","у","v","в","w","в"
     , "x","х","y","й","z","з")
@@ -330,6 +333,50 @@ RemoveLayout() {
     MsgBox("Olib tashlandi.", APPNAME)
 }
 
+; Til ro'yxatida tanlangan klaviatura bo'yicha rejim. Uchta klaviaturadan biri
+; tanlangan bo'lsa — o'sha rejim; aks holda menyu sozlamalari (eski usul).
+ModeIs(m) {
+    global TARGET
+    cur := LayoutMode()
+    if cur != ""
+        return cur = m
+    if m = "ly"
+        return Active() && TARGET = "yangi"
+    if m = "lk"
+        return Active() && TARGET = "kirill"
+    return ActiveKY()
+}
+
+LayoutMode() {
+    global HI_MODE
+    if !HI_MODE.Count
+        return ""
+    hwnd := WinExist("A")
+    if !hwnd
+        return ""
+    tid := DllCall("GetWindowThreadProcessId", "Ptr", hwnd, "Ptr", 0, "UInt")
+    hi := (DllCall("GetKeyboardLayout", "UInt", tid, "Ptr") >> 16) & 0xFFFF
+    return HI_MODE.Has(hi) ? HI_MODE[hi] : ""
+}
+
+; Ro'yxatdan o'tgan klaviaturalar: Layout Text → Layout Id → HKL yuqori so'zi
+LayoutHiMap() {
+    global LAYOUT_MODES, KL_ROOT
+    m := Map()
+    try {
+        Loop Reg KL_ROOT, "K" {
+            k := KL_ROOT "\" A_LoopRegName
+            t := RegRead(k, "Layout Text", "")
+            if LAYOUT_MODES.Has(t) {
+                id := RegRead(k, "Layout Id", "")
+                if id != ""
+                    m[0xF000 | Integer("0x" id)] := LAYOUT_MODES[t]
+            }
+        }
+    }
+    return m
+}
+
 ; Kirill → yangi: o'zbek kirill (yoki ruxsat berilsa RUS) klaviaturasi tanlanganda
 ActiveKY() {
     global
@@ -430,6 +477,12 @@ ShowRules() {
 
     Tutuq belgisi sifatida  '  ``  ‘  ’  ʻ  ʼ  hammasi taniladi.
     ma'no, a'zo kabi so'zlar o'zgarmaydi.
+
+    Til ro'yxatida (Win+Probel) uchta klaviatura bor:
+      • Oʻzbek — Yangi alifbo : choy, o'g'il → çoy, öğil
+      • Kirill → Yangi alifbo : чой, ўғил → çoy, öğil  (kirill tugmalar)
+      • Lotin → Kirill        : choy, o'g'il → чой, ўғил
+      Qaysi biri tanlansa — o'sha ishlaydi. ENG / RUS — oddiy yozish.
 
     Til tugmasi (Windows pastida, soat yonida):
       • UZB tanlansa — yangi alifbo, ENG / RUS — oddiy yozish.

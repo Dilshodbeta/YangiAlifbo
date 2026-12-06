@@ -12,7 +12,7 @@ Unicode true
 
 !define APP      "YangiAlifbo"
 !define APPNAME  "YangiAlifbo — yangi alifbo klaviaturasi"
-!define VERSION  "1.2.0"
+!define VERSION  "1.3.0"
 !define AUTHOR   "Juraqulov Dilshod"
 !define UNKEY    "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}"
 !define RUNKEY   "Software\Microsoft\Windows\CurrentVersion\Run"
@@ -34,9 +34,9 @@ VIAddVersionKey "ProductVersion" "${VERSION}"
 
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "YangiAlifbo o'rnatuvchisi"
-!define MUI_WELCOMEPAGE_TEXT "Bu dastur Windows til ro'yxatiga (ENG, RUS yoniga) «Oʻzbek — Yangi alifbo» klaviaturasini va fayllarni o'girish uchun «YangiAlifbo Konvertor» ni o'rnatadi.$\r$\n$\r$\nU tanlanganda odatdagidek yozasiz:$\r$\n    ch → ç     sh → ş     o' → ö     g' → ğ$\r$\n$\r$\nENG / RUS tanlansa — oddiy yozish. Tilni Win+Probel yoki Alt+Shift bilan almashtirasiz.$\r$\n$\r$\nDavom etish uchun «Keyingi» ni bosing."
+!define MUI_WELCOMEPAGE_TEXT "Windows til ro'yxatiga (ENG, RUS yoniga) uchta klaviatura qo'shiladi:$\r$\n$\r$\n  • Oʻzbek — Yangi alifbo:  choy, o'g'il → çoy, öğil$\r$\n  • Kirill → Yangi alifbo:  чой, ўғил → çoy, öğil$\r$\n  • Lotin → Kirill:  choy, o'g'il → чой, ўғил$\r$\n$\r$\nQaysi biri tanlansa — o'sha ishlaydi. ENG / RUS — oddiy yozish. Tilni Win+Probel bilan almashtirasiz.$\r$\n$\r$\nWord/Excel fayllar uchun «YangiAlifbo Konvertor» ham o'rnatiladi.$\r$\n$\r$\nDavom etish uchun «Keyingi» ni bosing."
 !define MUI_FINISHPAGE_TITLE "Tayyor!"
-!define MUI_FINISHPAGE_TEXT "«Oʻzbek — Yangi alifbo» til ro'yxatiga qo'shildi.$\r$\n$\r$\nPastdagi til tugmasini bosing (yoki Win+Probel) va uni tanlang.$\r$\n$\r$\nRo'yxatda ko'rinmasa, tizimdan chiqib qayta kiring."
+!define MUI_FINISHPAGE_TEXT "Til ro'yxatiga uchta klaviatura qo'shildi: «Oʻzbek — Yangi alifbo», «Kirill → Yangi alifbo», «Lotin → Kirill».$\r$\n$\r$\nPastdagi til tugmasini bosing (yoki Win+Probel) va uni tanlang.$\r$\n$\r$\nRo'yxatda ko'rinmasa, tizimdan chiqib qayta kiring."
 !define MUI_FINISHPAGE_RUN "$INSTDIR\YangiAlifbo.exe"
 !define MUI_FINISHPAGE_RUN_TEXT "Hozir ishga tushirish"
 !define MUI_FINISHPAGE_SHOWREADME "$INSTDIR\Qollanma.txt"
@@ -84,7 +84,7 @@ Section "Install"
   Delete "$SMSTARTUP\YangiAlifbo.lnk"
 
   ; klaviaturani ro'yxatdan o'tkazish va til ro'yxatiga qo'shish
-  DetailPrint "«Oʻzbek — Yangi alifbo» til ro'yxatiga qo'shilmoqda…"
+  DetailPrint "Uchta klaviatura til ro'yxatiga qo'shilmoqda…"
   ${DisableX64FSRedirection}
   nsExec::ExecToLog 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\add_layout.ps1" "$INSTDIR"'
   Pop $1
