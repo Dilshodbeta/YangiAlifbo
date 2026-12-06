@@ -41,6 +41,7 @@ tr.k{cursor:pointer}tr.k:hover td{background:var(--p2)}tr.sel td{background:var(
 input[type=search],select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:42px;font:inherit}input[type=search]{flex:1;min-width:180px}
 .note{font-size:13px;color:var(--muted)}
 .rules{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.rule{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--p2);text-align:center;font-size:20px;font-weight:800}.rule em{font-style:normal;color:var(--brand)}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}.mode{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--panel);color:var(--text);border-radius:14px;padding:12px 16px;cursor:pointer;font:inherit;min-height:64px}.mode b{font-size:16px}.mode span{font-size:13px;color:var(--muted)}.mode:hover{border-color:var(--brand)}.mode.on{border-color:var(--brand);background:var(--soft)}.mode.on b{color:var(--brand)}@media(max-width:700px){.modes{grid-template-columns:1fr}}
 #toast{position:fixed;right:16px;bottom:16px;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:11px;font-weight:600;display:none}
 @media(max-width:800px){.grid{grid-template-columns:1fr}.body{height:300px}.rules{grid-template-columns:1fr 1fr}}
 </style>
@@ -49,16 +50,18 @@ input[type=search],select{background:var(--panel);color:var(--text);border:1px s
 <div class="wrap">
 <header><div class="logo">Ö</div><div><b>UZBEK ALPHABET AI CONVERTER PRO</b><small>MATN KONVERTORI · BRAUZERDA ISHLAYDI</small></div><span class="sp"></span><button class="btn" id="theme">🌓 Mavzu</button></header>
 
+<div class="modes" role="radiogroup" aria-label="Yo‘nalish">
+  <button class="mode" data-m="ly" role="radio"><b>Eski lotin → Yangi alifbo</b><span>choy, o‘g‘il → çoy, öğil</span></button>
+  <button class="mode" data-m="ky" role="radio"><b>Kirill → Yangi alifbo</b><span>чой, ўғил → çoy, öğil</span></button>
+  <button class="mode" data-m="lk" role="radio"><b>Lotin → Kirill</b><span>choy, o‘g‘il → чой, ўғил</span></button>
+</div>
+
 <div class="card">
   <div class="row">
     <button class="btn" id="cO">Asl matnni nusxalash</button><button class="btn pri" id="cN">Yangisini nusxalash</button>
     <label class="btn pri" for="file">📂 Fayl ochish (Word · Excel · TXT)</label><input id="file" type="file" accept=".docx,.xlsx,.txt,text/plain" hidden>
     <button class="btn" id="clr">Tozalash</button><button class="btn" id="smp">Namuna</button>
     <span class="sp"></span><button class="btn" id="cmp">Taqqoslash</button>
-  </div>
-  <div class="row" style="margin-top:10px">
-    <label for="mode" style="font-weight:650">Yo‘nalish:</label>
-    <select id="mode"><option value="ly">Eski lotin → Yangi alifbo (ch → ç)</option><option value="ky">Kirill → Yangi alifbo (ш → ş)</option><option value="lk">Lotin → Kirill (sh → ш)</option></select>
   </div>
   <div class="row" style="margin-top:10px">
     <button class="btn dl" id="dTxt">⬇ Yangi matnni TXT qilib yuklab olish</button>
@@ -356,8 +359,10 @@ if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.d
 const SAMPLES={ly:SAMPLE,ky:"Ўзбекистон, Тошкент шаҳри жуда чиройли.\nЕр юзида ғалла, қовун ва ёнғоқ етиштирилади.\nЦирк, маъно, Қуёш — ҳаммаси янги алифбода.",lk:"O'zbekiston, Toshkent shahri juda chiroyli.\nYer yuzida g'alla, qovun va yong'oq yetishtiriladi.\nEkran, ma'no, Quyosh — hammasi kirill yozuvida."};
 const MODE_TXT={ly:["ESKI LOTIN","YANGI ALIFBO","Eski lotin alifbosidagi matnni shu yerga yozing yoki joylashtiring…"],ky:["KIRILL","YANGI ALIFBO","Kirill yozuvidagi matnni shu yerga yozing yoki joylashtiring…"],lk:["LOTIN","KIRILL","Lotin yozuvidagi matnni shu yerga yozing yoki joylashtiring…"]};
 function applyModeLabels(){const t=MODE_TXT[MODE];if(!cmpMode){$("#hO").textContent="ASL MATN — "+t[0]+" (tahrirlash mumkin)";if(S())S().placeholder=t[2]}$("#hN").textContent="NATIJA — "+t[1]+" (O‘ZGARGANLAR BELGILANGAN)";$("#flt").value="all"}
-$("#mode").value=MODE;
-$("#mode").onchange=e=>{const old=MODE;MODE=e.target.value;try{localStorage.setItem("ya_mode",MODE)}catch{}if(cmpMode)$("#cmp").click();if(S().value===SAMPLES[old]||!S().value.trim())S().value=SAMPLES[MODE];applyModeLabels();run()};
+function markModes(){document.querySelectorAll(".mode").forEach(b=>{const on=b.dataset.m===MODE;b.classList.toggle("on",on);b.setAttribute("aria-checked",on)})}
+markModes();
+document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+function setMode(m){const old=MODE;if(m===old)return;MODE=m;markModes();try{localStorage.setItem("ya_mode",MODE)}catch{}if(cmpMode)$("#cmp").click();if(S().value===SAMPLES[old]||!S().value.trim())S().value=SAMPLES[MODE];applyModeLabels();if($("#live").checked)setLive(true);run()}
 S().value=SAMPLES[MODE]||SAMPLE;applyModeLabels();run();
 try{if(localStorage.getItem("ya_live"))setLive(true)}catch{}
 </script>
