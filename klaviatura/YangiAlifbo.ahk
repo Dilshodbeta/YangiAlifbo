@@ -9,6 +9,9 @@ Persistent
 ;  Windows pastidagi til tugmasi bilan ishlaydi:
 ;      UZB tanlangan  -> yangi alifbo
 ;      ENG / RUS      -> oddiy yozish
+;  Kirill → Yangi: o'zbek kirill (yoki RUS) klaviaturada yozilgani
+;      шаҳар → şahar, чой → çoy, ўғил → öğil
+;  Lotin → Kirill (Ctrl+Alt+K): shahar → шаҳар, o'g'il → ўғил
 ;  Ctrl+Alt+L — hozirgi tilni "yangi alifbo tili" qilib belgilash
 ;  Ctrl+Alt+Y — butunlay yoqish / o'chirish
 ; ============================================================
@@ -30,6 +33,12 @@ function UzLang { $l | Where-Object { $_.LanguageTag -like 'uz*' -and $_.Languag
 
 ; sozlamalar: TRIGGER = 0 -> har doim, aks holda shu til tanlanganda
 TRIGGER := Integer(IniRead(INI, "main", "trigger", HasLang(UZ_LATN) ? UZ_LATN : 0))
+; yo'nalish: "yangi" (natija — yangi alifbo) yoki "kirill" (lotinda yozilgani kirillda)
+TARGET  := IniRead(INI, "main", "target", "yangi")
+KIR_IN  := Integer(IniRead(INI, "main", "kir_in", 1))   ; kirill klaviaturadagini yangi alifboga
+KIR_RU  := Integer(IniRead(INI, "main", "kir_ru", 0))   ; RUS klaviaturada ham
+UZ_CYRL := 0x0843                                        ; O'zbek (kirill)
+RU      := 0x0419
 
 M_ON    := "Yoqilgan   (Ctrl+Alt+Y)"
 M_LANG  := "Faqat tanlangan tilda"
@@ -37,14 +46,19 @@ M_SET   := "Hozirgi tilni belgilash   (Ctrl+Alt+L)"
 M_START := "Windows bilan birga ishga tushirish"
 M_ADD   := "Til ro'yxatiga qo'shish: «" LAYOUT_NAME "»"
 M_DEL   := "Til ro'yxatidan olib tashlash"
+M_TNEW  := "Natija: yangi alifbo (ç ş ö ğ)"
+M_TKIR  := "Natija: kirill (ш ч ў ғ)   (Ctrl+Alt+K)"
+M_KIRIN := "Kirill klaviaturada yozilganini yangi alifboga"
+M_KIRRU := "… RUS klaviaturada ham"
+M_ADDCY := "O'zbek kirill klaviaturasini qo'shish"
 
 ; ' va ` odatda "so'z oxiri" belgilari — ularni chiqarib tashlaymiz,
 ; aks holda o' / g' birikmalari tanilmaydi
 #Hotstring EndChars -()[]{}:;"/\,.?!`n`s`t
 
-; Quyidagi almashtirishlar faqat Active() rost bo'lganda ishlaydi
-HotIf((*) => Active())
+; ---------- 1) eski lotin → yangi alifbo ----------
 ; Opsiyalar:  * darhol,  ? so'z ichida,  C katta/kichik farqlanadi,  T matn
+HotIf((*) => Active() && TARGET = "yangi")
 for p in [["ch","ç"],["Ch","Ç"],["CH","Ç"],["cH","ç"]
         , ["sh","ş"],["Sh","Ş"],["SH","Ş"],["sH","ş"]]
     Hotstring(":*?CT:" p[1], p[2])
@@ -55,6 +69,66 @@ for a in ["'", "``", "‘", "’", "ʻ", "ʼ"] {
     Hotstring(":*?CT:g" a, "ğ")
     Hotstring(":*?CT:G" a, "Ğ")
 }
+
+; ---------- 2) kirill → yangi alifbo ----------
+; (brauzerdagi konvertor va Android bilan bir xil qoidalar)
+KY := Map("а","a","б","b","в","v","г","g","д","d","е","e","ё","yo","ж","j","з","z","и","i","й","y"
+    , "к","k","л","l","м","m","н","n","о","o","п","p","р","r","с","s","т","t","у","u","ф","f","х","x"
+    , "ц","ts","ч","ç","ш","ş","щ","şç","ъ","ʼ","ы","i","э","e","ю","yu","я","ya","ў","ö"
+    , "қ","q","ғ","ğ","ҳ","h")
+HotIf((*) => ActiveKY())
+; so'z boshida: е → ye, ц → s  (birinchi aniqlangan mos qoida ishlaydi — shuning uchun avval)
+Hotstring(":*CT:е", "ye"), Hotstring(":*CT:Е", "Ye")
+Hotstring(":*CT:ц", "s"),  Hotstring(":*CT:Ц", "S")
+; unlidan keyin: е → ye
+for v in ["a","e","i","o","u","ö","A","E","I","O","U","Ö","ʼ"] {
+    Hotstring(":*?CT:" v "е", v "ye")
+    Hotstring(":*?CT:" v "Е", v "Ye")
+}
+for k, r in KY {
+    Hotstring(":*?CT:" k, r)
+    Hotstring(":*?CT:" StrUpper(k), StrUpper(SubStr(r, 1, 1)) SubStr(r, 2))
+}
+; ь — tushib qoladi
+Hotstring(":*?C:ь", (*) => Send("{BS}"))
+Hotstring(":*?C:Ь", (*) => Send("{BS}"))
+
+; ---------- 3) lotin → kirill ----------
+HotIf((*) => Active() && TARGET = "kirill")
+LK := Map("a","а","b","б","c","ц","d","д","e","е","f","ф","g","г","h","ҳ","i","и","j","ж","k","к"
+    , "l","л","m","м","n","н","o","о","p","п","q","қ","r","р","s","с","t","т","u","у","v","в","w","в"
+    , "x","х","y","й","z","з")
+; juftliklar: ekrandagi oldingi harf + yangi tugma → bitta harf. Avval juftliklar, keyin yakka harflar.
+LKP := [["s","h","ш"],["c","h","ч"],["o","'","ў"],["g","'","ғ"]
+      , ["y","a","я"],["y","u","ю"],["y","o","ё"],["y","e","е"]]
+for p in LKP {
+    a := p[1], b := p[2], r := p[3]
+    bs := b = "'" ? ["'", "``", "’", "ʻ"] : [b, StrUpper(b)]
+    for bb in bs {
+        bUp := bb !== StrLower(bb)
+        for aa in [a, StrUpper(a)] {
+            aUp := aa !== StrLower(aa)
+            res := aUp ? (bUp ? StrUpper(r) : StrUpper(SubStr(r, 1, 1)) SubStr(r, 2)) : r
+            Hotstring(":*?CT:" aa bb, res)                             ; bufer: yozilgan lotin harf
+            ca := aUp ? StrUpper(LK[a]) : LK[a]
+            Hotstring(":*?CT:" ca bb, res)                             ; bufer: kirill natija
+        }
+    }
+}
+; yo' → йў  (yo → ё bo'lgandan keyin ')
+for bb in ["'", "``", "’", "ʻ"]
+    Hotstring(":*?CT:ё" bb, "йў"), Hotstring(":*?CT:Ё" bb, "Йў")
+; harfdan keyingi tutuq belgisi → ъ (ma'no → маъно); о' va г' yuqorida (ў, ғ) — ularni qayta yozmaymiz
+for k, r in LK
+    if r != "о" && r != "г"
+        for bb in ["'", "``", "’"]
+            Hotstring(":*?CT:" r bb, r "ъ"), Hotstring(":*?CT:" StrUpper(r) bb, StrUpper(r) "ъ")
+; so'z boshida e → э
+Hotstring(":*CT:e", "э"), Hotstring(":*CT:E", "Э")
+for k, r in LK {
+    Hotstring(":*?CT:" k, r)
+    Hotstring(":*?CT:" StrUpper(k), StrUpper(r))
+}
 HotIf()
 
 ; ---------- tray menyusi ----------
@@ -62,6 +136,12 @@ A_TrayMenu.Delete()
 A_TrayMenu.Add(M_ON, (*) => Toggle())
 A_TrayMenu.Add(M_LANG, (*) => ToggleLangMode())
 A_TrayMenu.Add(M_SET, (*) => SetTriggerLang())
+A_TrayMenu.Add()
+A_TrayMenu.Add(M_TNEW, (*) => SetTarget("yangi"))
+A_TrayMenu.Add(M_TKIR, (*) => SetTarget("kirill"))
+A_TrayMenu.Add(M_KIRIN, (*) => ToggleIni("KIR_IN", "kir_in"))
+A_TrayMenu.Add(M_KIRRU, (*) => ToggleIni("KIR_RU", "kir_ru"))
+A_TrayMenu.Add(M_ADDCY, (*) => AddUzCyrl())
 ; O'rnatuvchi (Setup) bilan o'rnatilgan bo'lsa, avtomatik ishga tushirish va
 ; til ro'yxatini o'rnatuvchi boshqaradi — bu bandlar faqat ko'chma nusxada
 if !INSTALLED {
@@ -91,6 +171,7 @@ if !INSTALLED && !LayoutKLID() && IniRead(INI, "main", "asked", "") = "" {
 #SuspendExempt
 ^!y::Toggle()
 ^!l::SetTriggerLang()
+^!k::SetTarget(TARGET = "kirill" ? "yangi" : "kirill")
 #SuspendExempt False
 
 ; ---------- yordamchi funksiyalar ----------
@@ -247,6 +328,48 @@ RemoveLayout() {
     MsgBox("Olib tashlandi.", APPNAME)
 }
 
+; Kirill → yangi: o'zbek kirill (yoki ruxsat berilsa RUS) klaviaturasi tanlanganda
+ActiveKY() {
+    global
+    if TARGET != "yangi" || !KIR_IN
+        return false
+    lang := CurLang()
+    return lang = UZ_CYRL || (KIR_RU && lang = RU)
+}
+
+SetTarget(t) {
+    global TARGET
+    TARGET := t
+    IniWrite(TARGET, INI, "main", "target")
+    UpdateMenu()
+    Tip(t = "kirill" ? "Lotinda yozing — natija kirillda: shahar → шаҳар" : "Natija — yangi alifbo: ch → ç, ш → ş")
+}
+
+ToggleIni(name, key) {
+    global
+    %name% := !%name%
+    IniWrite(%name% ? 1 : 0, INI, "main", key)
+    UpdateMenu()
+}
+
+; Windows'ga O'zbek (kirill) klaviaturasini qo'shish (administrator kerak emas)
+AddUzCyrl() {
+    ok := RunPS("
+    (
+    $l = Get-WinUserLanguageList
+    if (-not ($l | Where-Object { $_.LanguageTag -like 'uz-Cyrl*' })) { $l.Add('uz-Cyrl-UZ'); Set-WinUserLanguageList $l -Force }
+    )")
+    MsgBox(ok ? "O'zbek kirill klaviaturasi qo'shildi.`nPastdagi til tugmasida uni tanlab, kirill harflarida yozing — natija yangi alifboda chiqadi."
+              : "Qo'shib bo'lmadi. Sozlamalar → Vaqt va til → Til qo'shish → «Узбекча (кирилл)».", APPNAME)
+}
+
+MenuMark(item, on) {
+    if on
+        A_TrayMenu.Check(item)
+    else
+        A_TrayMenu.Uncheck(item)
+}
+
 ToggleStartup() {
     if FileExist(LNK)
         FileDelete(LNK)
@@ -278,6 +401,10 @@ UpdateMenu() {
         A_TrayMenu.Check(M_LANG)
     else
         A_TrayMenu.Uncheck(M_LANG)
+    MenuMark(M_TNEW, TARGET = "yangi")
+    MenuMark(M_TKIR, TARGET = "kirill")
+    MenuMark(M_KIRIN, KIR_IN)
+    MenuMark(M_KIRRU, KIR_RU)
     A_IconTip := APPNAME (A_IsSuspended ? " — o'chiq"
         : TRIGGER ? " — " LangName(TRIGGER) " tanlanganda ishlaydi"
         : " — har doim yoqilgan")
@@ -302,6 +429,14 @@ ShowRules() {
       • Boshqa tilni belgilash: o'sha tilni tanlab Ctrl+Alt+L.
       • Menyuda "Faqat tanlangan tilda" belgisini olib tashlasangiz,
         har qanday tilda ishlaydi.
+
+    Kirill → Yangi alifbo (o'zbek kirill klaviaturasida):
+        шаҳар → şahar,  чой → çoy,  ўғил → öğil,  ер → yer
+      • Menyu → "O'zbek kirill klaviaturasini qo'shish".
+      • RUS klaviaturada ham kerak bo'lsa — menyuda belgilang.
+
+    Lotin → Kirill (Ctrl+Alt+K yoki menyudan):
+        shahar → шаҳар,  o'g'il → ўғил,  yo'l → йўл,  ekran → экран
 
     Ctrl+Alt+Y — butunlay yoqish / o'chirish.
     )", APPNAME " — qoidalar")

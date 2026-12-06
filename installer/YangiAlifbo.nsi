@@ -12,7 +12,7 @@ Unicode true
 
 !define APP      "YangiAlifbo"
 !define APPNAME  "YangiAlifbo — yangi alifbo klaviaturasi"
-!define VERSION  "1.0.0"
+!define VERSION  "1.1.0"
 !define AUTHOR   "Juraqulov Dilshod"
 !define UNKEY    "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}"
 !define RUNKEY   "Software\Microsoft\Windows\CurrentVersion\Run"

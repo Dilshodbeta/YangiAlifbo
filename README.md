@@ -22,6 +22,16 @@ O‘zbek lotin matnini yangi alifboga o‘giradigan brauzer ilovasi.
 
 Hamma ishlov brauzerda bajariladi, matn hech qayerga yuborilmaydi.
 
+## Uch yo‘nalish
+
+| Yo‘nalish | Siz yozasiz | Chiqadi |
+|-----------|-------------|---------|
+| Eski lotin → Yangi alifbo | choy, o‘g‘il | çoy, öğil |
+| Kirill → Yangi alifbo | чой, ўғил, ер | çoy, öğil, yer |
+| Lotin → Kirill | shahar, o‘g‘il, yo‘l | шаҳар, ўғил, йўл |
+
+Konvertorda (fayllar), Android’da (avtomatik rejim va klaviatura) va Windows’da (fon dasturi) ishlaydi.
+
 ## Har qanday dasturda yangi alifboda yozish
 
 - **Windows (o‘rnatuvchi):** [`dist/YangiAlifbo-Setup.exe`](dist/) — Keyingi → O‘rnatish; til ro‘yxatiga «Oʻzbek — Yangi alifbo» qo‘shiladi.
