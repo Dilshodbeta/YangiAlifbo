@@ -9,10 +9,11 @@ Unicode true
 !include "MUI2.nsh"
 !include "x64.nsh"
 !include "LogicLib.nsh"
+!include "FileFunc.nsh"
 
 !define APP      "YangiAlifbo"
 !define APPNAME  "YangiAlifbo — yangi alifbo klaviaturasi"
-!define VERSION  "1.4.0"
+!define VERSION  "1.4.1"
 !define AUTHOR   "Juraqulov Dilshod"
 !define UNKEY    "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}"
 !define RUNKEY   "Software\Microsoft\Windows\CurrentVersion\Run"
@@ -113,6 +114,10 @@ Section "Install"
   WriteRegStr HKLM "${UNKEY}" "DisplayIcon" "$INSTDIR\YangiAlifbo.exe"
   WriteRegStr HKLM "${UNKEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKLM "${UNKEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
+  ; «Ilovalar» ro'yxatida haqiqiy hajm ko'rinsin (aks holda Windows taxmin qiladi)
+  ${GetSize} "$INSTDIR" "/S=0K" $0 $1 $2
+  IntFmt $0 "0x%08X" $0
+  WriteRegDWORD HKLM "${UNKEY}" "EstimatedSize" "$0"
   WriteRegDWORD HKLM "${UNKEY}" "NoModify" 1
   WriteRegDWORD HKLM "${UNKEY}" "NoRepair" 1
 SectionEnd
