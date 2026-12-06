@@ -40,8 +40,10 @@ KIR_RU  := Integer(IniRead(INI, "main", "kir_ru", 0))   ; RUS klaviaturada ham
 UZ_CYRL := 0x0843                                        ; O'zbek (kirill)
 RU      := 0x0419
 ; Setup til ro'yxatiga qo'shadigan uchta klaviatura: nom → rejim
-LAYOUT_MODES := Map("Oʻzbek — Yangi alifbo", "ly", "Kirill → Yangi alifbo", "ky", "Lotin → Kirill", "lk")
+LAYOUT_MODES := Map("Oʻzbek — Yangi alifbo", "ly", "Kirilldan yangi alifboga", "ky", "Lotindan kirillga", "lk"
+    , "Kirill → Yangi alifbo", "ky", "Lotin → Kirill", "lk")   ; oxirgi ikkitasi — 1.3 dagi eski nomlar
 HI_MODE := LayoutHiMap()   ; HKL yuqori so'zi (0xF000 + Layout Id) → "ly" / "ky" / "lk"
+LAYOUTS_READY := HI_MODE.Count > 0   ; til ro'yxatidagi klaviaturalar rejimni belgilaydi
 
 M_ON    := "Yoqilgan   (Ctrl+Alt+Y)"
 M_LANG  := "Faqat tanlangan tilda"
@@ -108,12 +110,16 @@ A_TrayMenu.Delete()
 A_TrayMenu.Add(M_ON, (*) => Toggle())
 A_TrayMenu.Add(M_LANG, (*) => ToggleLangMode())
 A_TrayMenu.Add(M_SET, (*) => SetTriggerLang())
-A_TrayMenu.Add()
-A_TrayMenu.Add(M_TNEW, (*) => SetTarget("yangi"))
-A_TrayMenu.Add(M_TKIR, (*) => SetTarget("kirill"))
-A_TrayMenu.Add(M_KIRIN, (*) => ToggleIni("KIR_IN", "kir_in"))
-A_TrayMenu.Add(M_KIRRU, (*) => ToggleIni("KIR_RU", "kir_ru"))
-A_TrayMenu.Add(M_ADDCY, (*) => AddUzCyrl())
+; rejim tanlash bandlari — faqat til ro'yxatida bizning klaviaturalar bo'lmasa
+; (bo'lsa, rejim Win+Probel bilan tanlangan klaviaturadan aniqlanadi)
+if !LAYOUTS_READY {
+    A_TrayMenu.Add()
+    A_TrayMenu.Add(M_TNEW, (*) => SetTarget("yangi"))
+    A_TrayMenu.Add(M_TKIR, (*) => SetTarget("kirill"))
+    A_TrayMenu.Add(M_KIRIN, (*) => ToggleIni("KIR_IN", "kir_in"))
+    A_TrayMenu.Add(M_KIRRU, (*) => ToggleIni("KIR_RU", "kir_ru"))
+    A_TrayMenu.Add(M_ADDCY, (*) => AddUzCyrl())
+}
 ; O'rnatuvchi (Setup) bilan o'rnatilgan bo'lsa, avtomatik ishga tushirish va
 ; til ro'yxatini o'rnatuvchi boshqaradi — bu bandlar faqat ko'chma nusxada
 if !INSTALLED {
@@ -124,11 +130,14 @@ if !INSTALLED {
 }
 A_TrayMenu.Add()
 A_TrayMenu.Add("Konvertorni ochish (Word, Excel, matn)", (*) => OpenConverter())
+A_TrayMenu.Add("Holatni tekshirish", (*) => ShowStatus())
 A_TrayMenu.Add("Qoidalar", (*) => ShowRules())
 A_TrayMenu.Add("Chiqish", (*) => ExitApp())
 A_TrayMenu.Default := M_ON
 UpdateMenu()
-TrayTip(TRIGGER
+TrayTip(LAYOUTS_READY
+    ? "Win+Probel bilan tanlang:`n• Oʻzbek — Yangi alifbo (choy → çoy)`n• Lotindan kirillga (choy → чой)`n• Kirilldan yangi alifboga (чой → çoy)"
+    : TRIGGER
     ? "Pastdagi til tugmasida " LangName(TRIGGER) " tanlanganda ch, sh, o', g' o'zi ç, ş, ö, ğ bo'ladi."
     : "Odatdagidek yozing: ch, sh, o', g' o'zi ç, ş, ö, ğ bo'ladi.`nO'chirish: Ctrl+Alt+Y", APPNAME " ishga tushdi")
 
@@ -144,7 +153,7 @@ if !INSTALLED && !LayoutKLID() && IniRead(INI, "main", "asked", "") = "" {
 #SuspendExempt
 ^!y::Toggle()
 ^!l::SetTriggerLang()
-^!k::SetTarget(TARGET = "kirill" ? "yangi" : "kirill")
+^!k::(LAYOUTS_READY ? Tip("Rejimni Win+Probel bilan tanlang: «Lotindan kirillga»") : SetTarget(TARGET = "kirill" ? "yangi" : "kirill"))
 ^!o::OpenConverter()
 #SuspendExempt False
 
@@ -511,13 +520,38 @@ UpdateMenu() {
         A_TrayMenu.Check(M_LANG)
     else
         A_TrayMenu.Uncheck(M_LANG)
-    MenuMark(M_TNEW, TARGET = "yangi")
-    MenuMark(M_TKIR, TARGET = "kirill")
-    MenuMark(M_KIRIN, KIR_IN)
-    MenuMark(M_KIRRU, KIR_RU)
+    if !LAYOUTS_READY {
+        MenuMark(M_TNEW, TARGET = "yangi")
+        MenuMark(M_TKIR, TARGET = "kirill")
+        MenuMark(M_KIRIN, KIR_IN)
+        MenuMark(M_KIRRU, KIR_RU)
+    }
     A_IconTip := APPNAME (A_IsSuspended ? " — o'chiq"
         : TRIGGER ? " — " LangName(TRIGGER) " tanlanganda ishlaydi"
         : " — har doim yoqilgan")
+}
+
+; Diagnostika: hozirgi klaviatura, rejim va topilgan klaviaturalar
+ShowStatus() {
+    global HI_MODE, LAYOUT_MODES, KL_ROOT
+    hwnd := WinExist("A")
+    tid := hwnd ? DllCall("GetWindowThreadProcessId", "Ptr", hwnd, "Ptr", 0, "UInt") : 0
+    hkl := DllCall("GetKeyboardLayout", "UInt", tid, "Ptr") & 0xFFFFFFFF
+    names := Map("ly", "Oʻzbek — Yangi alifbo (choy → çoy)", "lk", "Lotindan kirillga (choy → чой)", "ky", "Kirilldan yangi alifboga (чой → çoy)")
+    found := ""
+    try {
+        Loop Reg KL_ROOT, "K" {
+            t := RegRead(KL_ROOT "\" A_LoopRegName, "Layout Text", "")
+            if LAYOUT_MODES.Has(t)
+                found .= "   " StrUpper(A_LoopRegName) "  id=" RegRead(KL_ROOT "\" A_LoopRegName, "Layout Id", "?") "  «" t "»`n"
+        }
+    }
+    m := LayoutMode()
+    MsgBox("Hozirgi klaviatura: " Format("{:08X}", hkl) "  (" LangName(hkl & 0xFFFF) ")`n"
+        . "Rejim: " (m != "" ? names[m] : "— (bizning klaviatura tanlanmagan)") "`n"
+        . "Dastur: " (A_IsSuspended ? "o'chiq (Ctrl+Alt+Y)" : "yoqilgan") "`n`n"
+        . "Ro'yxatdan o'tgan klaviaturalar (" HI_MODE.Count " ta tanildi):`n" (found != "" ? found : "   topilmadi`n")
+        . "`nKlaviatura tanlangan oynada H belgisini bosib tekshiring.", APPNAME " — holat")
 }
 
 ShowRules() {
@@ -535,8 +569,8 @@ ShowRules() {
 
     Til ro'yxatida (Win+Probel) uchta klaviatura bor:
       • Oʻzbek — Yangi alifbo : choy, o'g'il → çoy, öğil
-      • Kirill → Yangi alifbo : чой, ўғил → çoy, öğil  (kirill tugmalar)
-      • Lotin → Kirill        : choy, o'g'il → чой, ўғил
+      • Lotindan kirillga     : choy, o'g'il → чой, ўғил
+      • Kirilldan yangi alifboga (Узбекский кириллица): чой → çoy
       Qaysi biri tanlansa — o'sha ishlaydi. ENG / RUS — oddiy yozish.
 
     Til tugmasi (Windows pastida, soat yonida):
