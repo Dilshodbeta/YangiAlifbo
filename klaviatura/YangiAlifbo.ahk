@@ -105,6 +105,24 @@ TYPER.OnKeyDown := (*) => ResetLast()
 TYPER.Start()
 SetTimer(WatchFocus, 300)
 
+; ---------- rejim ko'rsatkichi ----------
+; Windows til tugmasida uchala rejim ham «UZB» bo'lib ko'rinadi, shuning uchun
+; rejim almashganda ekran burchagida xabar chiqadi va tray belgisi o'zgaradi.
+MODE_INFO := Map(
+    "ly",  ["Oʻzbek — Yangi alifbo",    "choy, o'g'il  →  çoy, öğil", "4F46E5"],
+    "lk",  ["Lotindan kirillga",         "choy, o'g'il  →  чой, ўғил", "0F766E"],
+    "ky",  ["Kirilldan yangi alifboga",  "чой, ўғил  →  çoy, öğil",     "C2410C"],
+    "",    ["Oddiy yozish",              "o'girish o'chiq (ENG / RUS)", "4B5563"])
+CUR_MODE := "-"
+OSD := Gui("+AlwaysOnTop -Caption +ToolWindow +E0x20")   ; E0x20: sichqoncha o'tib ketadi
+OSD.MarginX := 20, OSD.MarginY := 12
+OSD.SetFont("s14 cFFFFFF bold", "Segoe UI")
+OSD_T1 := OSD.AddText("w320", "")
+OSD.SetFont("s11 cF3F4F6 norm", "Segoe UI")
+OSD_T2 := OSD.AddText("w320 y+2", "")
+SetTimer(WatchMode, 250)
+
+
 ; ---------- tray menyusi ----------
 A_TrayMenu.Delete()
 A_TrayMenu.Add(M_ON, (*) => Toggle())
@@ -311,6 +329,43 @@ RemoveLayout() {
     MsgBox("Olib tashlandi.", APPNAME)
 }
 
+; Rejim o'zgarsa: tray belgisi, maslahat matni va ekran burchagidagi xabar
+WatchMode() {
+    global CUR_MODE, MODE_INFO
+    if !LAYOUTS_READY
+        return
+    m := A_IsSuspended ? "" : LayoutMode()
+    if m = CUR_MODE
+        return
+    first := CUR_MODE = "-"
+    CUR_MODE := m
+    info := MODE_INFO[m]
+    ico := A_ScriptDir "\icons\mode_" (m = "" ? "off" : m) ".ico"
+    if FileExist(ico)
+        TraySetIcon(ico, , true)   ; true: Suspend belgini o'zgartirmasin
+    A_IconTip := APPNAME " — " info[1] "`n" info[2]
+    if !first && LAYOUTS_READY
+        ShowOSD(info)
+}
+
+ShowOSD(info) {
+    global OSD, OSD_T1, OSD_T2
+    OSD.BackColor := info[3]
+    OSD_T1.Value := info[1]
+    OSD_T2.Value := info[2]
+    OSD.Show("NoActivate AutoSize Hide")
+    OSD.GetPos(, , &w, &h)
+    MonitorGetWorkArea(MonitorGetPrimary(), , , &r, &b)
+    OSD.Show("NoActivate x" (r - w - 16) " y" (b - h - 16))
+    try DllCall("dwmapi\DwmSetWindowAttribute", "Ptr", OSD.Hwnd, "Int", 33, "Int*", 2, "Int", 4)  ; Win11: yumaloq burchak
+    SetTimer(HideOSD, -1800)
+}
+
+HideOSD() {
+    global OSD
+    OSD.Hide()
+}
+
 ; ---------- harfma-harf o'girish ----------
 IsLet(x) => x != "" && RegExMatch(x, "^\p{L}$")
 IsUp(x) => x !== StrLower(x)
@@ -505,7 +560,7 @@ Tip(msg) {
 }
 
 UpdateMenu() {
-    global TRIGGER
+    global TRIGGER, CUR_MODE
     if A_IsSuspended
         A_TrayMenu.Uncheck(M_ON)
     else
@@ -525,6 +580,10 @@ UpdateMenu() {
         MenuMark(M_TKIR, TARGET = "kirill")
         MenuMark(M_KIRIN, KIR_IN)
         MenuMark(M_KIRRU, KIR_RU)
+    }
+    if LAYOUTS_READY {
+        CUR_MODE := "-"   ; WatchMode belgini va matnni yangilaydi
+        return
     }
     A_IconTip := APPNAME (A_IsSuspended ? " — o'chiq"
         : TRIGGER ? " — " LangName(TRIGGER) " tanlanganda ishlaydi"
