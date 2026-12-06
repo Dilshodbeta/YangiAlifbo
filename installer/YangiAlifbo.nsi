@@ -12,7 +12,7 @@ Unicode true
 
 !define APP      "YangiAlifbo"
 !define APPNAME  "YangiAlifbo — yangi alifbo klaviaturasi"
-!define VERSION  "1.1.0"
+!define VERSION  "1.2.0"
 !define AUTHOR   "Juraqulov Dilshod"
 !define UNKEY    "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}"
 !define RUNKEY   "Software\Microsoft\Windows\CurrentVersion\Run"
@@ -34,7 +34,7 @@ VIAddVersionKey "ProductVersion" "${VERSION}"
 
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "YangiAlifbo o'rnatuvchisi"
-!define MUI_WELCOMEPAGE_TEXT "Bu dastur Windows til ro'yxatiga (ENG, RUS yoniga) «Oʻzbek — Yangi alifbo» klaviaturasini qo'shadi.$\r$\n$\r$\nU tanlanganda odatdagidek yozasiz:$\r$\n    ch → ç     sh → ş     o' → ö     g' → ğ$\r$\n$\r$\nENG / RUS tanlansa — oddiy yozish. Tilni Win+Probel yoki Alt+Shift bilan almashtirasiz.$\r$\n$\r$\nDavom etish uchun «Keyingi» ni bosing."
+!define MUI_WELCOMEPAGE_TEXT "Bu dastur Windows til ro'yxatiga (ENG, RUS yoniga) «Oʻzbek — Yangi alifbo» klaviaturasini va fayllarni o'girish uchun «YangiAlifbo Konvertor» ni o'rnatadi.$\r$\n$\r$\nU tanlanganda odatdagidek yozasiz:$\r$\n    ch → ç     sh → ş     o' → ö     g' → ğ$\r$\n$\r$\nENG / RUS tanlansa — oddiy yozish. Tilni Win+Probel yoki Alt+Shift bilan almashtirasiz.$\r$\n$\r$\nDavom etish uchun «Keyingi» ni bosing."
 !define MUI_FINISHPAGE_TITLE "Tayyor!"
 !define MUI_FINISHPAGE_TEXT "«Oʻzbek — Yangi alifbo» til ro'yxatiga qo'shildi.$\r$\n$\r$\nPastdagi til tugmasini bosing (yoki Win+Probel) va uni tanlang.$\r$\n$\r$\nRo'yxatda ko'rinmasa, tizimdan chiqib qayta kiring."
 !define MUI_FINISHPAGE_RUN "$INSTDIR\YangiAlifbo.exe"
@@ -71,6 +71,7 @@ Section "Install"
   File "build\YangiAlifbo.exe"
   File "build\YangiAlifbo.ahk"
   File "build\Qollanma.txt"
+  File "build\konvertor.html"
   File "add_layout.ps1"
   File "remove_layout.ps1"
   FileOpen $0 "$INSTDIR\installed.txt" w
@@ -99,6 +100,8 @@ Section "Install"
   SetShellVarContext all
   CreateDirectory "$SMPROGRAMS\${APP}"
   CreateShortcut "$SMPROGRAMS\${APP}\YangiAlifbo.lnk" "$INSTDIR\YangiAlifbo.exe"
+  CreateShortcut "$SMPROGRAMS\${APP}\YangiAlifbo Konvertor.lnk" "$INSTDIR\konvertor.html" "" "$INSTDIR\YangiAlifbo.exe" 0
+  CreateShortcut "$DESKTOP\YangiAlifbo Konvertor.lnk" "$INSTDIR\konvertor.html" "" "$INSTDIR\YangiAlifbo.exe" 0
   CreateShortcut "$SMPROGRAMS\${APP}\Qo'llanma.lnk" "$INSTDIR\Qollanma.txt"
   CreateShortcut "$SMPROGRAMS\${APP}\O'chirish.lnk" "$INSTDIR\Uninstall.exe"
 
@@ -125,11 +128,13 @@ Section "Uninstall"
   DeleteRegKey HKLM "${UNKEY}"
   SetShellVarContext all
   RMDir /r "$SMPROGRAMS\${APP}"
+  Delete "$DESKTOP\YangiAlifbo Konvertor.lnk"
   SetShellVarContext current
   Delete "$APPDATA\YangiAlifbo.ini"
   Delete "$INSTDIR\YangiAlifbo.exe"
   Delete "$INSTDIR\YangiAlifbo.ahk"
   Delete "$INSTDIR\Qollanma.txt"
+  Delete "$INSTDIR\konvertor.html"
   Delete "$INSTDIR\add_layout.ps1"
   Delete "$INSTDIR\remove_layout.ps1"
   Delete "$INSTDIR\klid.txt"

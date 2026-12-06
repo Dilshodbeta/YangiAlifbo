@@ -151,6 +151,7 @@ if !INSTALLED {
     A_TrayMenu.Add(M_DEL, (*) => RemoveLayout())
 }
 A_TrayMenu.Add()
+A_TrayMenu.Add("Konvertorni ochish (Word, Excel, matn)", (*) => OpenConverter())
 A_TrayMenu.Add("Qoidalar", (*) => ShowRules())
 A_TrayMenu.Add("Chiqish", (*) => ExitApp())
 A_TrayMenu.Default := M_ON
@@ -172,6 +173,7 @@ if !INSTALLED && !LayoutKLID() && IniRead(INI, "main", "asked", "") = "" {
 ^!y::Toggle()
 ^!l::SetTriggerLang()
 ^!k::SetTarget(TARGET = "kirill" ? "yangi" : "kirill")
+^!o::OpenConverter()
 #SuspendExempt False
 
 ; ---------- yordamchi funksiyalar ----------
@@ -368,6 +370,12 @@ MenuMark(item, on) {
         A_TrayMenu.Check(item)
     else
         A_TrayMenu.Uncheck(item)
+}
+
+; Fayllarni o'girish sahifasi: o'rnatilgan bo'lsa — oflayn nusxa, aks holda internetdagi sahifa
+OpenConverter() {
+    f := A_ScriptDir "\konvertor.html"
+    try Run(FileExist(f) ? f : "https://github.com/Dilshodbeta/YangiAlifbo/tree/main/alifbo")
 }
 
 ToggleStartup() {
