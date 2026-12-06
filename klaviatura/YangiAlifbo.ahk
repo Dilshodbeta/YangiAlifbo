@@ -73,66 +73,35 @@ for a in ["'", "``", "‘", "’", "ʻ", "ʼ"] {
     Hotstring(":*?CT:G" a, "Ğ")
 }
 
-; ---------- 2) kirill → yangi alifbo ----------
-; (brauzerdagi konvertor va Android bilan bir xil qoidalar)
+HotIf()
+
+; ---------- 2) kirill → yangi  va  3) lotin → kirill ----------
+; Bu ikki rejimda har bir harf o'giriladi va natija oldingi harfga bog'liq
+; (ц → s/ts, е → ye/e, s+h → ш, y+a → я). Shuning uchun hotstring emas,
+; o'z hisobimiz: ekrandagi oxirgi harf (LAST) eslab qolinadi va har bir bosilgan
+; tugma brauzerdagi konvertor (alifbo/index.html) bilan bir xil qoidalar bo'yicha
+; o'giriladi.
 KY := Map("а","a","б","b","в","v","г","g","д","d","е","e","ё","yo","ж","j","з","z","и","i","й","y"
     , "к","k","л","l","м","m","н","n","о","o","п","p","р","r","с","s","т","t","у","u","ф","f","х","x"
-    , "ц","ts","ч","ç","ш","ş","щ","şç","ъ","ʼ","ы","i","э","e","ю","yu","я","ya","ў","ö"
+    , "ц","ts","ч","ç","ш","ş","щ","şç","ъ","ʼ","ы","i","ь","","э","e","ю","yu","я","ya","ў","ö"
     , "қ","q","ғ","ğ","ҳ","h")
-HotIf((*) => ModeIs("ky"))
-; so'z boshida: е → ye, ц → s  (birinchi aniqlangan mos qoida ishlaydi — shuning uchun avval)
-Hotstring(":*CT:е", "ye"), Hotstring(":*CT:Е", "Ye")
-Hotstring(":*CT:ц", "s"),  Hotstring(":*CT:Ц", "S")
-; unlidan keyin: е → ye
-for v in ["a","e","i","o","u","ö","A","E","I","O","U","Ö","ʼ"] {
-    Hotstring(":*?CT:" v "е", v "ye")
-    Hotstring(":*?CT:" v "Е", v "Ye")
-}
-for k, r in KY {
-    Hotstring(":*?CT:" k, r)
-    Hotstring(":*?CT:" StrUpper(k), StrUpper(SubStr(r, 1, 1)) SubStr(r, 2))
-}
-; ь — tushib qoladi
-Hotstring(":*?C:ь", (*) => Send("{BS}"))
-Hotstring(":*?C:Ь", (*) => Send("{BS}"))
-
-; ---------- 3) lotin → kirill ----------
-HotIf((*) => ModeIs("lk"))
 LK := Map("a","а","b","б","c","ц","d","д","e","е","f","ф","g","г","h","ҳ","i","и","j","ж","k","к"
     , "l","л","m","м","n","н","o","о","p","п","q","қ","r","р","s","с","t","т","u","у","v","в","w","в"
     , "x","х","y","й","z","з")
-; juftliklar: ekrandagi oldingi harf + yangi tugma → bitta harf. Avval juftliklar, keyin yakka harflar.
-LKP := [["s","h","ш"],["c","h","ч"],["o","'","ў"],["g","'","ғ"]
-      , ["y","a","я"],["y","u","ю"],["y","o","ё"],["y","e","е"]]
-for p in LKP {
-    a := p[1], b := p[2], r := p[3]
-    bs := b = "'" ? ["'", "``", "’", "ʻ"] : [b, StrUpper(b)]
-    for bb in bs {
-        bUp := bb !== StrLower(bb)
-        for aa in [a, StrUpper(a)] {
-            aUp := aa !== StrLower(aa)
-            res := aUp ? (bUp ? StrUpper(r) : StrUpper(SubStr(r, 1, 1)) SubStr(r, 2)) : r
-            Hotstring(":*?CT:" aa bb, res)                             ; bufer: yozilgan lotin harf
-            ca := aUp ? StrUpper(LK[a]) : LK[a]
-            Hotstring(":*?CT:" ca bb, res)                             ; bufer: kirill natija
-        }
-    }
-}
-; yo' → йў  (yo → ё bo'lgandan keyin ')
-for bb in ["'", "``", "’", "ʻ"]
-    Hotstring(":*?CT:ё" bb, "йў"), Hotstring(":*?CT:Ё" bb, "Йў")
-; harfdan keyingi tutuq belgisi → ъ (ma'no → маъно); о' va г' yuqorida (ў, ғ) — ularni qayta yozmaymiz
-for k, r in LK
-    if r != "о" && r != "г"
-        for bb in ["'", "``", "’"]
-            Hotstring(":*?CT:" r bb, r "ъ"), Hotstring(":*?CT:" StrUpper(r) bb, StrUpper(r) "ъ")
-; so'z boshida e → э
-Hotstring(":*CT:e", "э"), Hotstring(":*CT:E", "Э")
-for k, r in LK {
-    Hotstring(":*?CT:" k, r)
-    Hotstring(":*?CT:" StrUpper(k), StrUpper(r))
-}
-HotIf()
+LKP := Map("с", Map("h","ш"), "ц", Map("h","ч"), "о", Map("'","ў"), "г", Map("'","ғ")
+    , "й", Map("a","я","u","ю","o","ё","e","е"), "ё", Map("'","йў"))
+LATV := "aeiouöAEIOUÖ"
+APOS_ALL := "'``‘’ʻʼ"
+LAST := ""          ; ekrandagi oxirgi harf (bizning hisobimizda)
+LAST_WIN := 0
+
+; V — harflar dasturga o'tadi; I1 — AutoHotkey o'zi yuborgan matnni hisobga olmaydi
+TYPER := InputHook("V I1")
+TYPER.OnChar := OnTypedChar
+TYPER.KeyOpt("{Backspace}{Delete}{Left}{Right}{Up}{Down}{Home}{End}{PgUp}{PgDn}{Enter}{NumpadEnter}{Tab}{Esc}", "N")
+TYPER.OnKeyDown := (*) => ResetLast()
+TYPER.Start()
+SetTimer(WatchFocus, 300)
 
 ; ---------- tray menyusi ----------
 A_TrayMenu.Delete()
@@ -331,6 +300,92 @@ RemoveLayout() {
     RunPS("Remove-Item -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\" klid "' -Recurse", true)
     UpdateMenu()
     MsgBox("Olib tashlandi.", APPNAME)
+}
+
+; ---------- harfma-harf o'girish ----------
+IsLet(x) => x != "" && RegExMatch(x, "^\p{L}$")
+IsUp(x) => x !== StrLower(x)
+CapFirst(r) => StrUpper(SubStr(r, 1, 1)) SubStr(r, 2)
+
+ResetLast() {
+    global LAST
+    LAST := ""
+}
+
+WatchFocus() {
+    global LAST_WIN
+    w := WinExist("A")
+    if w != LAST_WIN {
+        LAST_WIN := w
+        ResetLast()
+    }
+}
+
+~LButton::ResetLast()
+~RButton::ResetLast()
+~MButton::ResetLast()
+
+; kirill → yangi: е so'z boshida/unlidan keyin «ye», ц so'z boshida «s», ь tushadi
+StepKY(prev, c) {
+    global KY, LATV
+    lo := StrLower(c)
+    if !KY.Has(lo)
+        return 0
+    r := KY[lo]
+    if lo == "е"
+        r := (!IsLet(prev) || InStr(LATV, prev, true) || prev == "ʼ") ? "ye" : "e"
+    if lo == "ц"
+        r := IsLet(prev) ? "ts" : "s"
+    if c !== lo && r != ""
+        r := (IsLet(prev) && IsUp(prev)) ? StrUpper(r) : CapFirst(r)
+    return {del: false, ins: r}
+}
+
+; lotin → kirill: s+h → ш, c+h → ч, o+' → ў, g+' → ғ, y+a/u/o/e → я/ю/ё/е, so'z boshida e → э
+StepLK(prev, c) {
+    global LK, LKP, APOS_ALL
+    cl := StrLower(c)
+    key := InStr(APOS_ALL, c, true) ? "'" : cl
+    if prev != "" {
+        pl := StrLower(prev)
+        if LKP.Has(pl) && LKP[pl].Has(key) {
+            r := LKP[pl][key]
+            if IsUp(prev)
+                r := IsUp(c) ? StrUpper(r) : CapFirst(r)
+            return {del: true, ins: r}
+        }
+    }
+    if key == "'"
+        return IsLet(prev) ? {del: false, ins: "ъ"} : 0
+    if !LK.Has(cl)
+        return 0
+    r := LK[cl]
+    if cl == "e" && !IsLet(prev)
+        r := "э"
+    if c !== cl
+        r := StrUpper(r)
+    return {del: false, ins: r}
+}
+
+OnTypedChar(ih, ch) {
+    global LAST
+    if A_IsSuspended {
+        LAST := ch
+        return
+    }
+    r := ModeIs("lk") ? StepLK(LAST, ch) : ModeIs("ky") ? StepKY(LAST, ch) : 0
+    if !IsObject(r) {
+        LAST := ch
+        return
+    }
+    ; yozilgan harfni (va juftlikda oldingi harfni ham) o'chirib, natijani yozamiz
+    Send("{BS " (r.del ? 2 : 1) "}")
+    if r.ins != "" {
+        SendText(r.ins)
+        LAST := SubStr(r.ins, -1)
+    } else if r.del {
+        LAST := ""
+    }
 }
 
 ; Til ro'yxatida tanlangan klaviatura bo'yicha rejim. Uchta klaviaturadan biri
