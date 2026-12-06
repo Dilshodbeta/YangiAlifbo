@@ -26,6 +26,14 @@ public class AutoService extends AccessibilityService {
     public static final String PREFS = "yangi";
     public static final String KEY_ON = "sys_on";        // yoqilgan/o'chirilgan
     public static final String KEY_UZ_ONLY = "uz_only";  // faqat o'zbek tilidagi klaviaturada
+    public static final String KEY_TARGET = "target";    // 0 — yangi alifbo, 1 — kirill
+    public static final String KEY_KIRILL_IN = "kir_in"; // kirill yozuvni ham yangi alifboga o'girish
+
+    /** Sozlamalardan hozirgi yo'nalish (Alifbo.YANGI / KIRILL / LOTIN_YANGI). */
+    public static int target(SharedPreferences p) {
+        if (p.getInt(KEY_TARGET, 0) == Alifbo.KIRILL) return Alifbo.KIRILL;
+        return p.getBoolean(KEY_KIRILL_IN, true) ? Alifbo.YANGI : Alifbo.LOTIN_YANGI;
+    }
 
     /** Kursor oldidan nechta harf tekshiriladi (tez yozishda ikki juft ham ulgursin). */
     private static final int WINDOW = 3;
@@ -51,15 +59,16 @@ public class AutoService extends AccessibilityService {
             if (n.isPassword() || !n.isEditable()) return;
             if (Build.VERSION.SDK_INT >= 26 && n.isShowingHintText()) return;
             CharSequence t = n.getText();
-            if (t == null || t.length() < 2) return;
+            if (t == null || t.length() < 1) return;
 
             int start = n.getTextSelectionStart(), end = n.getTextSelectionEnd();
             if (end < 0 || end > t.length()) end = start = t.length();
-            if (start != end || end < 2) return; // matn belgilangan bo'lsa tegmaymiz
+            if (start != end || end < 1) return; // matn belgilangan bo'lsa tegmaymiz
 
             int from = Math.max(0, end - WINDOW);
             String seg = t.subSequence(from, end).toString();
-            String conv = Alifbo.convert(seg);
+            char before = from > 0 ? t.charAt(from - 1) : 0;
+            String conv = Alifbo.convert(seg, target(prefs), before);
             if (conv.equals(seg)) return;
 
             String text = t.subSequence(0, from) + conv + t.subSequence(end, t.length());

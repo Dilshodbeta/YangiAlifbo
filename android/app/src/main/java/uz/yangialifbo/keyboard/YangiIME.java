@@ -27,7 +27,8 @@ public class YangiIME extends InputMethodService implements KeyboardView.Listene
     private long lastShiftTap;
     private boolean symbols;
     private boolean auto = true;
-    private String undoText;        // oxirgi almashtirishdan oldingi ikki harf
+    private String undoText;        // oxirgi almashtirishdan oldingi harf(lar)
+    private int undoLen = 1;        // almashtirish natijasining uzunligi
 
     @Override
     public void onCreate() {
@@ -134,15 +135,18 @@ public class YangiIME extends InputMethodService implements KeyboardView.Listene
             CharSequence before = ic.getTextBeforeCursor(1, 0);
             CharSequence selected = ic.getSelectedText(0);
             boolean noSelection = selected == null || selected.length() == 0;
-            if (noSelection && before != null && before.length() == 1) {
-                char prev = before.charAt(0);
-                char r = Alifbo.combine(prev, cur);
-                if (r != 0) {
+            if (noSelection) {
+                char prev = before != null && before.length() == 1 ? before.charAt(0) : 0;
+                int target = AutoService.target(prefs);
+                Alifbo.Step s = Alifbo.step(prev, cur, target);
+                if (s != null) {
                     ic.beginBatchEdit();
-                    ic.deleteSurroundingText(1, 0);
-                    ic.commitText(String.valueOf(r), 1);
+                    if (s.del && prev != 0) ic.deleteSurroundingText(1, 0);
+                    ic.commitText(s.ins, 1);
                     ic.endBatchEdit();
-                    undoText = "" + prev + cur;
+                    // ⌫ bilan bekor qilish faqat ikki harf birlashganda (ch → ç); kirill rejimida oddiy ⌫
+                    undoText = s.del && prev != 0 && target != Alifbo.KIRILL ? "" + prev + cur : null;
+                    undoLen = s.ins.length();
                     afterChar();
                     return;
                 }
@@ -164,7 +168,7 @@ public class YangiIME extends InputMethodService implements KeyboardView.Listene
         if (undoText != null) {
             // almashtirishni bekor qilish: ç → ch
             ic.beginBatchEdit();
-            ic.deleteSurroundingText(1, 0);
+            ic.deleteSurroundingText(undoLen, 0);
             ic.commitText(undoText, 1);
             ic.endBatchEdit();
             undoText = null;

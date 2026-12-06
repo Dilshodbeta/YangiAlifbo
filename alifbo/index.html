@@ -57,6 +57,10 @@ input[type=search],select{background:var(--panel);color:var(--text);border:1px s
     <span class="sp"></span><button class="btn" id="cmp">Taqqoslash</button>
   </div>
   <div class="row" style="margin-top:10px">
+    <label for="mode" style="font-weight:650">Yo‘nalish:</label>
+    <select id="mode"><option value="ly">Eski lotin → Yangi alifbo (ch → ç)</option><option value="ky">Kirill → Yangi alifbo (ш → ş)</option><option value="lk">Lotin → Kirill (sh → ш)</option></select>
+  </div>
+  <div class="row" style="margin-top:10px">
     <button class="btn dl" id="dTxt">⬇ Yangi matnni TXT qilib yuklab olish</button>
     <button class="btn dl pri" id="dFile" hidden>⬇ Faylni yangi alifboda yuklab olish</button>
     <span class="sp"></span>
@@ -74,12 +78,12 @@ input[type=search],select{background:var(--panel);color:var(--text);border:1px s
 
 <div class="grid">
   <section class="pane"><h4 id="hO">ASL MATN (tahrirlash mumkin)</h4><div class="body" id="pO"><textarea id="src" spellcheck="false" placeholder="Eski lotin alifbosidagi matnni shu yerga yozing yoki joylashtiring…"></textarea></div></section>
-  <section class="pane"><h4>YANGI ALIFBO (O‘ZGARGANLAR BELGILANGAN)</h4><div class="body" id="pN"></div></section>
+  <section class="pane"><h4 id="hN">YANGI ALIFBO (O‘ZGARGANLAR BELGILANGAN)</h4><div class="body" id="pN"></div></section>
 </div>
 
 <section class="card" style="margin-top:14px">
   <div class="row"><h3 style="margin:0">O‘ZGARISHLAR TARIXI</h3><span class="sp"></span><div class="row" id="chips"></div></div>
-  <div class="row" style="margin:12px 0"><input type="search" id="q" placeholder="O‘zgargan so‘zlarni qidirish…"><select id="flt"><option value="all">Barcha turlar</option><option value="ch">Ch → Ç</option><option value="sh">Sh → Ş</option><option value="o">Oʻ → Ö</option><option value="g">Gʻ → Ğ</option><option value="u">Noaniq (sariq)</option></select></div>
+  <div class="row" style="margin:12px 0"><input type="search" id="q" placeholder="O‘zgargan so‘zlarni qidirish…"><select id="flt"><option value="all">Barcha turlar</option><option value="ch">Ch → Ç</option><option value="sh">Sh → Ş</option><option value="o">Oʻ → Ö</option><option value="g">Gʻ → Ğ</option><option value="k">Kirill → Yangi</option><option value="l">Lotin → Kirill</option><option value="u">Noaniq (sariq)</option></select></div>
   <div class="tw"><table><thead><tr><th>No.</th><th>Asl</th><th>Yangi</th><th>So‘z</th><th>Joylashuv</th><th>Holat</th></tr></thead><tbody id="rows"></tbody></table></div>
   <div class="note" id="cnt" style="margin-top:8px"></div>
 </section>
@@ -100,13 +104,13 @@ const APOS="'’‘`´ʼʻʹʽʾʿ′‵‛ꞌ＇ˊˋ᾿῾";
 const AMB="'’", COMB="̀́̒̓̔͗̕";
 const PRE={"Ó":["Ö","o"],"ó":["ö","o"],"Ò":["Ö","o"],"ò":["ö","o"],"Ǵ":["Ğ","g"],"ǵ":["ğ","g"]};
 const NAMES=new Set(["o'clock","o'brien","o'connor","o'neil","o'neill","o'reilly","o'hara","o'donnell","o'sullivan","o'kelly","o'malley","o'leary","g'day"]);
-const RULES={ch:"Ch/ch → Ç/ç: «c»+«h» birikmasi bitta harfga almashtiriladi",sh:"Sh/sh → Ş/ş: «s»+«h» birikmasi bitta harfga almashtiriladi",o:"Oʻ/oʻ → Ö/ö: «o» + tutuq belgisi (har xil apostrof/kodlash) → «ö»",g:"Gʻ/gʻ → Ğ/ğ: «g» + tutuq belgisi (har xil apostrof/kodlash) → «ğ»"};
+const RULES={ch:"Ch/ch → Ç/ç: «c»+«h» birikmasi bitta harfga almashtiriladi",sh:"Sh/sh → Ş/ş: «s»+«h» birikmasi bitta harfga almashtiriladi",o:"Oʻ/oʻ → Ö/ö: «o» + tutuq belgisi (har xil apostrof/kodlash) → «ö»",g:"Gʻ/gʻ → Ğ/ğ: «g» + tutuq belgisi (har xil apostrof/kodlash) → «ğ»",k:"Kirill → Yangi alifbo: ш→ş, ч→ç, ў→ö, ғ→ğ, қ→q, ҳ→h, ё→yo, ю→yu, я→ya, е→ye (so‘z boshida va unlidan keyin), ц→s/ts, ъ→ʼ, ь tushib qoladi",l:"Lotin → Kirill: sh→ш, ch→ч, o‘→ў, g‘→ғ, q→қ, h→ҳ, ya→я, yu→ю, yo→ё, ye→е, so‘z boshidagi e→э, tutuq belgisi→ъ"};
 const WHY={end:"Tutuq belgisi so‘z oxirida va oddiy apostrof/tirnoq bo‘lishi mumkin — tekshiring",accent:"Urg‘u/diakritik belgili shakl (Ó, Ò, Ǵ yoki o+◌́) — o‘zbekcha tutuq ekanini tekshiring",name:"Chet el ismi/so‘zi bo‘lishi mumkin (masalan, O'Brien) — tekshiring"};
 const esc2=s=>s.replace(/[\\\]^-]/g,"\\$&");
 const AP="["+esc2(APOS)+"]",CM="["+esc2(COMB)+"]";
 const RE=new RegExp("(?<dg>[CcSs][Hh])|(?<og>[OoGg])(?:(?<ap>"+AP+")(?:"+CM+")*|(?<cm>"+CM+"+))|(?<pre>["+Object.keys(PRE).join("")+"])","gu");
 const isWC=c=>/[\p{L}\p{N}\p{M}]/u.test(c)||APOS.includes(c)||COMB.includes(c);
-function convert(text,policy,accents){
+function convertLY(text,policy,accents){
   const ch=[];let m;RE.lastIndex=0;
   while((m=RE.exec(text))){
     const o=m[0],s=m.index,e=s+o.length;let type,nw,reason=null;
@@ -116,6 +120,9 @@ function convert(text,policy,accents){
     else{if(!accents)continue;[nw,type]=PRE[o];reason="accent"}
     ch.push({type,orig:o,nw,start:s,end:e,reason});
   }
+  return finish(text,ch,policy,true);
+}
+function finish(text,ch,policy,names){
   const nl=[];for(let i=0;i<text.length;i++)if(text[i]==="\n")nl.push(i);
   for(const c of ch){
     let ws=c.start,we=c.end;
@@ -123,7 +130,7 @@ function convert(text,policy,accents){
     while(ws<c.start&&APOS.includes(text[ws]))ws++;while(we>c.end&&APOS.includes(text[we-1]))we--;
     c.ws=ws;c.we=we;c.word=text.slice(ws,we);
     const norm=[...c.word].map(x=>APOS.includes(x)?"'":x).join("").toLowerCase();
-    if(!c.reason&&NAMES.has(norm))c.reason="name";
+    if(names&&!c.reason&&NAMES.has(norm))c.reason="name";
     c.status=c.reason?2:1;c.applied=!(c.status===2&&policy==="skip");
     let ln=0;while(ln<nl.length&&nl[ln]<c.start)ln++;
     c.line=ln+1;c.col=c.start-(ln?nl[ln-1]+1:0)+1;c.pos=c.start+1;
@@ -134,19 +141,72 @@ function convert(text,policy,accents){
   if(cur<text.length){const t=text.slice(cur);seg.push({t});conv+=t}
   return{conv,seg,ch};
 }
+// ---- kirill → yangi (ky), lotin → kirill (lk): tugma bosishlarini ketma-ket simulyatsiya qiluvchi dvigatel ----
+// (Android: Alifbo.java, Windows: YangiAlifbo.ahk bilan bir xil qoidalar)
+const KY={"а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ё":"yo","ж":"j","з":"z","и":"i","й":"y","к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"x","ц":"ts","ч":"ç","ш":"ş","щ":"şç","ъ":"ʼ","ы":"i","ь":"","э":"e","ю":"yu","я":"ya","ў":"ö","қ":"q","ғ":"ğ","ҳ":"h"};
+const LK={a:"а",b:"б",c:"ц",d:"д",e:"е",f:"ф",g:"г",h:"ҳ",i:"и",j:"ж",k:"к",l:"л",m:"м",n:"н",o:"о",p:"п",q:"қ",r:"р",s:"с",t:"т",u:"у",v:"в",w:"в",x:"х",y:"й",z:"з"};
+const LKP={"с":{h:"ш"},"ц":{h:"ч"},"о":{"'":"ў"},"г":{"'":"ғ"},"й":{a:"я",u:"ю",o:"ё",e:"е"},"ё":{"'":"йў"}};
+const LATV="aeiouöAEIOUÖ";
+const isLet=x=>!!x&&/\p{L}/u.test(x);
+const isUp=x=>!!x&&x!==x.toLowerCase();
+function kyChar(prev,c){
+  const lo=c.toLowerCase();if(!(lo in KY))return null;let r=KY[lo];
+  if(lo==="е")r=(!isLet(prev)||LATV.includes(prev)||prev==="ʼ")?"ye":"e";
+  if(lo==="ц")r=isLet(prev)?"ts":"s";
+  if(c!==lo&&r)r=isUp(prev)&&isLet(prev)?r.toUpperCase():r[0].toUpperCase()+r.slice(1);
+  return r;
+}
+function lyCombine(prev,c){
+  if("hH".includes(c)){const m={c:"ç",C:"Ç",s:"ş",S:"Ş"};if(m[prev])return m[prev]}
+  if(APOS.includes(c)){const m={o:"ö",O:"Ö",g:"ğ",G:"Ğ"};if(m[prev])return m[prev]}
+  return null;
+}
+// prev — ekrandagi oldingi harf, c — bosilgan tugma. {del: oldingi harf o'chiriladimi, ins: nima yoziladi} yoki null
+function step(prev,c,mode){
+  if(mode==="lk"){
+    const cl=c.toLowerCase(),key=APOS.includes(c)?"'":cl;
+    if(prev){const t=LKP[prev.toLowerCase()];if(t&&t[key]!==undefined){let r=t[key];if(isUp(prev))r=isUp(c)?r.toUpperCase():r[0].toUpperCase()+r.slice(1);return{del:true,ins:r}}}
+    if(key==="'")return isLet(prev)?{del:false,ins:"ъ"}:null;
+    if(cl in LK){let r=LK[cl];if(cl==="e"&&!isLet(prev))r="э";if(c!==cl)r=r.toUpperCase();return{del:false,ins:r}}
+    return null;
+  }
+  const k=kyChar(prev,c);if(k!==null)return{del:false,ins:k};
+  const l=lyCombine(prev,c);if(l)return{del:true,ins:l};
+  return null;
+}
+function transduce(text,mode){
+  const ch=[];let out="";const type=mode==="lk"?"l":"k";
+  for(let i=0;i<text.length;i++){
+    const c=text[i],r=step(out.slice(-1),c,mode);
+    if(!r){out+=c;continue}
+    if(r.del){
+      const last=ch[ch.length-1];
+      if(last&&last.end===i&&last.nw.length){out=out.slice(0,-1)+r.ins;last.nw=last.nw.slice(0,-1)+r.ins;last.end=i+1;last.orig=text.slice(last.start,i+1)}
+      else{out=out.slice(0,-1)+r.ins;ch.push({type:lyType(text[i-1],c,mode),orig:text.slice(i-1,i+1),nw:r.ins,start:i-1,end:i+1,reason:null})}
+    }else if(r.ins!==c){out+=r.ins;ch.push({type,orig:c,nw:r.ins,start:i,end:i+1,reason:null})}
+    else out+=c;
+  }
+  return ch;
+}
+function lyType(p,c,mode){if(mode==="lk")return"l";const x=(p||"").toLowerCase();return x==="c"?"ch":x==="s"?"sh":x==="o"?"o":x==="g"?"g":"k"}
+let MODE="ly";try{MODE=localStorage.getItem("ya_mode")||"ly"}catch{}
+function convert(text,policy,accents){
+  if(MODE==="ly")return convertLY(text,policy,accents);
+  return finish(text,transduce(text,MODE),policy,false);
+}
 // ---- UI ----
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const SAMPLE="Oʻzbekiston, Gʻalla, Chiroyli, Shahar\nTo'g'ri yo‘l, ko`p va O’ZBEK, G´ALLA, CHIROYLI, SHAHAR.\nOddiy so'zlar: ma'no, a'zo, don't — o‘zgarmaydi. Tog' va 'go' — tekshiring.";
-const TL={ch:"Ch → Ç",sh:"Sh → Ş",o:"Oʻ → Ö",g:"Gʻ → Ğ"};
+const TL={ch:"Ch → Ç",sh:"Sh → Ş",o:"Oʻ → Ö",g:"Gʻ → Ğ",k:"Kirill → Yangi",l:"Lotin → Kirill"};
 let R=null,sel=null,cmpMode=false,labels=null;const S=()=>$("#src");
 const cps=s=>[...s].map(c=>"U+"+c.codePointAt(0).toString(16).toUpperCase().padStart(4,"0")).join(" ");
 function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",2200)}
 async function copy(txt,msg){if(!txt)return toast("Matn bo‘sh");try{await navigator.clipboard.writeText(txt)}catch{const a=document.createElement("textarea");a.value=txt;document.body.append(a);a.select();try{document.execCommand("copy")}catch{}a.remove()}toast(msg)}
 function run(){
   R=convert(S().value,$("#pol").value,true);sel=null;
-  const ap=R.ch.filter(c=>c.applied),words=new Set(ap.map(c=>c.ws)),bt={ch:0,sh:0,o:0,g:0};ap.forEach(c=>bt[c.type]++);
+  const ap=R.ch.filter(c=>c.applied),words=new Set(ap.map(c=>c.ws)),bt=MODE==="ly"?{ch:0,sh:0,o:0,g:0}:MODE==="ky"?{k:0,ch:0,sh:0,o:0,g:0}:{l:0};ap.forEach(c=>bt[c.type]=(bt[c.type]||0)+1);
   $("#kp").innerHTML=`<div class="kpi"><b>${S().value.length}</b><span>belgi</span></div><div class="kpi"><b>${ap.length}</b><span>o‘zgargan belgilar</span></div><div class="kpi"><b>${words.size}</b><span>o‘zgargan so‘zlar</span></div><div class="kpi"><b>${R.ch.filter(c=>c.status===2).length}</b><span>noaniq</span></div>`;
-  $("#chips").innerHTML=Object.keys(bt).map(k=>`<span class="chip">${TL[k]}: ${bt[k]}</span>`).join("");
+  $("#chips").innerHTML=Object.keys(bt).filter(k=>MODE==="ly"||bt[k]).map(k=>`<span class="chip">${TL[k]}: ${bt[k]}</span>`).join("");
   $("#pN").innerHTML=R.seg.length?R.seg.map(s=>s.c?`<mark class="c s${s.c.status}" data-i="${s.c.id}">${esc(s.c.applied?s.c.nw:s.c.orig)}</mark>`:`<span class="u">${esc(s.t)}</span>`).join(""):'<span class="note">Natija shu yerda ko‘rinadi.</span>';
   if(cmpMode)drawLeft();
   detail(null);rows();
@@ -180,13 +240,13 @@ function select(id,go){
 document.addEventListener("click",e=>{const m=e.target.closest("mark[data-i]");if(m)return select(+m.dataset.i,false);const t=e.target.closest("tr[data-i]");if(t)select(+t.dataset.i,true)});
 // yozish rejimi: maydonga odatdagidek yozilgan harflar darhol yangi alifboga o'tadi
 function liveConv(t){const v=t.value,p=t.selectionStart,a=convert(v.slice(0,p),"convert",true).conv,b=convert(v.slice(p),"convert",true).conv;if(a+b!==v){t.value=a+b;t.setSelectionRange(a.length,a.length)}}
-function setLive(on){$("#live").checked=on;$("#live").parentNode.classList.toggle("on",on);$("#hO").textContent=on?"YOZISH REJIMI — odatdagidek yozing (ch, sh, o', g')":"ASL MATN (tahrirlash mumkin)";try{localStorage.setItem("ya_live",on?"1":"")}catch{}}
+function setLive(on){$("#live").checked=on;$("#live").parentNode.classList.toggle("on",on);if(on)$("#hO").textContent="YOZISH REJIMI — "+({ly:"odatdagidek yozing (ch, sh, o', g')",ky:"kirill harflarida yozing",lk:"lotin harflarida yozing (sh, ch, o', ya…)"})[MODE];else applyModeLabels();try{localStorage.setItem("ya_live",on?"1":"")}catch{}}
 $("#live").onchange=e=>{if(e.target.checked&&cmpMode)$("#cmp").click();setLive(e.target.checked);if(e.target.checked){S().focus();liveConv(S());run()}};
 $("#pO").addEventListener("input",e=>{if(e.target.id==="src"){if($("#live").checked&&!e.isComposing)liveConv(e.target);labels=null;edited=true;run()}});$("#pol").onchange=run;$("#q").oninput=rows;$("#flt").onchange=rows;
 $("#grey").onchange=e=>document.body.classList.toggle("nogrey",!e.target.checked);
 $("#cO").onclick=()=>copy(S().value,"Asl matn nusxalandi");$("#cN").onclick=()=>copy(R.conv,"Yangi matn nusxalandi");
 $("#clr").onclick=()=>{S().value="";setOrig(null);$("#fi").hidden=true;if(cmpMode)$("#cmp").click();run();S().focus()};
-$("#smp").onclick=()=>{if(cmpMode)$("#cmp").click();setOrig(null);$("#fi").hidden=true;S().value=SAMPLE;run()};
+$("#smp").onclick=()=>{if(cmpMode)$("#cmp").click();setOrig(null);$("#fi").hidden=true;S().value=SAMPLES[MODE];run()};
 const W="http://schemas.openxmlformats.org/wordprocessingml/2006/main";
 const X=(z,p)=>{const f=z.file(p);return f?f.async("string"):Promise.resolve(null)};
 const dom=t=>new DOMParser().parseFromString(t,"application/xml");
@@ -290,10 +350,15 @@ $("#file").onchange=async e=>{
   }catch(err){toast("Faylni ochib bo‘lmadi: "+(err&&err.message||err))}
 };
 $("#cmp").onclick=()=>{cmpMode=!cmpMode;if(cmpMode&&$("#live").checked)setLive(false);$("#cmp").classList.toggle("pri",cmpMode);$("#cmp").textContent=cmpMode?"Tahrirlash rejimi":"Taqqoslash";
-  if(cmpMode){drawLeft();$("#hO").textContent="ASL MATN (o‘zgaradigan belgilar to‘q sariq)"}else{$("#pO").innerHTML='<textarea id="src" spellcheck="false"></textarea>';const n=$("#src");n.value=R?R.seg.map(s=>s.c?s.c.orig:s.t).join(""):"";n.placeholder="Eski lotin alifbosidagi matnni shu yerga yozing…";$("#hO").textContent="ASL MATN (tahrirlash mumkin)"}};
+  if(cmpMode){drawLeft();$("#hO").textContent="ASL MATN (o‘zgaradigan belgilar to‘q sariq)"}else{$("#pO").innerHTML='<textarea id="src" spellcheck="false"></textarea>';const n=$("#src");n.value=R?R.seg.map(s=>s.c?s.c.orig:s.t).join(""):"";applyModeLabels()}};
 $("#theme").onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==="dark"?"light":"dark"};
 if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";
-S().value=SAMPLE;run();
+const SAMPLES={ly:SAMPLE,ky:"Ўзбекистон, Тошкент шаҳри жуда чиройли.\nЕр юзида ғалла, қовун ва ёнғоқ етиштирилади.\nЦирк, маъно, Қуёш — ҳаммаси янги алифбода.",lk:"O'zbekiston, Toshkent shahri juda chiroyli.\nYer yuzida g'alla, qovun va yong'oq yetishtiriladi.\nEkran, ma'no, Quyosh — hammasi kirill yozuvida."};
+const MODE_TXT={ly:["ESKI LOTIN","YANGI ALIFBO","Eski lotin alifbosidagi matnni shu yerga yozing yoki joylashtiring…"],ky:["KIRILL","YANGI ALIFBO","Kirill yozuvidagi matnni shu yerga yozing yoki joylashtiring…"],lk:["LOTIN","KIRILL","Lotin yozuvidagi matnni shu yerga yozing yoki joylashtiring…"]};
+function applyModeLabels(){const t=MODE_TXT[MODE];if(!cmpMode){$("#hO").textContent="ASL MATN — "+t[0]+" (tahrirlash mumkin)";if(S())S().placeholder=t[2]}$("#hN").textContent="NATIJA — "+t[1]+" (O‘ZGARGANLAR BELGILANGAN)";$("#flt").value="all"}
+$("#mode").value=MODE;
+$("#mode").onchange=e=>{const old=MODE;MODE=e.target.value;try{localStorage.setItem("ya_mode",MODE)}catch{}if(cmpMode)$("#cmp").click();if(S().value===SAMPLES[old]||!S().value.trim())S().value=SAMPLES[MODE];applyModeLabels();run()};
+S().value=SAMPLES[MODE]||SAMPLE;applyModeLabels();run();
 try{if(localStorage.getItem("ya_live"))setLive(true)}catch{}
 </script>
 </body>

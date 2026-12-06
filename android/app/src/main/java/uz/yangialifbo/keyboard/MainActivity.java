@@ -20,6 +20,8 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
@@ -85,6 +87,33 @@ public class MainActivity extends Activity {
 
         autoOn = check("Almashtirish yoqilgan", AutoService.KEY_ON, true);
         a.addView(autoOn, lp(8));
+
+        // yo'nalish
+        a.addView(text("Natija qaysi yozuvda chiqsin:", 15, true, 0xFF142033, 12));
+        RadioGroup rg = new RadioGroup(this);
+        RadioButton toNew = radio("Yangi alifbo (ç ş ö ğ)", 1);
+        RadioButton toKir = radio("Kirill (ш ч ў ғ)", 2);
+        rg.addView(toNew);
+        rg.addView(toKir);
+        a.addView(rg, lp(2));
+        CheckBox kirIn = check("Kirill harflarda yozilganini ham yangi alifboga o‘girish (шаҳар → şahar)",
+                AutoService.KEY_KIRILL_IN, true);
+        a.addView(kirIn, lp(2));
+        TextView dirHint = text("", 13, false, 0xFF667389, 2);
+        a.addView(dirHint);
+        Runnable syncDir = () -> {
+            boolean kir = prefs.getInt(AutoService.KEY_TARGET, 0) == Alifbo.KIRILL;
+            rg.check(kir ? 2 : 1);
+            kirIn.setEnabled(!kir);
+            dirHint.setText(kir
+                    ? "Lotin harflarida yozasiz: shahar, choy, o'g'il → шаҳар, чой, ўғил."
+                    : "Lotinda: choy, o'g'il → çoy, öğil. Kirillda (yoqilgan bo‘lsa): чой, ўғил → çoy, öğil.");
+        };
+        syncDir.run();
+        rg.setOnCheckedChangeListener((g, id) -> {
+            prefs.edit().putInt(AutoService.KEY_TARGET, id == 2 ? Alifbo.KIRILL : Alifbo.YANGI).apply();
+            syncDir.run();
+        });
         a.addView(text("Tezkor o‘chirish: bildirishnomalar pardasiga «Yangi alifbo» tugmasini qo‘shing "
                 + "(pardani tortib ✏️ «Tahrirlash»).", 13, false, 0xFF667389, 2));
         a.addView(check("Faqat o‘zbek tilidagi klaviaturada", AutoService.KEY_UZ_ONLY, false), lp(8));
@@ -109,7 +138,7 @@ public class MainActivity extends Activity {
         // ---------- sinash ----------
         root.addView(text("Sinab ko‘ring:", 16, true, 0xFF142033, 22));
         EditText test = new EditText(this);
-        test.setHint("choy, shahar, o'g'il …");
+        test.setHint("choy, shahar, o'g'il … yoki чой, шаҳар");
         test.setMinLines(3);
         test.setGravity(Gravity.TOP);
         test.setTextSize(18);
@@ -120,8 +149,8 @@ public class MainActivity extends Activity {
             @Override public void beforeTextChanged(CharSequence s, int st, int c, int d) {}
             @Override public void onTextChanged(CharSequence s, int st, int c, int d) {}
             @Override public void afterTextChanged(Editable s) {
-                String conv = Alifbo.convert(s);
-                preview.setText(conv.contentEquals(s) ? "" : "Yangi alifboda: " + conv);
+                String conv = Alifbo.convert(s, AutoService.target(prefs), (char) 0);
+                preview.setText(conv.contentEquals(s) ? "" : "Natija: " + conv);
             }
         });
 
@@ -194,6 +223,14 @@ public class MainActivity extends Activity {
         c.setChecked(prefs.getBoolean(key, def));
         c.setOnCheckedChangeListener((v, on) -> prefs.edit().putBoolean(key, on).apply());
         return c;
+    }
+
+    private RadioButton radio(String label, int id) {
+        RadioButton r = new RadioButton(this);
+        r.setText(label);
+        r.setTextSize(15);
+        r.setId(id);
+        return r;
     }
 
     private TextView text(String s, int sp, boolean bold, int color, int topDp) {
